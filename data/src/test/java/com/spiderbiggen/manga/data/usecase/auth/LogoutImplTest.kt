@@ -1,19 +1,9 @@
 package com.spiderbiggen.manga.data.usecase.auth
 
-import arrow.core.Either
-import arrow.core.right
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
-import com.spiderbiggen.manga.data.source.remote.AuthService
-import com.spiderbiggen.manga.data.source.remote.model.auth.LoginBody
-import com.spiderbiggen.manga.data.source.remote.model.auth.RefreshTokenBody
-import com.spiderbiggen.manga.data.source.remote.model.auth.RegisterBody
-import com.spiderbiggen.manga.data.source.remote.model.auth.SessionResponse
-import com.spiderbiggen.manga.data.source.remote.model.auth.TokenEntity
 import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
-import com.spiderbiggen.manga.domain.model.AppError
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
-import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -76,40 +66,8 @@ class LogoutImplTest {
         logoutException: Throwable? = null,
     ) =
         LogoutImpl(
-            authService = FakeAuthService(logoutException),
+            authService = FakeAuthService(logoutException = logoutException),
             authenticationRepository = authenticationStore,
             resetBearerToken = bearerTokenResetter,
         )
-}
-
-private class FakeAuthenticationStore : AuthenticationStore {
-    var clearCount = 0
-
-    override suspend fun clear(): Either<AppError, Unit> {
-        clearCount++
-        return Unit.right()
-    }
-
-    override suspend fun getRefreshToken(): Either<AppError, TokenEntity?> =
-        TokenEntity("refresh-token", Instant.parse("2026-01-01T00:00:00Z")).right()
-}
-
-private class FakeBearerTokenResetter : BearerTokenResetter {
-    var resetCount = 0
-
-    override fun invoke() {
-        resetCount++
-    }
-}
-
-private class FakeAuthService(private val logoutException: Throwable?) : AuthService {
-    override suspend fun register(body: RegisterBody): SessionResponse = error("not used")
-
-    override suspend fun login(body: LoginBody): SessionResponse = error("not used")
-
-    override suspend fun refresh(body: RefreshTokenBody): SessionResponse = error("not used")
-
-    override suspend fun logout(body: RefreshTokenBody) {
-        logoutException?.let { throw it }
-    }
 }

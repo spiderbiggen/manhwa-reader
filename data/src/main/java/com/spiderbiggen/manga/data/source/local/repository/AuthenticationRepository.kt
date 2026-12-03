@@ -20,6 +20,11 @@ interface AuthenticationStore {
     suspend fun clear(): Either<AppError, Unit>
 
     suspend fun getRefreshToken(): Either<AppError, TokenEntity?>
+
+    suspend fun saveTokens(
+        accessToken: TokenEntity,
+        refreshToken: TokenEntity,
+    ): Either<AppError, Unit>
 }
 
 private val Context.authdataStore by
@@ -71,7 +76,7 @@ class AuthenticationRepository(context: Context) : AuthenticationStore {
             (it as? AuthenticationPreferences.Authenticated)?.lastSynchronizationTime
         }
 
-    suspend fun saveTokens(
+    override suspend fun saveTokens(
         accessToken: TokenEntity,
         refreshToken: TokenEntity,
     ): Either<AppError, Unit> = either {
