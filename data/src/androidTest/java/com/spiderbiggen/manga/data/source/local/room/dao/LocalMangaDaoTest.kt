@@ -114,6 +114,31 @@ class LocalMangaDaoTest {
             )
         }
 
+    @Test
+    fun given_chapters_sharing_the_last_update_time_when_reading_overview_then_manga_is_listed_once() =
+        runTest {
+            mangaDao.insert(
+                listOf(manga(updatedAt = chapterUpdatedAt, lastChapterUpdatedAt = chapterUpdatedAt))
+            )
+            database
+                .localChapterDao()
+                .insert(listOf(chapter("second", index = 2), chapter("first", index = 1)))
+
+            val overview = mangaDao.getAllNotDropped().first().single()
+
+            assertEquals(ChapterId("second"), overview.lastChapterId)
+        }
+
+    private fun chapter(id: String, index: Int) =
+        LocalChapterEntity(
+            id = ChapterId(id),
+            mangaId = mangaId,
+            index = index,
+            subIndex = null,
+            updatedAt = chapterUpdatedAt,
+            imageChunks = 0,
+        )
+
     private suspend fun givenReadChapter() {
         mangaDao.insert(listOf(manga(updatedAt = chapterUpdatedAt)))
         database

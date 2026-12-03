@@ -32,7 +32,13 @@ interface LocalMangaDao {
             COALESCE(r.total_chapter_count, 0) as total_chapter_count
         FROM manga m 
             LEFT JOIN manga_favorite_status f on f.id = m.id
-            LEFT JOIN chapter c on c.manga_id = m.id AND c.updated_at = m.last_chapter_updated_at
+            LEFT JOIN chapter c on c.id = (
+                SELECT latest.id
+                    FROM chapter latest
+                    WHERE latest.manga_id = m.id AND latest.updated_at = m.last_chapter_updated_at
+                    ORDER BY latest.index_num DESC, COALESCE(latest.sub_index, 0) DESC
+                    LIMIT 1
+            )
             LEFT JOIN (
                 SELECT c.manga_id,
                     MIN(COALESCE(r.is_read, 0)) as is_read,
