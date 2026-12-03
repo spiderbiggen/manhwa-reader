@@ -23,6 +23,18 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "Update detekt and the Compose rules together, as the rules are built against a specific detekt API.",
+      "groupName": "detekt",
+      "matchManagers": [
+        "maven",
+        "gradle"
+      ],
+      "matchPackageNames": [
+        "/^dev\\.detekt/",
+        "/^io\\.nlopez\\.compose\\.rules:/"
+      ]
+    },
+    {
       "matchUpdateTypes": [
         "minor",
         "patch",
