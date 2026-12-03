@@ -39,6 +39,9 @@ class FormatAppError {
 
             is AppError.Auth.Forbidden -> "Access forbidden"
 
+            is AppError.Auth.SignInRequired ->
+                "Your account was created, but signing in failed. Please sign in."
+
             // TODO format list of validation errors
             is AppError.Auth.Invalid -> "Invalid data"
         }

@@ -42,6 +42,10 @@ sealed class AppError(override val message: String? = null, override val cause: 
 
         data class Forbidden(override val cause: Throwable? = null) : Auth("Forbidden", cause)
 
+        /** The account was created, but signing in to it didn't finish. */
+        data class SignInRequired(override val cause: Throwable? = null) :
+            Auth("Sign In Required", cause)
+
         data class Invalid(
             val username: List<ValidationError> = emptyList(),
             val password: List<ValidationError> = emptyList(),
