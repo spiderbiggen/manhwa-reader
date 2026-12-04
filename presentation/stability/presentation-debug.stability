@@ -752,6 +752,14 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.ModeSwitch(isReg
     - enabled: STABLE (primitive type)
 
 @Composable
+internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.MoveIdentifierOnSwitch(input: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthInput, isRegistering: kotlin.Boolean): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - input: STABLE (marked @Stable or @Immutable)
+    - isRegistering: STABLE (primitive type)
+
+@Composable
 internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.NewUsernameTextField(state: androidx.compose.foundation.text.input.TextFieldState, modifier: androidx.compose.ui.Modifier, enabled: kotlin.Boolean, isError: kotlin.Boolean): kotlin.Unit
   skippable: true
   restartable: true

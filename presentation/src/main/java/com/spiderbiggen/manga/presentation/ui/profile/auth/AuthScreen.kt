@@ -101,6 +101,7 @@ private fun AuthScreenContent(
             password = rememberTextFieldState(),
         )
     OnFormEdit(input.username, input.email, input.password, onEdit = actions.onEdit)
+    MoveIdentifierOnSwitch(input, isRegistering)
 
     AuthScaffold(
         frame = AuthFrame(isRegistering = isRegistering, isBackEnabled = !isLoading),
