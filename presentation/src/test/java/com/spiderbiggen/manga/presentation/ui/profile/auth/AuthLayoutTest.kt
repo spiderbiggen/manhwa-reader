@@ -29,23 +29,6 @@ class AuthLayoutTest {
     }
 
     @Test
-    fun `given a phone when the band is sized then registration gets less of it`() {
-        assertEquals(360.dp, coverBandHeight(AuthLayout.Sheet, 915.dp, isRegistering = false))
-        assertEquals(232.dp, coverBandHeight(AuthLayout.Sheet, 915.dp, isRegistering = true))
-    }
-
-    @Test
-    fun `given a short window when the band is sized then it leaves room for the form`() {
-        assertEquals(160.dp, coverBandHeight(AuthLayout.Sheet, 400.dp, isRegistering = false))
-    }
-
-    @Test
-    fun `given a tablet when the band is sized then it is the same for both forms`() {
-        assertEquals(512.dp, coverBandHeight(AuthLayout.TallSheet, 1280.dp, isRegistering = false))
-        assertEquals(512.dp, coverBandHeight(AuthLayout.TallSheet, 1280.dp, isRegistering = true))
-    }
-
-    @Test
     fun `given little width when the panel is sized then room is left beside it`() {
         assertEquals(456.dp, centeredPanelWidth(600.dp))
         assertEquals(480.dp, centeredPanelWidth(915.dp))

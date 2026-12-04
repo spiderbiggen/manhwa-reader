@@ -1,6 +1,8 @@
 package com.spiderbiggen.manga.presentation.ui.profile.auth
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
@@ -8,8 +10,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewDynamicColors
@@ -100,47 +103,60 @@ private fun AuthScreenContent(
     OnFormEdit(input.username, input.email, input.password, onEdit = actions.onEdit)
 
     AuthScaffold(
-        frame =
-            AuthFrame(
-                title =
-                    stringResource(
-                        if (isRegistering) R.string.registration_title else R.string.login_title
-                    ),
-                subtitle =
-                    stringResource(
-                        if (isRegistering) R.string.registration_subtitle
-                        else R.string.login_subtitle
-                    ),
-                isRegistering = isRegistering,
-                isBackEnabled = !isLoading,
-            ),
+        frame = AuthFrame(isRegistering = isRegistering, isBackEnabled = !isLoading),
         covers = covers,
         onBackClick = {
             if (isRegistering) actions.onRegisteringChange(false) else onBackClick()
         },
-    ) {
-        // Fresh fields for each, so that password managers see them as the different forms they
-        // are.
-        key(isRegistering) {
-            if (isRegistering) {
-                RegistrationFields(input, state, actions.onCreateAccount)
-            } else {
-                SignInFields(input, state, actions.onSignIn)
-            }
-        }
+        slots =
+            AuthSlots(
+                // Each form has its own fields, so that password managers tell them apart.
+                fields = { showsRegistration ->
+                    if (showsRegistration) {
+                        RegistrationFields(input, state, actions.onCreateAccount)
+                    } else {
+                        SignInFields(input, state, actions.onSignIn)
+                    }
+                },
+                footer = {
+                    ModeSwitch(
+                        isRegistering = isRegistering,
+                        onClick = { actions.onRegisteringChange(!isRegistering) },
+                        enabled = !isLoading,
+                    )
+                },
+            ),
+    )
+}
+
+@Composable
+private fun ModeSwitch(
+    isRegistering: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    AnimatedContent(
+        targetState = isRegistering,
+        modifier = modifier.fillMaxWidth(),
+        transitionSpec = { fadeThrough() },
+        contentAlignment = Alignment.Center,
+        label = "authSwitch",
+    ) { target ->
         AuthSwitchPrompt(
             prompt =
                 stringResource(
-                    if (isRegistering) R.string.registration_login_prompt
+                    if (target) R.string.registration_login_prompt
                     else R.string.login_register_prompt
                 ),
             action =
                 stringResource(
-                    if (isRegistering) R.string.registration_login_action
+                    if (target) R.string.registration_login_action
                     else R.string.login_register_action
                 ),
-            onClick = { actions.onRegisteringChange(!isRegistering) },
-            enabled = !isLoading,
+            onClick = onClick,
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
         )
     }
 }

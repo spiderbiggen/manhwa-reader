@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.min
 import kotlin.math.ceil
 
 internal enum class AuthLayout {
-    /** A band of covers above a sheet with the form, for narrow windows. */
+    /** A sheet with the form below the covers, for narrow windows. */
     Sheet,
 
     /** The same, with room to center the introduction above the form. */
@@ -32,22 +32,6 @@ internal fun authLayoutFor(width: Dp, height: Dp): AuthLayout =
         width >= expandedWidth -> AuthLayout.EndCard
         else -> AuthLayout.TallSheet
     }
-
-private val signInBandHeight = 360.dp
-private val registrationBandHeight = 232.dp
-private val tallBandHeight = 520.dp
-private const val MAX_BAND_FRACTION = 0.4f
-
-/** How much of a sheet layout shows covers. Registration needs more of the height for its form. */
-internal fun coverBandHeight(layout: AuthLayout, height: Dp, isRegistering: Boolean): Dp {
-    val preferred =
-        when {
-            layout == AuthLayout.TallSheet -> tallBandHeight
-            isRegistering -> registrationBandHeight
-            else -> signInBandHeight
-        }
-    return min(preferred, height * MAX_BAND_FRACTION)
-}
 
 private val panelMaxWidth = 480.dp
 private val panelSideRoom = 144.dp

@@ -1,20 +1,18 @@
 package com.spiderbiggen.manga.presentation.ui.profile.auth
 
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
@@ -22,7 +20,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -37,36 +34,32 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.InkyLogo
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import kotlinx.collections.immutable.ImmutableList
 
-private const val BAND_ANIMATION_MILLIS = 300
-private val formMaxWidth = 400.dp
+internal val authFormMaxWidth = 400.dp
 private val sheetCorner = 28.dp
-private val sheetOverlap = 32.dp
+
+/** How much of the covers stays above the sheet at least, which leaves room for the back button. */
+private val minCoverHeight = 96.dp
 
 /** What the frame of the screen shows around the form. */
+@Immutable internal data class AuthFrame(val isRegistering: Boolean, val isBackEnabled: Boolean)
+
+/** The parts of the form: the fields differ per mode, the footer is shared. */
 @Immutable
-internal data class AuthFrame(
-    val title: String,
-    val subtitle: String,
-    val isRegistering: Boolean,
-    val isBackEnabled: Boolean,
+internal data class AuthSlots(
+    val fields: @Composable (isRegistering: Boolean) -> Unit,
+    val footer: @Composable () -> Unit,
 )
 
 /** The covers, introduction and back button around the form, laid out to suit the window size. */
@@ -75,69 +68,73 @@ internal fun AuthScaffold(
     frame: AuthFrame,
     covers: ImmutableList<String>,
     onBackClick: () -> Unit,
+    slots: AuthSlots,
     modifier: Modifier = Modifier,
-    form: @Composable () -> Unit,
 ) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         // Measured without the keyboard, so that opening it never switches the layout.
         BoxWithConstraints {
             val width = maxWidth
-            val height = maxHeight
-            when (val layout = authLayoutFor(width, height)) {
+            when (val layout = authLayoutFor(width, maxHeight)) {
                 AuthLayout.Sheet,
-                AuthLayout.TallSheet ->
-                    SheetLayout(layout, height, frame, covers, onBackClick, form = form)
+                AuthLayout.TallSheet -> SheetLayout(layout, frame, covers, onBackClick, slots)
 
                 AuthLayout.CenteredPanel ->
-                    CenteredPanelLayout(width, frame, covers, onBackClick, form = form)
+                    CenteredPanelLayout(width, frame, covers, onBackClick, slots)
 
-                AuthLayout.EndCard -> EndCardLayout(width, frame, covers, onBackClick, form = form)
+                AuthLayout.EndCard -> EndCardLayout(width, frame, covers, onBackClick, slots)
             }
         }
     }
 }
 
-/** Scrolls as a whole, so that the covers make way once the keyboard needs the room. */
+/**
+ * A sheet as tall as its content, resting on the bottom edge, so that the buttons stay put when the
+ * other form is taller. The covers fill what is left above it, and make way once it needs the room.
+ */
 @Composable
 private fun SheetLayout(
     layout: AuthLayout,
-    height: Dp,
     frame: AuthFrame,
     covers: ImmutableList<String>,
     onBackClick: () -> Unit,
+    slots: AuthSlots,
     modifier: Modifier = Modifier,
-    form: @Composable () -> Unit,
 ) {
-    val band by
-        animateDpAsState(
-            targetValue = coverBandHeight(layout, height, frame.isRegistering),
-            animationSpec = tween(BAND_ANIMATION_MILLIS),
-            label = "coverBand",
-        )
-    Box(modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState())) {
-        CoverWall(covers, Modifier.fillMaxWidth().height(band))
-        Surface(
-            modifier =
-                Modifier.padding(top = band - sheetOverlap)
-                    .fillMaxWidth()
-                    .heightIn(min = height - band + sheetOverlap),
-            shape = RoundedCornerShape(topStart = sheetCorner, topEnd = sheetCorner),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-        ) {
-            Column(
-                modifier = Modifier.navigationBarsPadding().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+    Box(modifier.fillMaxSize()) {
+        CoverWall(covers, Modifier.fillMaxSize())
+        BoxWithConstraints(Modifier.fillMaxSize().imePadding()) {
+            Box(
+                Modifier.fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
             ) {
-                if (layout == AuthLayout.TallSheet) {
-                    StackedHeader(frame)
-                } else {
-                    SideBySideHeader(frame, logoSize = 48.dp)
+                Surface(
+                    modifier =
+                        Modifier.align(Alignment.BottomCenter)
+                            .padding(top = minCoverHeight)
+                            .fillMaxWidth(),
+                    shape = RoundedCornerShape(topStart = sheetCorner, topEnd = sheetCorner),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                ) {
+                    Column(
+                        modifier = Modifier.navigationBarsPadding().padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        SwitchingForm(frame.isRegistering) { isRegistering ->
+                            if (layout == AuthLayout.TallSheet) {
+                                StackedHeader(isRegistering)
+                            } else {
+                                SideBySideHeader(isRegistering, logoSize = 48.dp)
+                            }
+                            FormArea { slots.fields(isRegistering) }
+                        }
+                        Footer(content = slots.footer)
+                    }
                 }
-                FormArea(form)
+                BackButton(frame.isBackEnabled, onBackClick)
             }
         }
-        BackButton(frame.isBackEnabled, onBackClick)
     }
 }
 
@@ -148,8 +145,8 @@ private fun CenteredPanelLayout(
     frame: AuthFrame,
     covers: ImmutableList<String>,
     onBackClick: () -> Unit,
+    slots: AuthSlots,
     modifier: Modifier = Modifier,
-    form: @Composable () -> Unit,
 ) {
     // The keyboard leaves so little height here that the introduction makes way for the form.
     val isKeyboardOpen = WindowInsets.isImeVisible
@@ -161,9 +158,13 @@ private fun CenteredPanelLayout(
                     .width(centeredPanelWidth(width))
                     .fillMaxHeight(),
             shape = RectangleShape,
+            verticalPadding = 8.dp,
+            footer = slots.footer,
         ) {
-            if (!isKeyboardOpen) SideBySideHeader(frame, logoSize = 40.dp)
-            FormArea(form)
+            SwitchingForm(frame.isRegistering) { isRegistering ->
+                if (!isKeyboardOpen) SideBySideHeader(isRegistering, logoSize = 40.dp)
+                FormArea { slots.fields(isRegistering) }
+            }
         }
         BackButton(frame.isBackEnabled, onBackClick)
     }
@@ -175,8 +176,8 @@ private fun EndCardLayout(
     frame: AuthFrame,
     covers: ImmutableList<String>,
     onBackClick: () -> Unit,
+    slots: AuthSlots,
     modifier: Modifier = Modifier,
-    form: @Composable () -> Unit,
 ) {
     val placement = endCardPlacement(width)
     Box(modifier.fillMaxSize()) {
@@ -190,33 +191,73 @@ private fun EndCardLayout(
                         .width(placement.width)
                         .fillMaxHeight(),
                 shape = MaterialTheme.shapes.extraLarge,
+                verticalPadding = 24.dp,
+                footer = slots.footer,
             ) {
-                StackedHeader(frame)
-                FormArea(form)
+                SwitchingForm(frame.isRegistering) { isRegistering ->
+                    StackedHeader(isRegistering)
+                    FormArea { slots.fields(isRegistering) }
+                }
             }
         }
         BackButton(frame.isBackEnabled, onBackClick)
     }
 }
 
-/** A surface that centers its content in the height, and scrolls it once it no longer fits. */
+/**
+ * A surface with its content resting on the bottom edge, so that the buttons stay put when the
+ * other form is taller. Scrolls once the content no longer fits.
+ */
 @Composable
 private fun Panel(
     shape: Shape,
+    verticalPadding: Dp,
+    footer: @Composable () -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable () -> Unit,
 ) {
     Surface(modifier, shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Column(
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = maxHeight)
+                        .padding(horizontal = 32.dp, vertical = verticalPadding),
+                verticalArrangement = Arrangement.Bottom,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                content()
+                Footer(content = footer)
+            }
+        }
+    }
+}
+
+/** Fades from one form to the other while resizing, with the bottom edge held in place. */
+@Composable
+private fun SwitchingForm(
+    isRegistering: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable (isRegistering: Boolean) -> Unit,
+) {
+    AnimatedContent(
+        targetState = isRegistering,
+        modifier = modifier.fillMaxWidth(),
+        transitionSpec = {
+            fadeThrough()
+                .using(SizeTransform(clip = false) { _, _ -> tween(SWITCH_ANIMATION_MILLIS) })
+        },
+        contentAlignment = Alignment.BottomCenter,
+        label = "authForm",
+    ) { target ->
         Column(
-            modifier =
-                Modifier.fillMaxSize()
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 32.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            content = content,
-        )
+        ) {
+            content(target)
+        }
     }
 }
 
@@ -238,70 +279,24 @@ private fun BoxScope.BackButton(
 }
 
 @Composable
-private fun SideBySideHeader(frame: AuthFrame, logoSize: Dp, modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier.widthIn(max = formMaxWidth).fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        InkyLogo(Modifier.size(logoSize))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Title(frame.title, style = MaterialTheme.typography.headlineSmallEmphasized)
-            Subtitle(frame.subtitle)
-        }
-    }
-}
-
-@Composable
-private fun StackedHeader(frame: AuthFrame, modifier: Modifier = Modifier) {
+private fun FormArea(modifier: Modifier = Modifier, form: @Composable () -> Unit) {
     Column(
-        modifier = modifier.widthIn(max = formMaxWidth),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        InkyLogo(Modifier.size(64.dp))
-        Title(
-            frame.title,
-            style = MaterialTheme.typography.headlineMediumEmphasized,
-            textAlign = TextAlign.Center,
-        )
-        Subtitle(frame.subtitle, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-private fun Title(
-    text: String,
-    style: TextStyle,
-    modifier: Modifier = Modifier,
-    textAlign: TextAlign? = null,
-) {
-    Text(
-        text = text,
-        modifier = modifier.semantics { heading() },
-        textAlign = textAlign,
-        style = style,
-    )
-}
-
-@Composable
-private fun Subtitle(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
-    Text(
-        text = text,
-        modifier = modifier,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = textAlign,
-        style = MaterialTheme.typography.bodyMedium,
-    )
-}
-
-@Composable
-private fun FormArea(form: @Composable () -> Unit, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier.widthIn(max = formMaxWidth).fillMaxWidth(),
+        modifier = modifier.widthIn(max = authFormMaxWidth).fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         form()
+    }
+}
+
+@Composable
+private fun Footer(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Column(
+        modifier = modifier.widthIn(max = authFormMaxWidth).fillMaxWidth().padding(top = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        content()
         Text(
             text = LocalAppVersion.current,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

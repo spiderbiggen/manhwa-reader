@@ -617,15 +617,15 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthErrorBanner
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthScaffold(frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, form: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthScaffold(frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, slots: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthSlots, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - frame: STABLE (marked @Stable or @Immutable)
     - covers: STABLE (known stable type)
     - onBackClick: STABLE (function type)
+    - slots: STABLE (marked @Stable or @Immutable)
     - modifier: STABLE (marked @Stable or @Immutable)
-    - form: STABLE (composable function type)
 
 @Composable
 public fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthScreen(viewModel: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthViewModel, onBackClick: kotlin.Function0<kotlin.Unit>, onSuccess: kotlin.Function0<kotlin.Unit>): kotlin.Unit
@@ -668,7 +668,7 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.BackButton(isEna
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.CenteredPanelLayout(width: androidx.compose.ui.unit.Dp, frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, form: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.CenteredPanelLayout(width: androidx.compose.ui.unit.Dp, frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, slots: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthSlots, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -676,8 +676,8 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.CenteredPanelLay
     - frame: STABLE (marked @Stable or @Immutable)
     - covers: STABLE (known stable type)
     - onBackClick: STABLE (function type)
+    - slots: STABLE (marked @Stable or @Immutable)
     - modifier: STABLE (marked @Stable or @Immutable)
-    - form: STABLE (composable function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.profile.auth.CoverTile(cover: kotlin.String?, modifier: androidx.compose.ui.Modifier): kotlin.Unit
@@ -706,7 +706,7 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.EmailTextField(
     - isError: STABLE (primitive type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.EndCardLayout(width: androidx.compose.ui.unit.Dp, frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, form: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.EndCardLayout(width: androidx.compose.ui.unit.Dp, frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, slots: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthSlots, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -714,16 +714,24 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.EndCardLayout(wi
     - frame: STABLE (marked @Stable or @Immutable)
     - covers: STABLE (known stable type)
     - onBackClick: STABLE (function type)
+    - slots: STABLE (marked @Stable or @Immutable)
     - modifier: STABLE (marked @Stable or @Immutable)
-    - form: STABLE (composable function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.FormArea(form: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.Footer(modifier: androidx.compose.ui.Modifier, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
-    - form: STABLE (composable function type)
     - modifier: STABLE (marked @Stable or @Immutable)
+    - content: STABLE (composable function type)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.FormArea(modifier: androidx.compose.ui.Modifier, form: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - modifier: STABLE (marked @Stable or @Immutable)
+    - form: STABLE (composable function type)
 
 @Composable
 internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.KeepInViewWhileTyping(modifier: androidx.compose.ui.Modifier, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.ColumnScope, kotlin.Unit>): kotlin.Unit
@@ -732,6 +740,16 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.KeepInViewWhile
   params:
     - modifier: STABLE (marked @Stable or @Immutable)
     - content: STABLE (composable function type)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.ModeSwitch(isRegistering: kotlin.Boolean, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, enabled: kotlin.Boolean): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - isRegistering: STABLE (primitive type)
+    - onClick: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+    - enabled: STABLE (primitive type)
 
 @Composable
 internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.NewUsernameTextField(state: androidx.compose.foundation.text.input.TextFieldState, modifier: androidx.compose.ui.Modifier, enabled: kotlin.Boolean, isError: kotlin.Boolean): kotlin.Unit
@@ -752,11 +770,13 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.OnFormEdit(fiel
     - onEdit: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.Panel(shape: androidx.compose.ui.graphics.Shape, modifier: androidx.compose.ui.Modifier, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.ColumnScope, kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.Panel(shape: androidx.compose.ui.graphics.Shape, verticalPadding: androidx.compose.ui.unit.Dp, footer: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - shape: STABLE (marked @Stable or @Immutable)
+    - verticalPadding: STABLE (marked @Stable or @Immutable)
+    - footer: STABLE (composable function type)
     - modifier: STABLE (marked @Stable or @Immutable)
     - content: STABLE (composable function type)
 
@@ -790,24 +810,23 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.Requirement(labe
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.SheetLayout(layout: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthLayout, height: androidx.compose.ui.unit.Dp, frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, form: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.SheetLayout(layout: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthLayout, frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, slots: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthSlots, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - layout: STABLE (class with no mutable properties)
-    - height: STABLE (marked @Stable or @Immutable)
     - frame: STABLE (marked @Stable or @Immutable)
     - covers: STABLE (known stable type)
     - onBackClick: STABLE (function type)
+    - slots: STABLE (marked @Stable or @Immutable)
     - modifier: STABLE (marked @Stable or @Immutable)
-    - form: STABLE (composable function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.SideBySideHeader(frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, logoSize: androidx.compose.ui.unit.Dp, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.SideBySideHeader(isRegistering: kotlin.Boolean, logoSize: androidx.compose.ui.unit.Dp, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
-    - frame: STABLE (marked @Stable or @Immutable)
+    - isRegistering: STABLE (primitive type)
     - logoSize: STABLE (marked @Stable or @Immutable)
     - modifier: STABLE (marked @Stable or @Immutable)
 
@@ -822,11 +841,11 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.SignInFields(in
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.StackedHeader(frame: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthFrame, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.StackedHeader(isRegistering: kotlin.Boolean, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
-    - frame: STABLE (marked @Stable or @Immutable)
+    - isRegistering: STABLE (primitive type)
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
@@ -837,6 +856,15 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.Subtitle(text: k
     - text: STABLE (String is immutable)
     - modifier: STABLE (marked @Stable or @Immutable)
     - textAlign: STABLE (known stable type)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.SwitchingForm(isRegistering: kotlin.Boolean, modifier: androidx.compose.ui.Modifier, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction1<@[ParameterName(name = \): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - isRegistering: STABLE (primitive type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+    - content: STABLE (composable function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.profile.auth.Title(text: kotlin.String, style: androidx.compose.ui.text.TextStyle, modifier: androidx.compose.ui.Modifier, textAlign: androidx.compose.ui.text.style.TextAlign?): kotlin.Unit
@@ -864,6 +892,20 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.ruleLabel(rule: 
   restartable: false
   params:
     - rule: UNSTABLE (cross-module type without @Stable/@Immutable)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.subtitle(isRegistering: kotlin.Boolean): kotlin.String
+  skippable: false
+  restartable: false
+  params:
+    - isRegistering: STABLE (primitive type)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.auth.title(isRegistering: kotlin.Boolean): kotlin.String
+  skippable: false
+  restartable: false
+  params:
+    - isRegistering: STABLE (primitive type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.profile.overview.AuthenticatedUserProfile(state: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewState.Authenticated, modifier: androidx.compose.ui.Modifier, onChangeAvatar: kotlin.Function1<android.net.Uri, kotlin.Unit>, onLogoutClick: kotlin.Function0<kotlin.Unit>, onSyncClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
