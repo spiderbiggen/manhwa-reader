@@ -38,6 +38,7 @@ tasks.withType<StabilityCheckTask>().configureEach {
 }
 
 dependencies {
+    implementation(project(":design"))
     implementation(project(":domain"))
 
     implementation(libs.androidX.core.ktx)

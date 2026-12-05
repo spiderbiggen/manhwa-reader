@@ -2,12 +2,12 @@ package com.spiderbiggen.manga.presentation.ui.profile.overview
 
 import android.net.Uri
 import androidx.lifecycle.ViewModel
+import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.domain.usecase.auth.Logout
 import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
-import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.extensions.suspended
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices

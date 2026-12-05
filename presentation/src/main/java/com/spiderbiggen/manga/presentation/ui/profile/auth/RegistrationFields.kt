@@ -17,8 +17,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.components.input.PasswordTextField
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.input.PasswordTextField
 import com.spiderbiggen.manga.presentation.extensions.asString
 
 @Composable

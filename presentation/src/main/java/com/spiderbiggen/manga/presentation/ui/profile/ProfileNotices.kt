@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.profile
 
-import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
+import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow

@@ -2,9 +2,9 @@ package com.spiderbiggen.manga.presentation.ui.profile.state
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
-import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.extensions.launchDefault
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlinx.coroutines.flow.MutableSharedFlow

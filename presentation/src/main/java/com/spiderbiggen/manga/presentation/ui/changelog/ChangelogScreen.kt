@@ -33,11 +33,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.spiderbiggen.manga.design.components.plus
+import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
+import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import com.spiderbiggen.manga.domain.model.release.ChangeKind
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.plus
-import com.spiderbiggen.manga.presentation.components.topappbar.MangaTopAppBar
-import com.spiderbiggen.manga.presentation.theme.MangaReaderTheme
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import kotlinx.collections.immutable.persistentListOf
 

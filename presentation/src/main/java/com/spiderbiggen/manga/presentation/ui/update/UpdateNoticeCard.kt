@@ -16,8 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.theme.MangaReaderTheme
 
 /** A tonal card that tells the user a new version exists, or that the app was just updated. */
 @Composable

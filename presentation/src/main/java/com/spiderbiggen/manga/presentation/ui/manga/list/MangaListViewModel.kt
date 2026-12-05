@@ -1,6 +1,7 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list
 
 import androidx.lifecycle.ViewModel
+import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.id.MangaId
 import com.spiderbiggen.manga.domain.model.manga.MangaFilter
@@ -8,7 +9,6 @@ import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
 import com.spiderbiggen.manga.domain.usecase.manga.MangaFilterSettings
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
-import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.extensions.launchDefault
 import com.spiderbiggen.manga.presentation.extensions.suspended

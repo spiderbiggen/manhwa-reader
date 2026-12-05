@@ -11,6 +11,7 @@ This is a multi-module Android application for reading manga/manhwa built with m
 - **app**: Main Android application module
 - **domain**: Kotlin/JVM module containing business logic, use cases, and models; it has no project-module dependencies but does use external Kotlin, Arrow, serialization, coroutine, datetime, and immutable-collection libraries
 - **data**: Data access layer with repositories and data sources
+- **design**: Design system with the theme and the reusable Compose components; it has no project-module dependencies and knows nothing about domain models
 - **presentation**: UI layer with Compose screens, ViewModels, and UI components
 
 ### Build Requirements
@@ -174,6 +175,8 @@ value class MangaId(val value: String)
 
 ### UI Development
 - Use Jetpack Compose for all UI
+- Put colours, shapes, typography and reusable components in the `design` module; feature code takes them from `MaterialTheme` instead of defining its own
+- Prefer a Material 3 component over a custom one
 - Prefer stateless composables
 - Use `remember` for expensive computations
 - Use proper preview annotations for Compose previews
@@ -186,7 +189,7 @@ value class MangaId(val value: String)
 2. Run tests: `./gradlew test`
 3. Generate and inspect coverage: `./gradlew coverage`
 4. Run static analysis: `./gradlew detekt lint`
-5. Check Compose stability: `./gradlew app:stabilityCheck presentation:stabilityCheck`
+5. Check Compose stability: `./gradlew app:stabilityCheck design:stabilityCheck presentation:stabilityCheck`
 6. Ensure build passes: `./gradlew build` (if necessary)
 
 CI runs these checks for every pull request; see `.github/workflows/ci_check.yaml`. If the stability check fails because of an intentional change, such as a new composable, run `./gradlew stabilityDump`, review the diff of the `.stability` files, and commit it.
@@ -217,7 +220,8 @@ CI runs these checks for every pull request; see `.github/workflows/ci_check.yam
 
 ### Module Dependencies
 - **app** depends on: data, domain, presentation
-- **presentation** depends on: domain
+- **presentation** depends on: design, domain
+- **design**: No project-module dependencies
 - **data** depends on: domain
 - **domain**: No project-module dependencies; external Kotlin, Arrow, serialization, coroutine, datetime, and immutable-collection dependencies are declared in its Gradle file
 

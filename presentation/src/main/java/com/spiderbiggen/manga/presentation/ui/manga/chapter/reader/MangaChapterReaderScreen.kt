@@ -70,16 +70,16 @@ import coil3.compose.asPainter
 import coil3.compose.rememberAsyncImagePainter
 import coil3.request.ErrorResult
 import coil3.request.SuccessResult
+import com.spiderbiggen.manga.design.components.FavoriteToggle
+import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
+import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import com.spiderbiggen.manga.domain.model.chapter.SurroundingChapters
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.R.drawable.arrow_back
-import com.spiderbiggen.manga.presentation.components.FavoriteToggle
 import com.spiderbiggen.manga.presentation.components.PreloadImages
 import com.spiderbiggen.manga.presentation.components.ReaderScaffold
-import com.spiderbiggen.manga.presentation.components.topappbar.MangaTopAppBar
 import com.spiderbiggen.manga.presentation.image.ChapterImageLoaderQualifier
-import com.spiderbiggen.manga.presentation.theme.MangaReaderTheme
 import kotlinx.collections.immutable.persistentListOf
 import org.koin.compose.koinInject
 

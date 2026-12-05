@@ -2,9 +2,9 @@ package com.spiderbiggen.manga.presentation.ui.profile.password
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.usecase.auth.ChangePassword
-import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.ui.profile.auth.THROTTLED_MESSAGE

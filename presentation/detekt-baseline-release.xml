@@ -23,7 +23,6 @@
     <ID>UnsafeCallOnNullableType:MangaChapterReaderScreen.kt:ResourcesCompat.getDrawable( context.resources, R.mipmap.preview_cover_placeholder, null, )!!</ID>
     <ID>UnsafeCallOnNullableType:MangaCoverCard.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
     <ID>UnsafeCallOnNullableType:MangaListScreen.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
-    <ID>UnusedPrivateFunction:FavoriteToggle.kt:@PreviewDynamicColors @PreviewLightDark @Composable private fun FavoriteTogglePreview</ID>
     <ID>UnusedPrivateFunction:LoginScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun LoginScreenPreview</ID>
     <ID>UnusedPrivateFunction:MangaChapterListScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewManga</ID>
     <ID>UnusedPrivateFunction:MangaChapterReaderScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewReadChapterScreen</ID>

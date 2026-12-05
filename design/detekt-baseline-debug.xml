@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>UnusedPrivateFunction:FavoriteToggle.kt:@PreviewDynamicColors @PreviewLightDark @Composable private fun FavoriteTogglePreview</ID>
+  </CurrentIssues>
+</SmellBaseline>

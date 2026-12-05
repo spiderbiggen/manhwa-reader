@@ -24,7 +24,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.spiderbiggen.manga.presentation.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
