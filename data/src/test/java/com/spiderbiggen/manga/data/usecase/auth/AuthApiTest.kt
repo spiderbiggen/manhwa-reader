@@ -1,11 +1,9 @@
 package com.spiderbiggen.manga.data.usecase.auth
 
-import arrow.core.Either
 import com.spiderbiggen.manga.data.source.remote.impl.AuthServiceImpl
 import com.spiderbiggen.manga.data.source.remote.refreshSession
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.AppError.Auth.ValidationError
-import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -268,7 +266,6 @@ class AuthApiTest {
                 AuthServiceImpl(client(handler)),
                 store,
                 FakeCurrentUserFetcher(),
-                SynchronizeWithRemote { Either.Right(Unit) },
                 resetter,
             )
         login("reader", "old password", newPassword)
