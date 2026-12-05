@@ -10,16 +10,17 @@ import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
 import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.extensions.suspended
+import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import java.net.URI
 import kotlin.time.Clock
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.TimeZone
 
@@ -30,13 +31,13 @@ class ProfileOverviewViewModel(
     private val updateAvatar: UpdateAvatar,
     private val synchronizeWithRemote: SynchronizeWithRemote,
     private val formatAppError: FormatAppError,
+    notices: ProfileNotices,
 ) : ViewModel() {
 
     private val isChangingAvatar: MutableStateFlow<Boolean> = MutableStateFlow(false)
     private val isSynchronizing: MutableStateFlow<Boolean> = MutableStateFlow(false)
     private val _snackbarFlow = MutableSharedFlow<SnackbarData>()
-    val snackbarFlow: SharedFlow<SnackbarData>
-        get() = _snackbarFlow.asSharedFlow()
+    val snackbarFlow: Flow<SnackbarData> = merge(_snackbarFlow, notices.notices)
 
     val state: StateFlow<ProfileOverviewViewState> =
         screenStateFlow()

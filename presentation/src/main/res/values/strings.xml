@@ -18,7 +18,13 @@
     <string name="replace_password_action">Save and sign in</string>
     <string name="replace_password_prompt">Not now?</string>
     <string name="replace_password_back">Back to sign in</string>
+    <string name="change_password_title">Change password</string>
+    <string name="change_password_subtitle">You stay signed in here. All your other devices are signed out.</string>
+    <string name="change_password_current">Current password</string>
     <string name="change_password_new">New password</string>
+    <string name="change_password_current_required">Enter your current password</string>
+    <string name="change_password_wrong_current">That isn\'t your current password.</string>
+    <string name="change_password_action">Change password</string>
     <string name="profile_avatar">Your avatar</string>
     <string name="profile_edit_avatar">Edit avatar</string>
     <string name="profile_sync">Sync</string>

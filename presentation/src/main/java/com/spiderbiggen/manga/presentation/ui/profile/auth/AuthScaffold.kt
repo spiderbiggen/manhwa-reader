@@ -59,6 +59,7 @@ enum class AuthForm {
 
     /** Choosing a new password, which an account can require before it signs in. */
     ReplacePassword,
+    ChangePassword,
 }
 
 /** What the frame of the screen shows around the form. [account] names whose password it is. */

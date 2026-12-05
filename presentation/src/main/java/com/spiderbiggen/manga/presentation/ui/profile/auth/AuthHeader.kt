@@ -68,6 +68,7 @@ private fun title(form: AuthForm): String =
             AuthForm.SignIn -> R.string.login_title
             AuthForm.Register -> R.string.registration_title
             AuthForm.ReplacePassword -> R.string.replace_password_title
+            AuthForm.ChangePassword -> R.string.change_password_title
         }
     )
 
@@ -77,6 +78,7 @@ private fun subtitle(form: AuthForm, account: String): String =
         AuthForm.SignIn -> stringResource(R.string.login_subtitle)
         AuthForm.Register -> stringResource(R.string.registration_subtitle)
         AuthForm.ReplacePassword -> stringResource(R.string.replace_password_subtitle, account)
+        AuthForm.ChangePassword -> stringResource(R.string.change_password_subtitle)
     }
 
 @Composable
