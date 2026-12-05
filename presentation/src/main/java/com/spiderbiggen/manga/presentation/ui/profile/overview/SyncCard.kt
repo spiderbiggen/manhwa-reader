@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.design.components.card.ContentCard
 import com.spiderbiggen.manga.design.components.card.ContentCardDefaults
+import com.spiderbiggen.manga.design.components.input.AccentButtonDefaults
 import com.spiderbiggen.manga.presentation.R
 import kotlinx.coroutines.isActive
 
@@ -75,10 +76,11 @@ private fun SyncButton(
     modifier: Modifier = Modifier,
 ) {
     val rotation = rememberRotationAnimation(isSynchronizing)
-    FilledTonalButton(
+    Button(
         onClick = onClick,
         modifier = modifier.heightIn(min = 48.dp),
         enabled = !isSynchronizing,
+        colors = AccentButtonDefaults.tonalButtonColors(),
     ) {
         Icon(
             painterResource(R.drawable.sync),

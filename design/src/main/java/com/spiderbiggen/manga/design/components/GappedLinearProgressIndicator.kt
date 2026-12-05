@@ -23,6 +23,11 @@ import androidx.compose.ui.util.fastCoerceIn
 import kotlin.math.abs
 import kotlin.math.min
 
+/**
+ * A linear progress indicator that keeps unfinished progress visibly unfinished. Material draws
+ * progress close to the end, such as 253 of 254 chapters, much like a full bar. This one always
+ * leaves room for the gap and the stop indicator until the progress is complete.
+ */
 @Composable
 fun GappedLinearProgressIndicator(
     progress: () -> Float,

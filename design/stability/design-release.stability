@@ -86,6 +86,12 @@ public fun com.spiderbiggen.manga.design.components.input.AccentButtonDefaults.f
   params:
 
 @Composable
+public fun com.spiderbiggen.manga.design.components.input.AccentButtonDefaults.tonalButtonColors(): androidx.compose.material3.ButtonColors
+  skippable: false
+  restartable: false
+  params:
+
+@Composable
 public fun com.spiderbiggen.manga.design.components.input.ButtonWithLoadingState(isLoading: kotlin.Boolean, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.RowScope, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
