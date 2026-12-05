@@ -18,8 +18,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.components.InkyLogo
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.InkyLogo
 
 @Composable
 internal fun SideBySideHeader(

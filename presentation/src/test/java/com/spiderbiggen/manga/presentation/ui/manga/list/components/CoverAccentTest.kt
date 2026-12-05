@@ -1,7 +1,7 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list.components
 
 import androidx.compose.ui.graphics.Color
-import com.spiderbiggen.manga.presentation.theme.lightness
+import com.spiderbiggen.manga.design.theme.lightness
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

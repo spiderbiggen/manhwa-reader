@@ -52,7 +52,7 @@ jobs:
           - task: detekt
             gradle-tasks: detekt
           - task: stability
-            gradle-tasks: app:stabilityCheck presentation:stabilityCheck
+            gradle-tasks: app:stabilityCheck design:stabilityCheck presentation:stabilityCheck
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

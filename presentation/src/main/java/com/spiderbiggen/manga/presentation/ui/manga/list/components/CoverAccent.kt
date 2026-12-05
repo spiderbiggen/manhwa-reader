@@ -1,7 +1,7 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list.components
 
 import androidx.compose.ui.graphics.Color
-import com.spiderbiggen.manga.presentation.theme.coerceLightnessAtMost
+import com.spiderbiggen.manga.design.theme.coerceLightnessAtMost
 
 // Keeps the white title text legible; colors at or below the cap are left untouched.
 internal const val MAX_ACCENT_LIGHTNESS_FOR_WHITE_TEXT = 0.35f

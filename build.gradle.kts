@@ -45,6 +45,7 @@ sonar {
 dependencies {
     add("kover", project(":app"))
     add("kover", project(":data"))
+    add("kover", project(":design"))
     add("kover", project(":domain"))
     add("kover", project(":presentation"))
 }

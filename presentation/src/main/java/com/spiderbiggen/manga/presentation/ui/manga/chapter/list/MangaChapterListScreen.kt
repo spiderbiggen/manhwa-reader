@@ -5,20 +5,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -37,7 +35,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -58,17 +55,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessStarted
+import com.spiderbiggen.manga.design.components.FavoriteToggle
+import com.spiderbiggen.manga.design.components.list.ReadStateListItem
+import com.spiderbiggen.manga.design.components.plus
+import com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox
+import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
+import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import com.spiderbiggen.manga.domain.model.chapter.Chapter
 import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.FavoriteToggle
-import com.spiderbiggen.manga.presentation.components.ReadStateCard
-import com.spiderbiggen.manga.presentation.components.plus
-import com.spiderbiggen.manga.presentation.components.pulltorefresh.PullToRefreshBox
-import com.spiderbiggen.manga.presentation.components.section
-import com.spiderbiggen.manga.presentation.components.topappbar.MangaTopAppBar
-import com.spiderbiggen.manga.presentation.theme.MangaReaderTheme
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.model.ChapterRowData
 import kotlin.time.Clock.System.now
 import kotlin.time.Duration.Companion.milliseconds
@@ -227,24 +223,26 @@ private fun ChaptersList(
         modifier = modifier,
         state = lazyListState,
         contentPadding = contentPadding + PaddingValues(horizontal = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(1.dp),
+        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
-        section(
-            header = chapterListHeader,
-            items = chapters,
-            key = { item -> item.id.value },
-        ) { item, shape ->
+        item(contentType = "header") {
+            Text(
+                text = chapterListHeader,
+                style = MaterialTheme.typography.titleLargeEmphasized,
+                modifier = Modifier.padding(bottom = 4.dp),
+            )
+        }
+        itemsIndexed(items = chapters, key = { _, item -> item.id.value }) { index, item ->
             ChapterRow(
                 item = item,
+                shapes = ListItemDefaults.segmentedShapes(index = index, count = chapters.size),
                 navigateToChapter = onChapterClick,
                 modifier =
                     Modifier.animateItem(
-                            fadeInSpec = floatAnimationSpec,
-                            placementSpec = intOffsetAnimateSpec,
-                            fadeOutSpec = floatAnimationSpec,
-                        )
-                        .defaultMinSize(minHeight = 48.dp),
-                shape = shape,
+                        fadeInSpec = floatAnimationSpec,
+                        placementSpec = intOffsetAnimateSpec,
+                        fadeOutSpec = floatAnimationSpec,
+                    ),
             )
         }
     }
@@ -253,36 +251,21 @@ private fun ChaptersList(
 @Composable
 private fun ChapterRow(
     item: ChapterRowData,
+    shapes: ListItemShapes,
     navigateToChapter: (ChapterId) -> Unit,
     modifier: Modifier = Modifier,
-    shape: Shape = CardDefaults.elevatedShape,
 ) {
-    ReadStateCard(
+    ReadStateListItem(
         isRead = item.isRead,
+        shapes = shapes,
         onClick = dropUnlessStarted { navigateToChapter(item.id) },
-        shape = shape,
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Row(
-            modifier =
-                Modifier.heightIn(min = 48.dp)
-                    .padding(start = 8.dp, top = 8.dp, end = 16.dp, bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            NumberDisplay(item)
-            Column(verticalArrangement = Arrangement.Center) {
-                Text(
-                    text = item.date,
-                    style =
-                        when {
-                            item.isRead -> MaterialTheme.typography.titleMedium
-                            else -> MaterialTheme.typography.titleMediumEmphasized
-                        },
-                )
-                item.title?.let {
+        modifier = modifier,
+        leadingContent = { NumberDisplay(item) },
+        supportingContent =
+            item.title?.let { title ->
+                {
                     Text(
-                        text = it,
+                        text = title,
                         style =
                             when {
                                 item.isRead -> MaterialTheme.typography.bodyMedium
@@ -292,8 +275,16 @@ private fun ChapterRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-            }
-        }
+            },
+    ) {
+        Text(
+            text = item.date,
+            style =
+                when {
+                    item.isRead -> MaterialTheme.typography.titleMedium
+                    else -> MaterialTheme.typography.titleMediumEmphasized
+                },
+        )
     }
 }
 
@@ -301,7 +292,7 @@ private fun ChapterRow(
 private fun NumberDisplay(item: ChapterRowData, modifier: Modifier = Modifier) {
     val maxTextWidth = rememberMaxTextWidth(MaterialTheme.typography.titleLargeEmphasized)
     val padding = with(LocalDensity.current) { 3.sp.toDp() }
-    // Read numbers follow the dimmed content colour of their card.
+    // Read numbers follow the dimmed content colour of their row.
     val color = if (item.isRead) Color.Unspecified else MaterialTheme.colorScheme.primary
     Row(
         modifier = modifier.widthIn(min = maxTextWidth),
@@ -317,7 +308,7 @@ private fun NumberDisplay(item: ChapterRowData, modifier: Modifier = Modifier) {
                     else -> MaterialTheme.typography.titleLargeEmphasized
                 },
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxHeight().alignBy { 0 },
+            modifier = Modifier.alignBy { 0 },
         )
         item.subIndex?.let {
             Text(

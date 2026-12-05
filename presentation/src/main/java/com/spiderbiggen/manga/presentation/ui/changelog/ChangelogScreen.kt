@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -19,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,11 +33,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.spiderbiggen.manga.design.components.card.ContentCard
+import com.spiderbiggen.manga.design.components.plus
+import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
+import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import com.spiderbiggen.manga.domain.model.release.ChangeKind
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.plus
-import com.spiderbiggen.manga.presentation.components.topappbar.MangaTopAppBar
-import com.spiderbiggen.manga.presentation.theme.MangaReaderTheme
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import kotlinx.collections.immutable.persistentListOf
 
@@ -154,41 +155,26 @@ private fun ReleaseCard(
     isInstalled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-    ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(release.version, style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        text = release.date,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                if (isInstalled) InstalledChip()
+    ContentCard(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(release.version, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = release.date,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
-            release.groups.forEach { group -> ChangeGroup(group) }
+            if (isInstalled) {
+                Badge(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ) {
+                    Text(stringResource(R.string.changelog_installed))
+                }
+            }
         }
-    }
-}
-
-@Composable
-private fun InstalledChip(modifier: Modifier = Modifier) {
-    Surface(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-    ) {
-        Text(
-            text = stringResource(R.string.changelog_installed),
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.labelMedium,
-        )
+        release.groups.forEach { group -> ChangeGroup(group) }
     }
 }
 

@@ -9,8 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.components.input.ButtonWithLoadingState
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.input.ButtonWithLoadingState
 
 private const val SECONDS_PER_MINUTE = 60
 

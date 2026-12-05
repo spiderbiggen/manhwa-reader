@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
@@ -30,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.theme.PanelDefaults
 import com.spiderbiggen.manga.presentation.ui.profile.auth.AuthBackButton
 import com.spiderbiggen.manga.presentation.ui.profile.auth.AuthLayout
 import com.spiderbiggen.manga.presentation.ui.profile.auth.CoverWall
@@ -38,8 +38,6 @@ import com.spiderbiggen.manga.presentation.ui.profile.auth.authLayoutFor
 import com.spiderbiggen.manga.presentation.ui.profile.auth.centeredPanelWidth
 import com.spiderbiggen.manga.presentation.ui.profile.auth.endCardPlacement
 import kotlinx.collections.immutable.ImmutableList
-
-private val sheetCorner = 28.dp
 
 /** How far down the avatar starts, which leaves covers showing above the sheet. */
 private val coverHeight = 168.dp
@@ -110,8 +108,8 @@ private fun ProfileSheet(
         Box(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             Surface(
                 modifier = Modifier.matchParentSize().padding(top = coverHeight + avatarSize / 2),
-                shape = RoundedCornerShape(topStart = sheetCorner, topEnd = sheetCorner),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                shape = PanelDefaults.sheetShape,
+                color = PanelDefaults.containerColor,
             ) {}
             ProfileColumn(
                 modifier =
@@ -136,7 +134,7 @@ private fun ProfileCard(
     Surface(
         modifier = modifier.fillMaxHeight(),
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = PanelDefaults.containerColor,
     ) {
         BoxWithConstraints(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
             ProfileColumn(

@@ -9,15 +9,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -30,10 +27,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.components.card.ContentCard
+import com.spiderbiggen.manga.design.components.card.ContentCardDefaults
+import com.spiderbiggen.manga.design.components.input.AccentButtonDefaults
 import com.spiderbiggen.manga.presentation.R
 import kotlinx.coroutines.isActive
 
-private const val TONAL_ALPHA = 0.14f
 private const val TURN_MILLIS = 1000
 private const val FULL_TURN = 360f
 
@@ -41,13 +40,8 @@ private const val FULL_TURN = 360f
 
 @Composable
 internal fun SyncCard(state: SyncState, onSyncClick: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = profileCardColor(),
-    ) {
+    ContentCard(modifier = modifier, colors = ContentCardDefaults.raisedColors()) {
         Row(
-            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -86,11 +80,7 @@ private fun SyncButton(
         onClick = onClick,
         modifier = modifier.heightIn(min = 48.dp),
         enabled = !isSynchronizing,
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary.copy(alpha = TONAL_ALPHA),
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            ),
+        colors = AccentButtonDefaults.tonalButtonColors(),
     ) {
         Icon(
             painterResource(R.drawable.sync),

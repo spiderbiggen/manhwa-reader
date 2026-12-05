@@ -9,8 +9,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.AuthRoute
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.navigateToAuth
 import com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordRoute

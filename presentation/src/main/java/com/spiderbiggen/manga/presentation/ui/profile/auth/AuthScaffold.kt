@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,13 +41,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.theme.PanelDefaults
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import kotlinx.collections.immutable.ImmutableList
 
 internal val authFormMaxWidth = 400.dp
-private val sheetCorner = 28.dp
-
 /** How much of the covers stays above the sheet at least, which leaves room for the back button. */
 private val minCoverHeight = 96.dp
 
@@ -129,8 +127,8 @@ private fun SheetLayout(
                         Modifier.align(Alignment.BottomCenter)
                             .padding(top = minCoverHeight)
                             .fillMaxWidth(),
-                    shape = RoundedCornerShape(topStart = sheetCorner, topEnd = sheetCorner),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    shape = PanelDefaults.sheetShape,
+                    color = PanelDefaults.containerColor,
                 ) {
                     Column(
                         modifier = Modifier.navigationBarsPadding().padding(24.dp),
@@ -231,7 +229,7 @@ private fun Panel(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    Surface(modifier, shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+    Surface(modifier, shape = shape, color = PanelDefaults.containerColor) {
         BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             Column(
                 modifier =

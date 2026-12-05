@@ -12,8 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.components.animation.ExpressiveAnimatedVisibility
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.animation.ExpressiveAnimatedVisibility
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 
 // Leaves a 28dp picture in the 40dp icon button, with room for the progress indicator around it.

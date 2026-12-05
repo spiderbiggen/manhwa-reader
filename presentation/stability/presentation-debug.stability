@@ -15,37 +15,6 @@ public fun com.spiderbiggen.manga.presentation.components.AvatarImage(model: kot
     - fallbackTint: STABLE (marked @Stable or @Immutable)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.components.FavoriteToggle(isFavorite: kotlin.Boolean, modifier: androidx.compose.ui.Modifier, contentColor: androidx.compose.ui.graphics.Color, favoriteContentColor: androidx.compose.ui.graphics.Color): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - isFavorite: STABLE (primitive type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - contentColor: STABLE (marked @Stable or @Immutable)
-    - favoriteContentColor: STABLE (marked @Stable or @Immutable)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.GappedLinearProgressIndicator(progress: kotlin.Function0<kotlin.Float>, modifier: androidx.compose.ui.Modifier, color: androidx.compose.ui.graphics.Color, trackColor: androidx.compose.ui.graphics.Color, strokeCap: androidx.compose.ui.graphics.StrokeCap, gapSize: androidx.compose.ui.unit.Dp, stopSize: androidx.compose.ui.unit.Dp, drawStopIndicator: @[ExtensionFunctionType] kotlin.Function1<androidx.compose.ui.graphics.drawscope.DrawScope, kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - progress: STABLE (function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - color: STABLE (marked @Stable or @Immutable)
-    - trackColor: STABLE (marked @Stable or @Immutable)
-    - strokeCap: STABLE (marked @Stable or @Immutable)
-    - gapSize: STABLE (marked @Stable or @Immutable)
-    - stopSize: STABLE (marked @Stable or @Immutable)
-    - drawStopIndicator: STABLE (function type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.InkyLogo(modifier: androidx.compose.ui.Modifier): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - modifier: STABLE (marked @Stable or @Immutable)
-
-@Composable
 public fun com.spiderbiggen.manga.presentation.components.PreloadImages(lazyListState: androidx.compose.foundation.lazy.LazyListState, items: kotlinx.collections.immutable.ImmutableList<kotlin.String>, preloadCount: kotlin.Int, imageLoader: coil3.ImageLoader?): kotlin.Unit
   skippable: true
   restartable: true
@@ -113,17 +82,6 @@ public fun com.spiderbiggen.manga.presentation.components.ProfileIconUnauthentic
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.components.ReadStateCard(isRead: kotlin.Boolean, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, shape: androidx.compose.ui.graphics.Shape, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.ColumnScope, kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - isRead: STABLE (primitive type)
-    - onClick: STABLE (function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - shape: STABLE (marked @Stable or @Immutable)
-    - content: STABLE (composable function type)
-
-@Composable
 public fun com.spiderbiggen.manga.presentation.components.ReaderScaffold(lazyListState: androidx.compose.foundation.lazy.LazyListState, modifier: androidx.compose.ui.Modifier, containerColor: androidx.compose.ui.graphics.Color, topBar: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, bottomBar: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, snackbarHost: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.PaddingValues, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
@@ -134,29 +92,6 @@ public fun com.spiderbiggen.manga.presentation.components.ReaderScaffold(lazyLis
     - topBar: STABLE (composable function type)
     - bottomBar: STABLE (composable function type)
     - snackbarHost: STABLE (composable function type)
-    - content: STABLE (composable function type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.SectionDefaults.largeShape(): androidx.compose.foundation.shape.CornerBasedShape
-  skippable: false
-  restartable: false
-  params:
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.SectionDefaults.smallShape(): androidx.compose.foundation.shape.CornerBasedShape
-  skippable: false
-  restartable: false
-  params:
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.SectionItem(isFirst: kotlin.Boolean, isLast: kotlin.Boolean, largeShape: androidx.compose.foundation.shape.CornerBasedShape, smallShape: androidx.compose.foundation.shape.CornerBasedShape, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.ui.graphics.Shape, kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - isFirst: STABLE (primitive type)
-    - isLast: STABLE (primitive type)
-    - largeShape: STABLE (marked @Stable or @Immutable)
-    - smallShape: STABLE (marked @Stable or @Immutable)
     - content: STABLE (composable function type)
 
 @Composable
@@ -176,92 +111,6 @@ private fun com.spiderbiggen.manga.presentation.components.SystemBarsVisibilityE
     - visible: STABLE (primitive type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.components.animation.ExpressiveAnimatedVisibility(visible: kotlin.Boolean, modifier: androidx.compose.ui.Modifier, label: kotlin.String, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.animation.AnimatedVisibilityScope, kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - visible: STABLE (primitive type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - label: STABLE (String is immutable)
-    - content: STABLE (composable function type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.fusedShape(topShape: androidx.compose.foundation.shape.CornerBasedShape, bottomShape: androidx.compose.foundation.shape.CornerBasedShape, density: androidx.compose.ui.unit.Density): androidx.compose.ui.graphics.Shape
-  skippable: false
-  restartable: false
-  params:
-    - topShape: STABLE (marked @Stable or @Immutable)
-    - bottomShape: STABLE (marked @Stable or @Immutable)
-    - density: STABLE (marked @Stable or @Immutable)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.input.AccentButtonDefaults.buttonColors(): androidx.compose.material3.ButtonColors
-  skippable: false
-  restartable: false
-  params:
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.input.AccentButtonDefaults.filledIconButtonColors(): androidx.compose.material3.IconButtonColors
-  skippable: false
-  restartable: false
-  params:
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.input.ButtonWithLoadingState(isLoading: kotlin.Boolean, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.RowScope, kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - isLoading: STABLE (primitive type)
-    - onClick: STABLE (function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - content: STABLE (composable function type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.input.PasswordTextField(state: androidx.compose.foundation.text.input.TextFieldState, modifier: androidx.compose.ui.Modifier, autofillType: androidx.compose.ui.autofill.ContentType, imeAction: androidx.compose.ui.text.input.ImeAction, enabled: kotlin.Boolean, isError: kotlin.Boolean, supportingText: kotlin.String?, label: kotlin.String, onKeyboardAction: androidx.compose.foundation.text.input.KeyboardActionHandler?): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - state: STABLE (marked @Stable or @Immutable)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - autofillType: UNSTABLE (cross-module type without @Stable/@Immutable)
-    - imeAction: RUNTIME (requires runtime check)
-    - enabled: STABLE (primitive type)
-    - isError: STABLE (primitive type)
-    - supportingText: STABLE (class with no mutable properties)
-    - label: STABLE (String is immutable)
-    - onKeyboardAction: STABLE (marked @Stable or @Immutable)
-
-@Composable
-private fun com.spiderbiggen.manga.presentation.components.input.PasswordVisibilityToggle(isVisible: kotlin.Boolean, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, enabled: kotlin.Boolean): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - isVisible: STABLE (primitive type)
-    - onClick: STABLE (function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - enabled: STABLE (primitive type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.plus(paddingValues: androidx.compose.foundation.layout.PaddingValues): androidx.compose.foundation.layout.PaddingValues
-  skippable: false
-  restartable: false
-  params:
-    - paddingValues: STABLE (marked @Stable or @Immutable)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.pulltorefresh.PullToRefreshBox(isRefreshing: kotlin.Boolean, onRefresh: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, state: androidx.compose.material3.pulltorefresh.PullToRefreshState, contentAlignment: androidx.compose.ui.Alignment, topOffSet: kotlin.Function0<kotlin.Int>, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.BoxScope, kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - isRefreshing: STABLE (primitive type)
-    - onRefresh: STABLE (function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - state: STABLE (marked @Stable or @Immutable)
-    - contentAlignment: STABLE (marked @Stable or @Immutable)
-    - topOffSet: STABLE (function type)
-    - content: STABLE (composable function type)
-
-@Composable
 public fun com.spiderbiggen.manga.presentation.components.rememberManualScrollState(listState: androidx.compose.foundation.lazy.LazyListState): androidx.compose.runtime.State<kotlin.Boolean>
   skippable: false
   restartable: false
@@ -276,30 +125,6 @@ public fun com.spiderbiggen.manga.presentation.components.rememberManualScrollSt
     - interactionSource: STABLE (marked @Stable or @Immutable)
     - hasItems: STABLE (function type)
     - canScrollBackwards: STABLE (function type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.topappbar.MangaTopAppBar(title: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, navigationIcon: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, actions: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.RowScope, kotlin.Unit>, expandedHeight: androidx.compose.ui.unit.Dp, windowInsets: androidx.compose.foundation.layout.WindowInsets, colors: androidx.compose.material3.TopAppBarColors, scrollBehavior: androidx.compose.material3.TopAppBarScrollBehavior?, contentPadding: androidx.compose.foundation.layout.PaddingValues): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - title: STABLE (composable function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-    - navigationIcon: STABLE (composable function type)
-    - actions: STABLE (composable function type)
-    - expandedHeight: STABLE (marked @Stable or @Immutable)
-    - windowInsets: STABLE (marked @Stable or @Immutable)
-    - colors: STABLE (marked @Stable or @Immutable)
-    - scrollBehavior: STABLE (marked @Stable or @Immutable)
-    - contentPadding: STABLE (marked @Stable or @Immutable)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.topappbar.scrollWithContentBehavior(state: androidx.compose.material3.TopAppBarState, canScroll: kotlin.Function0<kotlin.Boolean>, reverseLayout: kotlin.Boolean): androidx.compose.material3.TopAppBarScrollBehavior
-  skippable: false
-  restartable: false
-  params:
-    - state: STABLE (marked @Stable or @Immutable)
-    - canScroll: STABLE (function type)
-    - reverseLayout: STABLE (primitive type)
 
 @Composable
 public fun com.spiderbiggen.manga.presentation.framework.adapter.InterruptBackHandler(enabled: kotlin.Boolean): kotlin.Unit
@@ -324,28 +149,20 @@ private fun com.spiderbiggen.manga.presentation.framework.adapter.calculateStatu
   params:
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.theme.AppTheme(darkTheme: kotlin.Boolean, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - darkTheme: STABLE (primitive type)
-    - content: STABLE (composable function type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.theme.MangaReaderTheme(darkTheme: kotlin.Boolean, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - darkTheme: STABLE (primitive type)
-    - content: STABLE (composable function type)
-
-@Composable
 private fun com.spiderbiggen.manga.presentation.ui.changelog.ChangeGroup(group: com.spiderbiggen.manga.presentation.ui.changelog.ChangeGroupViewData, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - group: STABLE (marked @Stable or @Immutable)
     - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+public fun com.spiderbiggen.manga.presentation.ui.changelog.ChangelogScreen(viewModel: com.spiderbiggen.manga.presentation.ui.changelog.ChangelogViewModel, onBackClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - viewModel: UNSTABLE (has mutable properties or unstable members)
+    - onBackClick: STABLE (function type)
 
 @Composable
 internal fun com.spiderbiggen.manga.presentation.ui.changelog.ChangelogScreen(state: com.spiderbiggen.manga.presentation.ui.changelog.ChangelogViewState, installedVersion: kotlin.String, onBackClick: kotlin.Function0<kotlin.Unit>, onRetryClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
@@ -356,13 +173,6 @@ internal fun com.spiderbiggen.manga.presentation.ui.changelog.ChangelogScreen(st
     - installedVersion: STABLE (String is immutable)
     - onBackClick: STABLE (function type)
     - onRetryClick: STABLE (function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-
-@Composable
-private fun com.spiderbiggen.manga.presentation.ui.changelog.InstalledChip(modifier: androidx.compose.ui.Modifier): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
@@ -441,14 +251,14 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.chapter.list.ChapterLis
     - topAppBarScrollBehavior: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.manga.chapter.list.ChapterRow(item: com.spiderbiggen.manga.presentation.ui.manga.chapter.list.model.ChapterRowData, navigateToChapter: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.ChapterId, kotlin.Unit>, modifier: androidx.compose.ui.Modifier, shape: androidx.compose.ui.graphics.Shape): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.manga.chapter.list.ChapterRow(item: com.spiderbiggen.manga.presentation.ui.manga.chapter.list.model.ChapterRowData, shapes: androidx.compose.material3.ListItemShapes, navigateToChapter: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.ChapterId, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - item: STABLE (marked @Stable or @Immutable)
+    - shapes: STABLE (marked @Stable or @Immutable)
     - navigateToChapter: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
-    - shape: STABLE (marked @Stable or @Immutable)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.manga.chapter.list.ChaptersList(chapters: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.chapter.list.model.ChapterRowData>, onChapterClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.ChapterId, kotlin.Unit>, modifier: androidx.compose.ui.Modifier, contentPadding: androidx.compose.foundation.layout.PaddingValues, lazyListState: androidx.compose.foundation.lazy.LazyListState): kotlin.Unit
@@ -1038,35 +848,13 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.title(form: com.
     - form: STABLE (class with no mutable properties)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.overview.AboutRow(icon: kotlin.Int, title: kotlin.String, subtitle: kotlin.String?, isHighlighted: kotlin.Boolean, shape: androidx.compose.ui.graphics.Shape, onClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - icon: STABLE (primitive type)
-    - title: STABLE (String is immutable)
-    - subtitle: STABLE (String is immutable)
-    - isHighlighted: STABLE (primitive type)
-    - shape: STABLE (marked @Stable or @Immutable)
-    - onClick: STABLE (function type)
-
-@Composable
 internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.AboutRows(version: kotlin.String, availableVersion: kotlin.String?, onChangelog: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - version: STABLE (String is immutable)
-    - availableVersion: STABLE (String is immutable)
+    - availableVersion: STABLE (class with no mutable properties)
     - onChangelog: STABLE (function type)
-    - modifier: STABLE (marked @Stable or @Immutable)
-
-@Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRow(content: com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRowContent, shape: androidx.compose.ui.graphics.Shape, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - content: STABLE (marked @Stable or @Immutable)
-    - shape: STABLE (marked @Stable or @Immutable)
-    - onClick: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
@@ -1079,10 +867,11 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRows
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.overview.NewBadge(modifier: androidx.compose.ui.Modifier): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.profile.overview.ChangelogTrailing(hasUpdate: kotlin.Boolean, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
+    - hasUpdate: STABLE (primitive type)
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
@@ -1142,7 +931,7 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverv
     - state: STABLE (marked @Stable or @Immutable)
     - covers: STABLE (known stable type)
     - snackbarHostState: STABLE (marked @Stable or @Immutable)
-    - availableVersion: STABLE (String is immutable)
+    - availableVersion: STABLE (class with no mutable properties)
     - actions: STABLE (marked @Stable or @Immutable)
 
 @Composable
@@ -1183,12 +972,6 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.SyncCard(st
     - state: STABLE (marked @Stable or @Immutable)
     - onSyncClick: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
-
-@Composable
-internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.profileCardColor(): androidx.compose.ui.graphics.Color
-  skippable: false
-  restartable: false
-  params:
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.profile.overview.rememberRotationAnimation(enabled: kotlin.Boolean): androidx.compose.runtime.State<kotlin.Float>
@@ -1262,3 +1045,4 @@ public fun com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard(notice
     - onDismiss: STABLE (function type)
     - onShowChangelog: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
+

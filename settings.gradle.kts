@@ -30,6 +30,8 @@ include(":app")
 
 include(":data")
 
+include(":design")
+
 include(":domain")
 
 include(":presentation")
