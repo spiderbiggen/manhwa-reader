@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -16,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.components.card.ContentCard
+import com.spiderbiggen.manga.design.components.card.ContentCardDefaults
 import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import com.spiderbiggen.manga.presentation.R
 
@@ -36,25 +37,20 @@ fun UpdateNoticeCard(
                 stringResource(R.string.update_updated_title, notice.version) to
                     stringResource(R.string.update_updated_body)
         }
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    ContentCard(
+        modifier = modifier,
+        colors = ContentCardDefaults.noticeColors(),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(body, style = MaterialTheme.typography.bodyMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_dismiss)) }
-                Button(onClick = onShowChangelog) {
-                    Text(stringResource(R.string.update_whats_new))
-                }
-            }
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        Text(body, style = MaterialTheme.typography.bodyMedium)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_dismiss)) }
+            Button(onClick = onShowChangelog) { Text(stringResource(R.string.update_whats_new)) }
         }
     }
 }

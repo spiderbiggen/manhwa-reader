@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.design.components.animation.ExpressiveAnimatedVisibility
 import com.spiderbiggen.manga.design.components.input.AccentButtonDefaults
+import com.spiderbiggen.manga.design.theme.PanelDefaults
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.AvatarImage
 import kotlinx.coroutines.launch
@@ -56,7 +57,7 @@ internal fun ProfileAvatar(
         }
 
     Box(modifier.size(avatarSize), contentAlignment = Alignment.Center) {
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Surface(shape = CircleShape, color = PanelDefaults.containerColor) {
             key(state.avatarUrl, state.updatedAt) {
                 AvatarImage(
                     model = state.avatarUrl,

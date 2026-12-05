@@ -51,6 +51,16 @@ class ThemeTest {
     }
 
     @Test
+    fun `given each scheme when something lies on a panel then it is lighter than the panel`() {
+        schemes.forEach { (name, scheme) ->
+            assertTrue(
+                "raised container, $name scheme",
+                scheme.raisedContainer.luminance() > scheme.surfaceContainerLow.luminance(),
+            )
+        }
+    }
+
+    @Test
     fun `given both schemes when a button is filled then it has the same colours`() {
         assertEquals(lightScheme.primaryContainer, darkScheme.primaryContainer)
         assertEquals(lightScheme.onPrimaryContainer, darkScheme.onPrimaryContainer)

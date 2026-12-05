@@ -1,24 +1,22 @@
 package com.spiderbiggen.manga.presentation.ui.profile.overview
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.spiderbiggen.manga.design.components.list.MenuListItem
 import com.spiderbiggen.manga.presentation.R
 
 /** The way to the changelog with the version of the app, and of the update when one is waiting. */
@@ -29,84 +27,42 @@ internal fun AboutRows(
     onChangelog: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         Text(
             text = stringResource(R.string.profile_about),
             modifier = Modifier.padding(start = 16.dp, bottom = 4.dp).fillMaxWidth(),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelLarge,
         )
-        AboutRow(
-            icon = R.drawable.history,
+        MenuListItem(
             title = stringResource(R.string.changelog_title),
-            subtitle =
+            icon = R.drawable.history,
+            shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+            onClick = onChangelog,
+            supportingText =
                 if (availableVersion == null) {
                     stringResource(R.string.profile_version, version)
                 } else {
                     stringResource(R.string.profile_version_update, version, availableVersion)
                 },
             isHighlighted = availableVersion != null,
-            shape = RoundedCornerShape(outerCorner),
-            onClick = onChangelog,
+            trailingContent = { ChangelogTrailing(hasUpdate = availableVersion != null) },
         )
     }
 }
 
 @Composable
-private fun AboutRow(
-    @DrawableRes icon: Int,
-    title: String,
-    subtitle: String?,
-    isHighlighted: Boolean,
-    shape: Shape,
-    onClick: () -> Unit,
-) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = shape,
-        color = profileCardColor(),
-    ) {
-        Row(
-            modifier = Modifier.heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary)
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.bodyLarge)
-                if (subtitle != null) {
-                    Text(
-                        text = subtitle,
-                        color =
-                            if (isHighlighted) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            }
-            if (isHighlighted) NewBadge()
-            Icon(
-                painterResource(R.drawable.chevron_forward),
-                null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun NewBadge(modifier: Modifier = Modifier) {
-    Surface(
+private fun ChangelogTrailing(hasUpdate: Boolean, modifier: Modifier = Modifier) {
+    Row(
         modifier = modifier,
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(R.string.profile_update_badge),
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-            style = MaterialTheme.typography.labelSmall,
-        )
+        if (hasUpdate) {
+            Badge(containerColor = MaterialTheme.colorScheme.primary) {
+                Text(stringResource(R.string.profile_update_badge))
+            }
+        }
+        Icon(painterResource(R.drawable.chevron_forward), null)
     }
 }
