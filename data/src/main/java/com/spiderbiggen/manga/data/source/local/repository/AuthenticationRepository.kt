@@ -7,6 +7,7 @@ import arrow.core.Either
 import arrow.core.raise.either
 import com.spiderbiggen.manga.data.source.local.preferences.AuthenticationPreferences
 import com.spiderbiggen.manga.data.source.local.preferences.AuthenticationPreferencesSerializer
+import com.spiderbiggen.manga.data.source.local.preferences.SERIES_API_VERSION
 import com.spiderbiggen.manga.data.source.remote.model.auth.TokenEntity
 import com.spiderbiggen.manga.data.source.remote.model.user.UserEntity
 import com.spiderbiggen.manga.data.usecase.appError
@@ -29,6 +30,13 @@ interface AuthenticationStore {
     ): Either<AppError, Unit>
 }
 
+/** The session, together with how far it has been synchronized. */
+interface SynchronizationStore : AuthenticationStore {
+    suspend fun getAuthenticatedState(): Either<AppError, AuthenticationPreferences.Authenticated?>
+
+    suspend fun saveLastSynchronizationTime(time: Instant): Either<AppError, Unit>
+}
+
 private val Context.authdataStore by
     dataStore(
         fileName = "auth-preferences",
@@ -39,7 +47,7 @@ private val Context.authdataStore by
             ),
     )
 
-class AuthenticationRepository(context: Context) : AuthenticationStore {
+class AuthenticationRepository(context: Context) : SynchronizationStore {
 
     private val dataStore = context.authdataStore
 
@@ -47,7 +55,7 @@ class AuthenticationRepository(context: Context) : AuthenticationStore {
         appError { dataStore.updateData { AuthenticationPreferences.Unauthenticated } }
     }
 
-    suspend fun getAuthenticatedState():
+    override suspend fun getAuthenticatedState():
         Either<AppError, AuthenticationPreferences.Authenticated?> = either {
         appError { dataStore.data.firstOrNull() as? AuthenticationPreferences.Authenticated }
     }
@@ -103,13 +111,17 @@ class AuthenticationRepository(context: Context) : AuthenticationStore {
         (result as? AuthenticationPreferences.Authenticated)?.user
     }
 
-    suspend fun saveLastSynchronizationTime(time: Instant): Either<AppError, Unit> = either {
-        appError {
-            dataStore.updateData { data ->
-                val authenticated =
-                    (data as? AuthenticationPreferences.Authenticated) ?: return@updateData data
-                authenticated.copy(lastSynchronizationTime = time)
+    override suspend fun saveLastSynchronizationTime(time: Instant): Either<AppError, Unit> =
+        either {
+            appError {
+                dataStore.updateData { data ->
+                    val authenticated =
+                        (data as? AuthenticationPreferences.Authenticated) ?: return@updateData data
+                    authenticated.copy(
+                        lastSynchronizationTime = time,
+                        synchronizedApiVersion = SERIES_API_VERSION,
+                    )
+                }
             }
         }
-    }
 }

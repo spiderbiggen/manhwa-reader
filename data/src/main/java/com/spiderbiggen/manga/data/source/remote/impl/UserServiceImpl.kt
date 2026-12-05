@@ -2,9 +2,9 @@ package com.spiderbiggen.manga.data.source.remote.impl
 
 import com.spiderbiggen.manga.data.source.remote.UserService
 import com.spiderbiggen.manga.data.source.remote.model.user.FavoriteState
-import com.spiderbiggen.manga.data.source.remote.model.user.ReadState
+import com.spiderbiggen.manga.data.source.remote.model.user.SeriesReadState
+import com.spiderbiggen.manga.data.source.remote.model.user.SourceState
 import com.spiderbiggen.manga.data.source.remote.model.user.UserEntity
-import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.MangaId
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -45,7 +45,7 @@ class UserServiceImpl(private val client: HttpClient) : UserService {
 
     override suspend fun getFavorites(since: Instant?): Map<MangaId, FavoriteState> =
         client
-            .get("api/v1/users/favorites") {
+            .get("api/v2/users/favorites") {
                 parameter("since", since)
             }
             .body()
@@ -54,24 +54,39 @@ class UserServiceImpl(private val client: HttpClient) : UserService {
         updates: Map<MangaId, FavoriteState>
     ): Map<MangaId, FavoriteState> =
         client
-            .post("api/v1/users/favorites") {
+            .post("api/v2/users/favorites") {
                 compress("gzip")
                 setBody(updates)
             }
             .body()
 
-    override suspend fun getReadProgress(since: Instant?): Map<ChapterId, ReadState> =
+    override suspend fun getReads(since: Instant?): List<SeriesReadState> =
         client
-            .get("api/v1/users/reads") {
+            .get("api/v2/users/reads") {
                 parameter("since", since)
             }
             .body()
 
-    override suspend fun updateReadProgress(
-        updates: Map<ChapterId, ReadState>
-    ): Map<ChapterId, ReadState> =
+    override suspend fun updateReads(updates: List<SeriesReadState>): List<SeriesReadState> =
         client
-            .post("api/v1/users/reads") {
+            .post("api/v2/users/reads") {
+                compress("gzip")
+                setBody(updates)
+            }
+            .body()
+
+    override suspend fun getSources(since: Instant?): Map<MangaId, SourceState> =
+        client
+            .get("api/v2/users/sources") {
+                parameter("since", since)
+            }
+            .body()
+
+    override suspend fun updateSources(
+        updates: Map<MangaId, SourceState>
+    ): Map<MangaId, SourceState> =
+        client
+            .post("api/v2/users/sources") {
                 compress("gzip")
                 setBody(updates)
             }

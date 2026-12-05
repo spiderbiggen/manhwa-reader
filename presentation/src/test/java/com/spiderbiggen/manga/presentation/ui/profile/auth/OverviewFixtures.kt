@@ -4,12 +4,13 @@ import com.spiderbiggen.manga.domain.model.id.MangaId
 import com.spiderbiggen.manga.domain.model.manga.Manga
 import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
 import kotlin.time.Instant
+import kotlinx.collections.immutable.persistentListOf
 
 internal fun overview(cover: String, updatedAt: Long): MangaForOverview =
     MangaForOverview(
         manga =
             Manga(
-                source = "source",
+                sources = persistentListOf("source"),
                 id = MangaId(cover),
                 title = cover,
                 coverImage = cover,

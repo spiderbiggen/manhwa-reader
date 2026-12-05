@@ -3,8 +3,8 @@ package com.spiderbiggen.manga.data.di
 import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
 import com.spiderbiggen.manga.data.source.remote.usecase.CurrentUserFetcher
 import com.spiderbiggen.manga.data.source.remote.usecase.FetchCurrentUser
-import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteChapters
-import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteManga
+import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteSeries
+import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteSeriesChapters
 import com.spiderbiggen.manga.data.source.remote.usecase.ResetBearerToken
 import com.spiderbiggen.manga.data.usecase.auth.ChangePasswordImpl
 import com.spiderbiggen.manga.data.usecase.auth.LoginImpl
@@ -26,17 +26,19 @@ import com.spiderbiggen.manga.data.usecase.manga.GetMangaImpl
 import com.spiderbiggen.manga.data.usecase.manga.GetOverviewMangaImpl
 import com.spiderbiggen.manga.data.usecase.manga.UpdateMangaFromRemoteImpl
 import com.spiderbiggen.manga.data.usecase.manga.mapper.ToDomainManga
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToLocalManga
+import com.spiderbiggen.manga.data.usecase.manga.mapper.ToLocalSeries
 import com.spiderbiggen.manga.data.usecase.read.IsReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadUpToChapterImpl
 import com.spiderbiggen.manga.data.usecase.read.ToggleReadImpl
 import com.spiderbiggen.manga.data.usecase.release.AppUpdatesImpl
 import com.spiderbiggen.manga.data.usecase.release.GetChangelogImpl
+import com.spiderbiggen.manga.data.usecase.remote.MigrateLegacyState
 import com.spiderbiggen.manga.data.usecase.remote.UpdateStateFromRemoteImpl
 import com.spiderbiggen.manga.data.usecase.user.GetLastSynchronizationTimeImpl
 import com.spiderbiggen.manga.data.usecase.user.GetUserImpl
 import com.spiderbiggen.manga.data.usecase.user.MapUserEntity
+import com.spiderbiggen.manga.data.usecase.user.SynchronizeState
 import com.spiderbiggen.manga.data.usecase.user.SynchronizeWithRemoteImpl
 import com.spiderbiggen.manga.data.usecase.user.profile.UpdateAvatarImpl
 import com.spiderbiggen.manga.domain.usecase.auth.ChangePassword
@@ -87,7 +89,7 @@ val useCaseModule = module {
     singleOf(::GetSurroundingChaptersImpl) { bind<GetSurroundingChapters>() }
     singleOf(::GetOverviewChaptersImpl) { bind<GetOverviewChapters>() }
     singleOf(::IsFavoriteFlowImpl) { bind<IsFavoriteFlow>() }
-    single { GetChapterImagesImpl(get(named<BaseUrl>()), get()) } bind GetChapterImages::class
+    singleOf(::GetChapterImagesImpl) { bind<GetChapterImages>() }
     singleOf(::ToggleFavoriteImpl) { bind<ToggleFavorite>() }
     singleOf(::IsReadImpl) { bind<IsReadFlow>() }
     singleOf(::SetReadImpl) { bind<SetRead>() }
@@ -103,11 +105,13 @@ val useCaseModule = module {
     factoryOf(::ResetBearerToken) { bind<BearerTokenResetter>() }
     factory { MapUserEntity(get(named<BaseUrl>())) }
     factoryOf(::RefreshAccessToken)
-    factoryOf(::GetRemoteChapters)
-    factoryOf(::GetRemoteManga)
+    singleOf(::MigrateLegacyState)
+    factoryOf(::SynchronizeState)
+    factoryOf(::GetRemoteSeriesChapters)
+    factoryOf(::GetRemoteSeries)
     factoryOf(::ToLocalChapter)
     factoryOf(::ToDomainChapter)
-    factoryOf(::ToLocalManga)
+    factoryOf(::ToLocalSeries)
     factoryOf(::ToDomainManga)
     factoryOf(::DecodeAvatarBitmap)
     factoryOf(::EncodeBitmap)

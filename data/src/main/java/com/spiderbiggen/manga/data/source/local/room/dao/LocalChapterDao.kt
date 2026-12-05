@@ -2,7 +2,9 @@ package com.spiderbiggen.manga.data.source.local.room.dao
 
 import androidx.room3.Dao
 import androidx.room3.Query
+import androidx.room3.Transaction
 import androidx.room3.Upsert
+import com.spiderbiggen.manga.data.source.local.room.model.chapter.ChapterKey
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterEntity
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterForOverview
 import com.spiderbiggen.manga.domain.model.id.ChapterId
@@ -12,37 +14,44 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface LocalChapterDao {
-    @Upsert suspend fun insert(chapter: List<LocalChapterEntity>)
+    @Upsert suspend fun insert(chapters: List<LocalChapterEntity>)
 
-    @Query("SELECT * FROM chapter where id = :id")
+    @Query("DELETE FROM chapter WHERE series_id = :seriesId")
+    suspend fun deleteForSeries(seriesId: MangaId)
+
+    /** Replaces the chapters of a series, which also drops the ones that are gone. */
+    @Transaction
+    suspend fun replace(seriesId: MangaId, chapters: List<LocalChapterEntity>) {
+        deleteForSeries(seriesId)
+        insert(chapters)
+    }
+
+    @Query("SELECT * FROM chapter WHERE id = :id LIMIT 1")
     suspend fun get(id: ChapterId): LocalChapterEntity?
 
     @Query(
-        "SELECT * FROM chapter WHERE manga_id = :mangaId ORDER BY index_num DESC, COALESCE(sub_index, 0) DESC"
+        "SELECT updated_at FROM chapter WHERE series_id = :seriesId ORDER BY updated_at DESC LIMIT 1"
     )
-    fun flowByMangaId(mangaId: MangaId): Flow<List<LocalChapterEntity>>
-
-    @Query(
-        "SELECT updated_at FROM chapter WHERE manga_id = :mangaId ORDER BY updated_at DESC LIMIT 1"
-    )
-    suspend fun getLastUpdatedAtByMangaId(mangaId: MangaId): Instant?
+    suspend fun getLastUpdatedAtBySeriesId(seriesId: MangaId): Instant?
 
     @Query(
         """
         SELECT c.*, COALESCE(r.is_read, 0) as is_read
         FROM chapter c
-            LEFT JOIN chapter_read_status r ON c.id = r.id
-        WHERE c.manga_id = :mangaId 
-        ORDER BY index_num DESC, COALESCE(sub_index, 0) DESC
+            LEFT JOIN series_read r ON r.series_id = c.series_id
+                AND r.index_num = c.index_num AND r.sub_index = c.sub_index
+        WHERE c.series_id = :seriesId
+        ORDER BY c.index_num DESC, c.sub_index DESC
         """
     )
-    fun getFlowForMangaOverview(mangaId: MangaId): Flow<List<LocalChapterForOverview>>
+    fun getFlowForSeriesOverview(seriesId: MangaId): Flow<List<LocalChapterForOverview>>
 
     @Query(
         """
         SELECT c.*, COALESCE(r.is_read, 0) as is_read
         FROM chapter c
-            LEFT JOIN chapter_read_status r ON c.id = r.id
+            LEFT JOIN series_read r ON r.series_id = c.series_id
+                AND r.index_num = c.index_num AND r.sub_index = c.sub_index
         WHERE c.id = :id
         LIMIT 1
         """
@@ -50,35 +59,28 @@ interface LocalChapterDao {
     fun getFlowForChapterOverview(id: ChapterId): Flow<LocalChapterForOverview?>
 
     @Query(
-        "SELECT * FROM chapter WHERE manga_id = :mangaId ORDER BY index_num DESC, COALESCE(sub_index, 0) DESC"
-    )
-    suspend fun getForMangaId(mangaId: MangaId): List<LocalChapterEntity>
-
-    @Query("DELETE FROM chapter WHERE manga_id = :mangaId AND id NOT IN (:knownIds)")
-    suspend fun removeUnknown(mangaId: MangaId, knownIds: List<ChapterId>)
-
-    @Query(
         """
-        SELECT c1.id FROM chapter c1 LEFT JOIN chapter c2 USING (manga_id)
+        SELECT c1.series_id, c1.index_num, c1.sub_index
+        FROM chapter c1 JOIN chapter c2 ON c1.series_id = c2.series_id
         WHERE c2.id = :id
             AND (
                 c1.index_num < c2.index_num
-                OR (c1.index_num = c2.index_num AND COALESCE(c1.sub_index, 0) < COALESCE(c2.sub_index, 0))
+                OR (c1.index_num = c2.index_num AND c1.sub_index < c2.sub_index)
             )
-        ORDER BY c1.index_num DESC, COALESCE(c1.sub_index, 0) DESC
+        ORDER BY c1.index_num DESC, c1.sub_index DESC
         """
     )
-    suspend fun getPreviousChapterIds(id: ChapterId): List<ChapterId>
+    suspend fun getPreviousChapterKeys(id: ChapterId): List<ChapterKey>
 
     @Query(
         """
-        SELECT c1.id FROM chapter c1 LEFT JOIN chapter c2 USING (manga_id)
-        WHERE c2.id = :id 
+        SELECT c1.id FROM chapter c1 JOIN chapter c2 ON c1.series_id = c2.series_id
+        WHERE c2.id = :id
             AND (
-                c1.index_num < c2.index_num 
-                OR (c1.index_num = c2.index_num AND COALESCE(c1.sub_index, 0) < COALESCE(c2.sub_index, 0))
+                c1.index_num < c2.index_num
+                OR (c1.index_num = c2.index_num AND c1.sub_index < c2.sub_index)
             )
-        ORDER BY c1.index_num DESC, COALESCE(c1.sub_index, 0) DESC
+        ORDER BY c1.index_num DESC, c1.sub_index DESC
         LIMIT 1
         """
     )
@@ -86,13 +88,13 @@ interface LocalChapterDao {
 
     @Query(
         """
-        SELECT c1.id FROM chapter c1 LEFT JOIN chapter c2 USING (manga_id)
-        WHERE c2.id = :id 
+        SELECT c1.id FROM chapter c1 JOIN chapter c2 ON c1.series_id = c2.series_id
+        WHERE c2.id = :id
             AND (
-                c1.index_num > c2.index_num 
-                OR (c1.index_num = c2.index_num AND COALESCE(c1.sub_index, 0) > COALESCE(c2.sub_index, 0))
+                c1.index_num > c2.index_num
+                OR (c1.index_num = c2.index_num AND c1.sub_index > c2.sub_index)
             )
-        ORDER BY c1.index_num ASC, COALESCE(c1.sub_index, 0) ASC
+        ORDER BY c1.index_num ASC, c1.sub_index ASC
         LIMIT 1
         """
     )
