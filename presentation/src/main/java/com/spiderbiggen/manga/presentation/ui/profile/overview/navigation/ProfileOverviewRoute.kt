@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.NavKey
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileCoversViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileNavigationActions
 import com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverview
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewModel
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 
@@ -25,8 +26,11 @@ fun EntryProviderScope<NavKey>.profileOverviewDestination(
     entry<ProfileOverviewRoute> {
         val coversViewModel: ProfileCoversViewModel = koinViewModel()
         val covers by coversViewModel.covers.collectAsStateWithLifecycle()
+        val updateViewModel: UpdateNoticeViewModel = koinViewModel()
+        val updateNotice by updateViewModel.notice.collectAsStateWithLifecycle()
         ProfileOverview(
             viewModel = koinViewModel(),
+            updateNotice = updateNotice,
             covers = covers,
             snackbarHostState = snackbarHostState,
             navigation = navigation,

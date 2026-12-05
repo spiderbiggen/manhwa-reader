@@ -7,6 +7,9 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.spiderbiggen.manga.presentation.navigation.popUpToInclusive
+import com.spiderbiggen.manga.presentation.ui.changelog.navigation.ChangelogRoute
+import com.spiderbiggen.manga.presentation.ui.changelog.navigation.changelogDestination
+import com.spiderbiggen.manga.presentation.ui.changelog.navigation.navigateToChangelog
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.navigation.MangaChapterListRoute
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.navigation.mangaChapterListDestination
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.navigation.navigateToMangaList
@@ -28,7 +31,9 @@ fun EntryProviderScope<NavKey>.manga(
         profileState = profileState,
         onProfileClick = { backStack.navigateToProfile(profileState.value) },
         onMangaClick = backStack::navigateToMangaList,
+        onChangelogClick = backStack::navigateToChangelog,
     )
+    changelogDestination(onBackClick = { backStack.popUpToInclusive<ChangelogRoute>() })
     mangaChapterListDestination(
         snackbarHostState = snackbarHostState,
         onBackClick = { backStack.popUpToInclusive<MangaChapterListRoute>() },

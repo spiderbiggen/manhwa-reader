@@ -31,6 +31,8 @@ import com.spiderbiggen.manga.data.usecase.read.IsReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadUpToChapterImpl
 import com.spiderbiggen.manga.data.usecase.read.ToggleReadImpl
+import com.spiderbiggen.manga.data.usecase.release.AppUpdatesImpl
+import com.spiderbiggen.manga.data.usecase.release.GetChangelogImpl
 import com.spiderbiggen.manga.data.usecase.remote.UpdateStateFromRemoteImpl
 import com.spiderbiggen.manga.data.usecase.user.GetLastSynchronizationTimeImpl
 import com.spiderbiggen.manga.data.usecase.user.GetUserImpl
@@ -53,6 +55,8 @@ import com.spiderbiggen.manga.domain.usecase.read.IsReadFlow
 import com.spiderbiggen.manga.domain.usecase.read.SetRead
 import com.spiderbiggen.manga.domain.usecase.read.SetReadUpToChapter
 import com.spiderbiggen.manga.domain.usecase.read.ToggleRead
+import com.spiderbiggen.manga.domain.usecase.release.AppUpdates
+import com.spiderbiggen.manga.domain.usecase.release.GetChangelog
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateChaptersFromRemote
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateMangaFromRemote
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
@@ -92,6 +96,8 @@ val useCaseModule = module {
     singleOf(::UpdateStateFromRemoteImpl) { bind<UpdateStateFromRemote>() }
     singleOf(::UpdateMangaFromRemoteImpl) { bind<UpdateMangaFromRemote>() }
     singleOf(::UpdateChaptersFromRemoteImpl) { bind<UpdateChaptersFromRemote>() }
+    single { AppUpdatesImpl(get(), get(), get(named<InstalledVersion>())) } bind AppUpdates::class
+    single { GetChangelogImpl(get(), get(named<InstalledVersion>())) } bind GetChangelog::class
 
     factoryOf(::FetchCurrentUser) { bind<CurrentUserFetcher>() }
     factoryOf(::ResetBearerToken) { bind<BearerTokenResetter>() }

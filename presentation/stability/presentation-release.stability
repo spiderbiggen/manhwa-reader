@@ -340,6 +340,50 @@ public fun com.spiderbiggen.manga.presentation.theme.MangaReaderTheme(darkTheme:
     - content: STABLE (composable function type)
 
 @Composable
+private fun com.spiderbiggen.manga.presentation.ui.changelog.ChangeGroup(group: com.spiderbiggen.manga.presentation.ui.changelog.ChangeGroupViewData, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - group: STABLE (marked @Stable or @Immutable)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+internal fun com.spiderbiggen.manga.presentation.ui.changelog.ChangelogScreen(state: com.spiderbiggen.manga.presentation.ui.changelog.ChangelogViewState, installedVersion: kotlin.String, onBackClick: kotlin.Function0<kotlin.Unit>, onRetryClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - state: STABLE (marked @Stable or @Immutable)
+    - installedVersion: STABLE (String is immutable)
+    - onBackClick: STABLE (function type)
+    - onRetryClick: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.changelog.InstalledChip(modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.changelog.ReleaseCard(release: com.spiderbiggen.manga.presentation.ui.changelog.ReleaseViewData, isInstalled: kotlin.Boolean, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - release: STABLE (marked @Stable or @Immutable)
+    - isInstalled: STABLE (primitive type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.changelog.ReleaseList(state: com.spiderbiggen.manga.presentation.ui.changelog.ChangelogViewState.Ready, installedVersion: kotlin.String, contentPadding: androidx.compose.foundation.layout.PaddingValues): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - state: STABLE (marked @Stable or @Immutable)
+    - installedVersion: STABLE (String is immutable)
+    - contentPadding: STABLE (marked @Stable or @Immutable)
+
+@Composable
 public fun com.spiderbiggen.manga.presentation.ui.main.MainContent(): kotlin.Unit
   skippable: true
   restartable: true
@@ -538,11 +582,14 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.FilterSheet(active
     - onDismiss: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaGrid(mangas: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, modifier: androidx.compose.ui.Modifier, contentPadding: androidx.compose.foundation.layout.PaddingValues, lazyGridState: androidx.compose.foundation.lazy.grid.LazyGridState, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, onFavoriteClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaGrid(mangas: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, contentPadding: androidx.compose.foundation.layout.PaddingValues, lazyGridState: androidx.compose.foundation.lazy.grid.LazyGridState, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, onFavoriteClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - mangas: STABLE (known stable type)
+    - updateNotice: STABLE (marked @Stable or @Immutable)
+    - onDismissUpdate: STABLE (function type)
+    - onChangelogClick: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
     - contentPadding: STABLE (marked @Stable or @Immutable)
     - lazyGridState: STABLE (marked @Stable or @Immutable)
@@ -550,7 +597,7 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaGrid(mangas: 
     - onFavoriteClick: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(viewModel: com.spiderbiggen.manga.presentation.ui.manga.list.MangaListViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(viewModel: com.spiderbiggen.manga.presentation.ui.manga.list.MangaListViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -559,9 +606,12 @@ public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(vie
     - profileState: STABLE (marked @Stable or @Immutable)
     - onProfileClick: STABLE (function type)
     - onMangaClick: STABLE (function type)
+    - updateNotice: STABLE (marked @Stable or @Immutable)
+    - onDismissUpdate: STABLE (function type)
+    - onChangelogClick: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(state: com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(state: com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -572,6 +622,9 @@ public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(sta
     - onAction: STABLE (function type)
     - onProfileClick: STABLE (function type)
     - onMangaClick: STABLE (function type)
+    - updateNotice: STABLE (marked @Stable or @Immutable)
+    - onDismissUpdate: STABLE (function type)
+    - onChangelogClick: STABLE (function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListTopAppBar(topAppBarScrollBehavior: androidx.compose.material3.TopAppBarScrollBehavior, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, activeFilterCount: kotlin.Int, onProfileClick: kotlin.Function0<kotlin.Unit>, onFilterClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
@@ -585,7 +638,7 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListTopAppBar
     - onFilterClick: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaOverviewContent(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, manga: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, activeFilters: kotlinx.collections.immutable.ImmutableSet<com.spiderbiggen.manga.domain.model.manga.MangaFilter>, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaOverviewContent(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, manga: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, activeFilters: kotlinx.collections.immutable.ImmutableSet<com.spiderbiggen.manga.domain.model.manga.MangaFilter>, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -597,6 +650,9 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaOverviewConte
     - onAction: STABLE (function type)
     - onProfileClick: STABLE (function type)
     - onMangaClick: STABLE (function type)
+    - updateNotice: STABLE (marked @Stable or @Immutable)
+    - onDismissUpdate: STABLE (function type)
+    - onChangelogClick: STABLE (function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.manga.list.components.CoverDetails(title: kotlin.String, isRead: kotlin.Boolean, accentColor: androidx.compose.ui.graphics.Color, progress: kotlin.Function0<kotlin.Float>): kotlin.Unit
@@ -982,6 +1038,28 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.auth.title(form: com.
     - form: STABLE (class with no mutable properties)
 
 @Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.overview.AboutRow(icon: kotlin.Int, title: kotlin.String, subtitle: kotlin.String?, isHighlighted: kotlin.Boolean, shape: androidx.compose.ui.graphics.Shape, onClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - icon: STABLE (primitive type)
+    - title: STABLE (String is immutable)
+    - subtitle: STABLE (String is immutable)
+    - isHighlighted: STABLE (primitive type)
+    - shape: STABLE (marked @Stable or @Immutable)
+    - onClick: STABLE (function type)
+
+@Composable
+internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.AboutRows(version: kotlin.String, availableVersion: kotlin.String?, onChangelog: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - version: STABLE (String is immutable)
+    - availableVersion: STABLE (String is immutable)
+    - onChangelog: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
 private fun com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRow(content: com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRowContent, shape: androidx.compose.ui.graphics.Shape, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
@@ -998,6 +1076,13 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRows
   params:
     - onChangePassword: STABLE (function type)
     - onSignOut: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.overview.NewBadge(modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
@@ -1039,7 +1124,7 @@ internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileIden
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverview(viewModel: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewModel, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, snackbarHostState: androidx.compose.material3.SnackbarHostState, navigation: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileNavigationActions): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverview(viewModel: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewModel, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, snackbarHostState: androidx.compose.material3.SnackbarHostState, navigation: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileNavigationActions, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -1047,15 +1132,17 @@ public fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOvervi
     - covers: STABLE (known stable type)
     - snackbarHostState: STABLE (marked @Stable or @Immutable)
     - navigation: STABLE (marked @Stable or @Immutable)
+    - updateNotice: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewContent(state: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewState, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, snackbarHostState: androidx.compose.material3.SnackbarHostState, actions: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileActions): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewContent(state: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewState, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, snackbarHostState: androidx.compose.material3.SnackbarHostState, availableVersion: kotlin.String?, actions: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileActions): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - state: STABLE (marked @Stable or @Immutable)
     - covers: STABLE (known stable type)
     - snackbarHostState: STABLE (marked @Stable or @Immutable)
+    - availableVersion: STABLE (String is immutable)
     - actions: STABLE (marked @Stable or @Immutable)
 
 @Composable
@@ -1166,3 +1253,12 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.password.currentPassw
     - state: STABLE (marked @Stable or @Immutable)
     - isMissing: STABLE (primitive type)
 
+@Composable
+public fun com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard(notice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData, onDismiss: kotlin.Function0<kotlin.Unit>, onShowChangelog: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - notice: STABLE (marked @Stable or @Immutable)
+    - onDismiss: STABLE (function type)
+    - onShowChangelog: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
