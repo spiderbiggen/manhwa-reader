@@ -24,14 +24,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
-import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import com.spiderbiggen.manga.presentation.ui.profile.auth.AuthBackButton
 import com.spiderbiggen.manga.presentation.ui.profile.auth.AuthLayout
 import com.spiderbiggen.manga.presentation.ui.profile.auth.CoverWall
@@ -155,7 +153,7 @@ private fun ProfileCard(
     }
 }
 
-/** The account from the avatar down, with the app version at the bottom. */
+/** The account from the avatar down. */
 @Composable
 private fun ProfileColumn(
     avatar: @Composable () -> Unit,
@@ -177,6 +175,5 @@ private fun ProfileColumn(
         avatar()
         content()
         Spacer(Modifier.weight(1f))
-        Text(LocalAppVersion.current, style = MaterialTheme.typography.labelSmall)
     }
 }
