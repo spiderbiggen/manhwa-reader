@@ -1,7 +1,7 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list.model
 
 import androidx.compose.runtime.Immutable
-import com.spiderbiggen.manga.presentation.ui.manga.list.MangaFilter
+import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentSetOf

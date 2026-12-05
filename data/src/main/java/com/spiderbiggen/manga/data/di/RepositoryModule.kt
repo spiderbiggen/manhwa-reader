@@ -1,5 +1,7 @@
 package com.spiderbiggen.manga.data.di
 
+import com.spiderbiggen.manga.data.source.local.preferences.MangaFilterPreferences
+import com.spiderbiggen.manga.data.source.local.preferences.mangaListDataStore
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
 import com.spiderbiggen.manga.data.source.local.repository.ChapterRepository
@@ -8,6 +10,8 @@ import com.spiderbiggen.manga.data.source.local.repository.MangaRepository
 import com.spiderbiggen.manga.data.source.local.repository.ReadRepository
 import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
 import com.spiderbiggen.manga.domain.usecase.auth.SessionEndNotice
+import com.spiderbiggen.manga.domain.usecase.manga.MangaFilterSettings
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
@@ -15,6 +19,7 @@ import org.koin.dsl.module
 val repositoryModule = module {
     singleOf(::AuthenticationRepository) bind AuthenticationStore::class
     singleOf(::SessionEndFlag) bind SessionEndNotice::class
+    single<MangaFilterSettings> { MangaFilterPreferences(androidContext().mangaListDataStore) }
     singleOf(::FavoritesRepository)
     singleOf(::ReadRepository)
     singleOf(::MangaRepository)

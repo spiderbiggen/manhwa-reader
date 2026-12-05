@@ -1,10 +1,12 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
+import com.spiderbiggen.manga.domain.usecase.manga.MangaFilterSettings
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
 import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
@@ -13,7 +15,6 @@ import com.spiderbiggen.manga.presentation.extensions.suspended
 import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenData
 import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenState
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
-import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentSet
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -29,21 +30,14 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.yield
 import kotlinx.datetime.TimeZone
 
-private const val ACTIVE_FILTER_KEYS_KEY = "activeFilterKeys"
-
 class MangaListViewModel(
-    private val savedStateHandle: SavedStateHandle,
     private val getOverviewManga: GetOverviewManga,
     private val mapMangaListViewData: MapMangaListViewData,
     private val toggleFavorite: ToggleFavorite,
     private val updateStateFromRemote: UpdateStateFromRemote,
     private val formatAppError: FormatAppError,
+    private val filterSettings: MangaFilterSettings,
 ) : ViewModel() {
-
-    private val activeFilterKeysFlow: StateFlow<List<Any?>> =
-        savedStateHandle.getStateFlow(ACTIVE_FILTER_KEYS_KEY, emptyList())
-
-    private val activeFiltersFlow = activeFilterKeysFlow.map(::decodeFilterKeys)
 
     private val _isRefreshing: MutableStateFlow<Boolean> = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing
@@ -68,7 +62,7 @@ class MangaListViewModel(
     private fun screenStateFlow() =
         combine(
             getOverviewManga(),
-            activeFiltersFlow,
+            filterSettings.active.map { it.toPersistentSet() },
         ) { mangas, activeFilters ->
             val timeZone = TimeZone.currentSystemDefault()
             val viewData =
@@ -93,27 +87,13 @@ class MangaListViewModel(
         }
     }
 
-    private fun setFilter(filter: MangaFilter, enabled: Boolean) {
-        val filters = decodeFilterKeys(activeFilterKeysFlow.value)
-        val updatedFilters = if (enabled) filters.adding(filter) else filters.removing(filter)
-        persistFilters(updatedFilters)
+    private fun setFilter(filter: MangaFilter, enabled: Boolean) = suspended {
+        filterSettings.set(filter, enabled).onLeft { report(it) }
     }
 
-    private fun clearFilters() {
-        savedStateHandle[ACTIVE_FILTER_KEYS_KEY] = emptyList<String>()
+    private fun clearFilters() = suspended {
+        filterSettings.clear().onLeft { report(it) }
     }
-
-    private fun persistFilters(filters: ImmutableSet<MangaFilter>) {
-        savedStateHandle[ACTIVE_FILTER_KEYS_KEY] =
-            MangaFilter.entries.filter { it in filters }.map(MangaFilter::persistedKey)
-    }
-
-    private fun decodeFilterKeys(keys: List<Any?>) =
-        keys
-            .asSequence()
-            .filterIsInstance<String>()
-            .mapNotNull { key -> MangaFilter.entries.firstOrNull { it.persistedKey == key } }
-            .toPersistentSet()
 
     private fun onRefresh() = suspended {
         updateMangas(skipCache = true)
@@ -125,10 +105,12 @@ class MangaListViewModel(
 
     private suspend fun updateMangas(skipCache: Boolean) {
         _isRefreshing.emit(true)
-        updateStateFromRemote(skipCache).onLeft {
-            _snackbarFlow.emit(SnackbarData(formatAppError(it)))
-        }
+        updateStateFromRemote(skipCache).onLeft { report(it) }
         yield()
         _isRefreshing.emit(false)
+    }
+
+    private suspend fun report(error: AppError) {
+        _snackbarFlow.emit(SnackbarData(formatAppError(error)))
     }
 }
