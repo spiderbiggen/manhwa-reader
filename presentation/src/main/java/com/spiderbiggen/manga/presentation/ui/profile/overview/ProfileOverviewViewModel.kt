@@ -14,14 +14,15 @@ import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import java.net.URI
 import kotlin.time.Clock
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.TimeZone
 
@@ -37,8 +38,9 @@ class ProfileOverviewViewModel(
 
     private val isChangingAvatar: MutableStateFlow<Boolean> = MutableStateFlow(false)
     private val isSynchronizing: MutableStateFlow<Boolean> = MutableStateFlow(false)
-    private val _snackbarFlow = MutableSharedFlow<SnackbarData>()
-    val snackbarFlow: Flow<SnackbarData> = merge(_snackbarFlow, notices.notices)
+    // Buffered, as synchronizing can fail before the profile has started listening.
+    private val messages = Channel<SnackbarData>(Channel.BUFFERED)
+    val snackbarFlow: Flow<SnackbarData> = merge(messages.receiveAsFlow(), notices.notices)
 
     val state: StateFlow<ProfileOverviewViewState> =
         screenStateFlow()
@@ -78,14 +80,14 @@ class ProfileOverviewViewModel(
 
     fun handleLogout() = suspended {
         logout().onLeft {
-            _snackbarFlow.emit(SnackbarData(formatAppError(it)))
+            messages.send(SnackbarData(formatAppError(it)))
         }
     }
 
     fun handleChangeAvatar(uri: Uri) = suspended {
         isChangingAvatar.emit(true)
         updateAvatar(URI.create(uri.toString())).onLeft {
-            _snackbarFlow.emit(SnackbarData(formatAppError(it)))
+            messages.send(SnackbarData(formatAppError(it)))
         }
         isChangingAvatar.emit(false)
     }
@@ -95,7 +97,7 @@ class ProfileOverviewViewModel(
     private fun synchronize(ignoreInterval: Boolean) = suspended {
         isSynchronizing.emit(true)
         synchronizeWithRemote(ignoreInterval).onLeft {
-            _snackbarFlow.emit(SnackbarData(formatAppError(it)))
+            messages.send(SnackbarData(formatAppError(it)))
         }
         isSynchronizing.emit(false)
     }
