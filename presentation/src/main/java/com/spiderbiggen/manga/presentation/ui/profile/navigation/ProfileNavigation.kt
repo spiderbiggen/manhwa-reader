@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.spiderbiggen.manga.presentation.navigation.popUpToInclusive
+import com.spiderbiggen.manga.presentation.ui.changelog.navigation.navigateToChangelog
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.AuthRoute
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.authDestination
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.navigateToAuth
@@ -31,6 +32,7 @@ fun EntryProviderScope<NavKey>.profile(
             ProfileNavigationActions(
                 onBack = { backStack.popUpToInclusive<ProfileOverviewRoute>() },
                 onChangePassword = { backStack.navigateToChangePassword() },
+                onChangelog = { backStack.navigateToChangelog() },
                 onSignedOut = { backStack[backStack.lastIndex] = AuthRoute },
             ),
     )

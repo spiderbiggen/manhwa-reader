@@ -1,6 +1,9 @@
 package com.spiderbiggen.manga.data.di
 
+import com.spiderbiggen.manga.data.source.local.preferences.AppUpdatePreferences
+import com.spiderbiggen.manga.data.source.local.preferences.AppUpdateStore
 import com.spiderbiggen.manga.data.source.local.preferences.MangaFilterPreferences
+import com.spiderbiggen.manga.data.source.local.preferences.appUpdateDataStore
 import com.spiderbiggen.manga.data.source.local.preferences.mangaListDataStore
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
@@ -19,6 +22,7 @@ import org.koin.dsl.module
 val repositoryModule = module {
     singleOf(::AuthenticationRepository) bind AuthenticationStore::class
     singleOf(::SessionEndFlag) bind SessionEndNotice::class
+    single<AppUpdateStore> { AppUpdatePreferences(androidContext().appUpdateDataStore) }
     single<MangaFilterSettings> { MangaFilterPreferences(androidContext().mangaListDataStore) }
     singleOf(::FavoritesRepository)
     singleOf(::ReadRepository)

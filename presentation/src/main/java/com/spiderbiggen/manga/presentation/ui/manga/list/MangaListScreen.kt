@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.item
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.selection.toggleable
@@ -87,6 +89,8 @@ import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenData
 import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenState
 import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
@@ -112,6 +116,8 @@ private val mangaFilterDefinitions =
         MangaFilterDefinition(MangaFilter.Favorites, R.string.manga_filter_favorites),
     )
 
+private const val UPDATE_NOTICE_KEY = "update-notice"
+
 internal fun mangaGridMinCardWidth(maxWidth: Dp) =
     if (maxWidth >= MangaGridTabletBreakpoint) {
         MangaGridTabletMinCardWidth
@@ -126,6 +132,9 @@ fun MangaListScreen(
     profileState: ProfileState,
     onProfileClick: () -> Unit,
     onMangaClick: (MangaId) -> Unit,
+    updateNotice: UpdateNoticeViewData? = null,
+    onDismissUpdate: () -> Unit = {},
+    onChangelogClick: () -> Unit = {},
 ) {
     LaunchedEffect(viewModel, snackbarHostState) {
         viewModel.snackbarFlow.collect {
@@ -143,6 +152,9 @@ fun MangaListScreen(
         onAction = viewModel::onAction,
         onProfileClick = onProfileClick,
         onMangaClick = onMangaClick,
+        updateNotice = updateNotice,
+        onDismissUpdate = onDismissUpdate,
+        onChangelogClick = onChangelogClick,
     )
 }
 
@@ -156,6 +168,9 @@ fun MangaListScreen(
     onAction: (MangaListAction) -> Unit = {},
     onProfileClick: () -> Unit = {},
     onMangaClick: (MangaId) -> Unit = {},
+    updateNotice: UpdateNoticeViewData? = null,
+    onDismissUpdate: () -> Unit = {},
+    onChangelogClick: () -> Unit = {},
 ) {
     val manga = (state.state as? MangaScreenState.Ready)?.manga ?: persistentListOf()
     MangaOverviewContent(
@@ -167,6 +182,9 @@ fun MangaListScreen(
         onAction = onAction,
         onProfileClick = onProfileClick,
         onMangaClick = onMangaClick,
+        updateNotice = updateNotice,
+        onDismissUpdate = onDismissUpdate,
+        onChangelogClick = onChangelogClick,
     )
 }
 
@@ -181,6 +199,9 @@ private fun MangaOverviewContent(
     onAction: (MangaListAction) -> Unit = {},
     onProfileClick: () -> Unit = {},
     onMangaClick: (MangaId) -> Unit = {},
+    updateNotice: UpdateNoticeViewData? = null,
+    onDismissUpdate: () -> Unit = {},
+    onChangelogClick: () -> Unit = {},
 ) {
     val lazyGridState = rememberLazyGridState()
     var isFilterSheetVisible by rememberSaveable { mutableStateOf(false) }
@@ -215,6 +236,9 @@ private fun MangaOverviewContent(
             ) {
                 MangaGrid(
                     mangas = manga,
+                    updateNotice = updateNotice,
+                    onDismissUpdate = onDismissUpdate,
+                    onChangelogClick = onChangelogClick,
                     modifier =
                         Modifier.fillMaxSize()
                             .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
@@ -316,6 +340,9 @@ private fun MangaListTopAppBar(
 @Composable
 private fun MangaGrid(
     mangas: ImmutableList<MangaViewData>,
+    updateNotice: UpdateNoticeViewData?,
+    onDismissUpdate: () -> Unit,
+    onChangelogClick: () -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
     lazyGridState: LazyGridState = rememberLazyGridState(),
@@ -346,6 +373,16 @@ private fun MangaGrid(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+            if (updateNotice != null) {
+                item(key = UPDATE_NOTICE_KEY, span = { GridItemSpan(maxLineSpan) }) {
+                    UpdateNoticeCard(
+                        notice = updateNotice,
+                        onDismiss = onDismissUpdate,
+                        onShowChangelog = onChangelogClick,
+                        modifier = Modifier.padding(bottom = 4.dp),
+                    )
+                }
+            }
             items(
                 items = mangas,
                 key = { it.id.value },

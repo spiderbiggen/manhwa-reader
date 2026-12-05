@@ -24,8 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.presentation.R
 
-private val outerCorner = 20.dp
-private val innerCorner = 4.dp
+internal val outerCorner = 20.dp
+internal val innerCorner = 4.dp
 
 /** The colour of what lies on the profile sheet, lighter than the sheet in both themes. */
 @Composable

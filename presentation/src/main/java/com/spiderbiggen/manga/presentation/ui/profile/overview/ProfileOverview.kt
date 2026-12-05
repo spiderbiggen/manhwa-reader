@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.spiderbiggen.manga.presentation.theme.MangaReaderTheme
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import com.spiderbiggen.manga.presentation.ui.profile.auth.PreviewAuthScreens
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
 import kotlin.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -28,6 +29,7 @@ import kotlinx.collections.immutable.persistentListOf
 data class ProfileNavigationActions(
     val onBack: () -> Unit,
     val onChangePassword: () -> Unit,
+    val onChangelog: () -> Unit,
     val onSignedOut: () -> Unit,
 )
 
@@ -37,6 +39,7 @@ internal data class ProfileActions(
     val onChangeAvatar: (Uri) -> Unit = {},
     val onSync: () -> Unit = {},
     val onChangePassword: () -> Unit = {},
+    val onChangelog: () -> Unit = {},
     val onSignOut: () -> Unit = {},
 )
 
@@ -47,6 +50,7 @@ fun ProfileOverview(
     covers: ImmutableList<String>,
     snackbarHostState: SnackbarHostState,
     navigation: ProfileNavigationActions,
+    updateNotice: UpdateNoticeViewData? = null,
 ) {
     LaunchedEffect(viewModel, snackbarHostState) {
         viewModel.snackbarFlow.collect {
@@ -67,12 +71,14 @@ fun ProfileOverview(
         state = state,
         covers = covers,
         snackbarHostState = snackbarHostState,
+        availableVersion = (updateNotice as? UpdateNoticeViewData.Available)?.version,
         actions =
             ProfileActions(
                 onBack = navigation.onBack,
                 onChangeAvatar = viewModel::handleChangeAvatar,
                 onSync = viewModel::handleSync,
                 onChangePassword = navigation.onChangePassword,
+                onChangelog = navigation.onChangelog,
                 onSignOut = viewModel::handleLogout,
             ),
     )
@@ -83,6 +89,7 @@ private fun ProfileOverviewContent(
     state: ProfileOverviewViewState,
     covers: ImmutableList<String>,
     snackbarHostState: SnackbarHostState,
+    availableVersion: String? = null,
     actions: ProfileActions = ProfileActions(),
 ) {
     // There is nothing to show until the account is known, and signing out leaves the screen.
@@ -102,6 +109,11 @@ private fun ProfileOverviewContent(
                 onSyncClick = actions.onSync,
             )
             AccountRows(actions.onChangePassword, actions.onSignOut)
+            AboutRows(
+                version = LocalAppVersion.current,
+                availableVersion = availableVersion,
+                onChangelog = actions.onChangelog,
+            )
         }
     }
 }
