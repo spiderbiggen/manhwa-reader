@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SessionEndTest {
-    private val store = FakeAuthenticationStore()
+    private val store = FakeSessionStore()
     private val sessionEnd = SessionEndFlag()
 
     @Test

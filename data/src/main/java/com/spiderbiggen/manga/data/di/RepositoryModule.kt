@@ -5,12 +5,12 @@ import com.spiderbiggen.manga.data.source.local.preferences.AppUpdateStore
 import com.spiderbiggen.manga.data.source.local.preferences.MangaFilterPreferences
 import com.spiderbiggen.manga.data.source.local.preferences.appUpdateDataStore
 import com.spiderbiggen.manga.data.source.local.preferences.mangaListDataStore
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
 import com.spiderbiggen.manga.data.source.local.repository.ChapterRepository
 import com.spiderbiggen.manga.data.source.local.repository.FavoritesRepository
 import com.spiderbiggen.manga.data.source.local.repository.ReadRepository
 import com.spiderbiggen.manga.data.source.local.repository.SeriesRepository
+import com.spiderbiggen.manga.data.source.local.repository.SessionRepository
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.local.repository.SynchronizationStore
 import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
 import com.spiderbiggen.manga.domain.usecase.auth.SessionEndNotice
@@ -22,8 +22,7 @@ import org.koin.dsl.binds
 import org.koin.dsl.module
 
 val repositoryModule = module {
-    singleOf(::AuthenticationRepository) binds
-        arrayOf(AuthenticationStore::class, SynchronizationStore::class)
+    singleOf(::SessionRepository) binds arrayOf(SessionStore::class, SynchronizationStore::class)
     singleOf(::SessionEndFlag) bind SessionEndNotice::class
     single<AppUpdateStore> { AppUpdatePreferences(androidContext().appUpdateDataStore) }
     single<MangaFilterSettings> { MangaFilterPreferences(androidContext().mangaListDataStore) }

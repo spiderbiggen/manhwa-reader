@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 
-interface AuthenticationStore {
+interface SessionStore {
     suspend fun clear(): Either<AppError, Unit>
 
     suspend fun getAccessToken(): Either<AppError, TokenEntity?>
@@ -31,7 +31,7 @@ interface AuthenticationStore {
 }
 
 /** The session, together with how far it has been synchronized. */
-interface SynchronizationStore : AuthenticationStore {
+interface SynchronizationStore : SessionStore {
     suspend fun getAuthenticatedState(): Either<AppError, AuthenticationPreferences.Authenticated?>
 
     suspend fun saveLastSynchronizationTime(time: Instant): Either<AppError, Unit>
@@ -47,7 +47,7 @@ private val Context.authdataStore by
             ),
     )
 
-class AuthenticationRepository(context: Context) : SynchronizationStore {
+class SessionRepository(context: Context) : SynchronizationStore {
 
     private val dataStore = context.authdataStore
 

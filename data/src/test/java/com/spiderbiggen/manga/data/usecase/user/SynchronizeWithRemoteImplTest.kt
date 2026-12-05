@@ -4,7 +4,7 @@ import arrow.core.Either
 import arrow.core.right
 import com.spiderbiggen.manga.data.source.local.preferences.AuthenticationPreferences
 import com.spiderbiggen.manga.data.source.local.preferences.SERIES_API_VERSION
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.local.repository.SynchronizationStore
 import com.spiderbiggen.manga.data.source.local.room.FakeSeriesFavoriteDao
 import com.spiderbiggen.manga.data.source.local.room.FakeSeriesReadDao
@@ -15,7 +15,7 @@ import com.spiderbiggen.manga.data.source.remote.model.user.FavoriteState
 import com.spiderbiggen.manga.data.source.remote.model.user.SeriesReadState
 import com.spiderbiggen.manga.data.source.remote.model.user.SourceState
 import com.spiderbiggen.manga.data.source.remote.model.user.UserEntity
-import com.spiderbiggen.manga.data.usecase.auth.FakeAuthenticationStore
+import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.id.MangaId
 import kotlin.time.Clock
@@ -113,7 +113,7 @@ class SynchronizeWithRemoteImplTest {
 
 private class FakeSynchronizationStore(
     private val state: AuthenticationPreferences.Authenticated?
-) : SynchronizationStore, AuthenticationStore by FakeAuthenticationStore() {
+) : SynchronizationStore, SessionStore by FakeSessionStore() {
     val saved = mutableListOf<Instant>()
 
     override suspend fun getAuthenticatedState():

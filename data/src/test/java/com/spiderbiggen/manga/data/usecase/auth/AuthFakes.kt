@@ -3,7 +3,7 @@ package com.spiderbiggen.manga.data.usecase.auth
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.AuthService
 import com.spiderbiggen.manga.data.source.remote.model.auth.ChangePasswordBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.LoginBody
@@ -35,7 +35,7 @@ val testUser =
         updatedAt = expiry,
     )
 
-class FakeAuthenticationStore(private val saveError: AppError? = null) : AuthenticationStore {
+class FakeSessionStore(private val saveError: AppError? = null) : SessionStore {
     var clearCount = 0
     var refreshToken: TokenEntity? = TokenEntity("refresh-token", expiry)
 

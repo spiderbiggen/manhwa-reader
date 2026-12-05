@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.data.source.remote
 
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.model.auth.RefreshTokenBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.SessionResponse
 import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
@@ -15,13 +15,13 @@ import io.ktor.http.HttpStatusCode
 
 /** Renews the access token after a request was refused. Signs the user out if that is refused. */
 internal suspend fun RefreshTokensParams.refreshSession(
-    authenticationStore: AuthenticationStore,
+    sessionStore: SessionStore,
     sessionEnd: SessionEndFlag,
-): BearerTokens? = oldTokens?.refreshToken?.let { renew(it, authenticationStore, sessionEnd) }
+): BearerTokens? = oldTokens?.refreshToken?.let { renew(it, sessionStore, sessionEnd) }
 
 private suspend fun RefreshTokensParams.renew(
     refreshToken: String,
-    authenticationStore: AuthenticationStore,
+    sessionStore: SessionStore,
     sessionEnd: SessionEndFlag,
 ): BearerTokens? {
     val response =
@@ -32,20 +32,20 @@ private suspend fun RefreshTokensParams.renew(
             }
         } catch (e: ClientRequestException) {
             if (e.response.status != HttpStatusCode.Unauthorized) throw e
-            discardExpiredSession(authenticationStore, refreshToken, sessionEnd)
+            discardExpiredSession(sessionStore, refreshToken, sessionEnd)
             // Renewed elsewhere in the meantime, which is why this token was refused.
-            return authenticationStore.bearerTokens()
+            return sessionStore.bearerTokens()
         }
     return response
         .takeIf { it.status == HttpStatusCode.OK }
         ?.body<SessionResponse>()
         ?.let { session ->
-            val _ = authenticationStore.saveTokens(session.accessToken, session.refreshToken)
+            val _ = sessionStore.saveTokens(session.accessToken, session.refreshToken)
             BearerTokens(session.accessToken.token, session.refreshToken.token)
         }
 }
 
-private suspend fun AuthenticationStore.bearerTokens(): BearerTokens? {
+private suspend fun SessionStore.bearerTokens(): BearerTokens? {
     val access = getAccessToken().getOrNull()
     val refresh = getRefreshToken().getOrNull()
     return if (access == null || refresh == null) null

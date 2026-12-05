@@ -13,20 +13,20 @@ import kotlinx.coroutines.sync.withLock
 private val MIN_SYNC_INTERVAL = 5.minutes
 
 class SynchronizeWithRemoteImpl(
-    private val authenticationRepository: SynchronizationStore,
+    private val sessionRepository: SynchronizationStore,
     private val synchronizeState: SynchronizeState,
 ) : SynchronizeWithRemote {
 
     private val mutex = Mutex()
 
     override suspend operator fun invoke(ignoreInterval: Boolean): Either<AppError, Unit> =
-        synchronize(ignoreInterval).unlessSignedOut(authenticationRepository)
+        synchronize(ignoreInterval).unlessSignedOut(sessionRepository)
 
     private suspend fun synchronize(ignoreInterval: Boolean): Either<AppError, Unit> = either {
         if (mutex.isLocked) return@either
         mutex.withLock {
             val authenticationState =
-                authenticationRepository.getAuthenticatedState().bind() ?: return@withLock
+                sessionRepository.getAuthenticatedState().bind() ?: return@withLock
 
             val lastSyncTime = authenticationState.synchronizationCursor
             val currentTime = now()
@@ -39,7 +39,7 @@ class SynchronizeWithRemoteImpl(
             }
 
             synchronizeState(lastSyncTime).bind()
-            authenticationRepository.saveLastSynchronizationTime(currentTime).bind()
+            sessionRepository.saveLastSynchronizationTime(currentTime).bind()
         }
     }
 }

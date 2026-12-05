@@ -1,10 +1,9 @@
 package com.spiderbiggen.manga.data.usecase.user
 
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
+import com.spiderbiggen.manga.data.source.local.repository.SessionRepository
 import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
 
-class GetLastSynchronizationTimeImpl(
-    private val authenticationRepository: AuthenticationRepository
-) : GetLastSynchronizationTime {
-    override fun invoke() = authenticationRepository.getLastSynchronizationTimeFlow()
+class GetLastSynchronizationTimeImpl(private val sessionRepository: SessionRepository) :
+    GetLastSynchronizationTime {
+    override fun invoke() = sessionRepository.getLastSynchronizationTimeFlow()
 }

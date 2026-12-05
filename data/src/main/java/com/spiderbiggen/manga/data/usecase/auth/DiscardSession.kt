@@ -1,16 +1,16 @@
 package com.spiderbiggen.manga.data.usecase.auth
 
 import android.util.Log
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
 
 /** Removes the tokens of a session that never got as far as storing its user. */
 internal suspend fun discardSession(
-    authenticationStore: AuthenticationStore,
+    sessionStore: SessionStore,
     resetBearerToken: BearerTokenResetter,
 ) {
     val _ =
-        authenticationStore.clear().onLeft {
+        sessionStore.clear().onLeft {
             Log.w("DiscardSession", "failed to clear the unfinished session", it)
         }
     resetBearerToken()
@@ -21,13 +21,13 @@ internal suspend fun discardSession(
  * taken its place in the meantime.
  */
 internal suspend fun discardExpiredSession(
-    authenticationStore: AuthenticationStore,
+    sessionStore: SessionStore,
     rejectedToken: String,
     sessionEnd: SessionEndFlag,
 ) {
-    val current = authenticationStore.getRefreshToken().getOrNull()?.token
+    val current = sessionStore.getRefreshToken().getOrNull()?.token
     if (current != rejectedToken) return
-    authenticationStore
+    sessionStore
         .clear()
         .fold(
             { Log.w("DiscardSession", "failed to clear the expired session", it) },
