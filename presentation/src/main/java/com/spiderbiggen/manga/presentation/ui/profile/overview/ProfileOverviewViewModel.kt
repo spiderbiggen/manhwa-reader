@@ -2,13 +2,13 @@ package com.spiderbiggen.manga.presentation.ui.profile.overview
 
 import android.net.Uri
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.spiderbiggen.manga.domain.usecase.auth.Logout
 import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
 import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
+import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.extensions.suspended
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.TimeZone
 
@@ -41,8 +42,10 @@ class ProfileOverviewViewModel(
 
     val state: StateFlow<ProfileOverviewViewState> =
         screenStateFlow()
+            // Also what synchronizes right after signing in, without holding that up.
+            .onStart { synchronize(ignoreInterval = false) }
             .stateIn(
-                scope = viewModelScope,
+                scope = defaultScope,
                 started = SharingStarted.WhileSubscribed(5_000),
                 initialValue = ProfileOverviewViewState.Unknown,
             )
@@ -87,9 +90,11 @@ class ProfileOverviewViewModel(
         isChangingAvatar.emit(false)
     }
 
-    fun handleSync() = suspended {
+    fun handleSync() = synchronize(ignoreInterval = true)
+
+    private fun synchronize(ignoreInterval: Boolean) = suspended {
         isSynchronizing.emit(true)
-        synchronizeWithRemote(ignoreInterval = true).onLeft {
+        synchronizeWithRemote(ignoreInterval).onLeft {
             _snackbarFlow.emit(SnackbarData(formatAppError(it)))
         }
         isSynchronizing.emit(false)

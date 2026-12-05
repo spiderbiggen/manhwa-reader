@@ -1,10 +1,8 @@
 package com.spiderbiggen.manga.data.usecase.auth
 
-import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 import com.spiderbiggen.manga.domain.model.AppError
-import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -15,17 +13,14 @@ import org.junit.Test
 class LoginImplTest {
     private val store = FakeAuthenticationStore().apply { refreshToken = null }
     private val resetter = FakeBearerTokenResetter()
-    private var synchronizeCount = 0
 
     @Test
-    fun `given everything succeeds when signing in then the user is returned and synchronized`() =
-        runBlocking {
-            val result = login().invoke("reader", "password", null)
+    fun `given everything succeeds when signing in then the user is returned`() = runBlocking {
+        val result = login().invoke("reader", "password", null)
 
-            assertEquals(testUser.right(), result)
-            assertEquals(testSession.refreshToken, store.refreshToken)
-            assertEquals(1, synchronizeCount)
-        }
+        assertEquals(testUser.right(), result)
+        assertEquals(testSession.refreshToken, store.refreshToken)
+    }
 
     @Test
     fun `given rejected credentials when signing in then nothing is stored`() = runBlocking {
@@ -35,7 +30,6 @@ class LoginImplTest {
 
         assertTrue(result.isLeft())
         assertNull(store.refreshToken)
-        assertEquals(0, synchronizeCount)
     }
 
     @Test
@@ -50,34 +44,16 @@ class LoginImplTest {
             assertNull(store.refreshToken)
             assertEquals(1, store.clearCount)
             assertEquals(2, resetter.resetCount)
-            assertEquals(0, synchronizeCount)
         }
-
-    @Test
-    fun `given synchronizing fails when signing in then the user stays signed in`() = runBlocking {
-        val result =
-            login(synchronizeResult = AppError.Auth.Unauthorized().left())
-                .invoke("reader", "password", null)
-
-        assertEquals(testUser.right(), result)
-        assertEquals(testSession.refreshToken, store.refreshToken)
-        assertEquals(0, store.clearCount)
-    }
 
     private fun login(
         authService: FakeAuthService = FakeAuthService(),
         fetcher: FakeCurrentUserFetcher = FakeCurrentUserFetcher(),
-        synchronizeResult: Either<AppError, Unit> = Unit.right(),
     ) =
         LoginImpl(
             authService = authService,
             authenticationRepository = store,
             fetchCurrentUser = fetcher,
-            synchronizeWithRemote =
-                SynchronizeWithRemote {
-                    synchronizeCount++
-                    synchronizeResult
-                },
             resetBearerToken = resetter,
         )
 }
