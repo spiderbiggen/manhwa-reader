@@ -66,10 +66,11 @@ class AppUpdatesImpl(
 internal fun StoredUpdateState.toNotice(installed: String): UpdateNotice? {
     // An answer found by an older installation says nothing about this one.
     val update = available?.takeIf { checkedFor == installed }
-    if (update != null && update.version != installed && update.version != dismissedVersion) {
-        return UpdateNotice.Available(update.version, update.url, update.apkUrl)
-    }
     val seen = lastSeenVersion
-    if (seen != null && seen != installed) return UpdateNotice.Updated(installed)
-    return null
+    return when {
+        update != null && update.version != installed && update.version != dismissedVersion ->
+            UpdateNotice.Available(update.version, update.url, update.apkUrl)
+        seen != null && seen != installed -> UpdateNotice.Updated(installed)
+        else -> null
+    }
 }
