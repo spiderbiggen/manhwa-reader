@@ -50,7 +50,7 @@
     <string name="changelog_kind_performance">Performance</string>
     <string name="profile_about">About</string>
     <string name="profile_version">Version %1$s</string>
-    <string name="profile_update_available">Update available: %1$s</string>
+    <string name="profile_version_update">Version %1$s · %2$s available</string>
     <string name="profile_update_badge">New</string>
     <string name="auth_rule_hint">A few unrelated words are easy to remember and hard to guess.</string>
     <string name="session_ended">You\'ve been signed out. Sign in again to keep syncing.</string>

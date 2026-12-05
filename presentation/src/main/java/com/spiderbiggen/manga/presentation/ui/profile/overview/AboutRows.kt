@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.presentation.R
 
-/** The version of the app and the way to its changelog, with a hint when an update is waiting. */
+/** The way to the changelog with the version of the app, and of the update when one is waiting. */
 @Composable
 internal fun AboutRows(
     version: String,
@@ -37,20 +37,16 @@ internal fun AboutRows(
             style = MaterialTheme.typography.labelLarge,
         )
         AboutRow(
-            icon = R.drawable.settings,
-            title = stringResource(R.string.profile_version, version),
-            subtitle =
-                availableVersion?.let { stringResource(R.string.profile_update_available, it) },
-            isHighlighted = availableVersion != null,
-            shape = RoundedCornerShape(outerCorner, outerCorner, innerCorner, innerCorner),
-            onClick = onChangelog,
-        )
-        AboutRow(
             icon = R.drawable.history,
             title = stringResource(R.string.changelog_title),
-            subtitle = null,
-            isHighlighted = false,
-            shape = RoundedCornerShape(innerCorner, innerCorner, outerCorner, outerCorner),
+            subtitle =
+                if (availableVersion == null) {
+                    stringResource(R.string.profile_version, version)
+                } else {
+                    stringResource(R.string.profile_version_update, version, availableVersion)
+                },
+            isHighlighted = availableVersion != null,
+            shape = RoundedCornerShape(outerCorner),
             onClick = onChangelog,
         )
     }
@@ -82,7 +78,9 @@ private fun AboutRow(
                 if (subtitle != null) {
                     Text(
                         text = subtitle,
-                        color = MaterialTheme.colorScheme.primary,
+                        color =
+                            if (isHighlighted) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
