@@ -9,7 +9,9 @@ import com.spiderbiggen.manga.domain.model.AppError.Auth.ValidationError
 import com.spiderbiggen.manga.domain.model.auth.User
 import com.spiderbiggen.manga.domain.usecase.auth.Login
 import com.spiderbiggen.manga.domain.usecase.auth.Register
+import com.spiderbiggen.manga.domain.usecase.auth.SessionEndNotice
 import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
+import com.spiderbiggen.manga.presentation.ui.main.FakeSessionEndNotice
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
@@ -226,6 +228,17 @@ class AuthViewModelTest {
             )
         }
 
+    @Test
+    fun `given an ended session when signing in is shown then it says why once`() = test {
+        val sessionEnd = FakeSessionEndNotice(pending = true)
+
+        val first = viewModel(sessionEnd = sessionEnd)
+        val second = viewModel(sessionEnd = sessionEnd)
+
+        assertEquals(AuthState.Error(SESSION_ENDED_MESSAGE), first.state.value)
+        assertEquals(AuthState.Idle, second.state.value)
+    }
+
     private val AuthState.isCounting: Boolean
         get() = this is AuthState.Waiting && seconds > 0
 
@@ -240,6 +253,7 @@ class AuthViewModelTest {
         register: Register = Register { _, _, _ -> user.right() },
         manga: GetOverviewManga = GetOverviewManga { flowOf(emptyList()) },
         time: TimeSource = TimeSource.Monotonic,
+        sessionEnd: SessionEndNotice = FakeSessionEndNotice(),
     ) =
         AuthViewModel(
             savedStateHandle = SavedStateHandle(),
@@ -247,6 +261,7 @@ class AuthViewModelTest {
             register = register,
             getOverviewManga = manga,
             formatAppError = FormatAppError(),
+            sessionEnd = sessionEnd,
             timeSource = time,
         )
 }

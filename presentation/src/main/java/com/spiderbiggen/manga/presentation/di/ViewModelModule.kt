@@ -1,5 +1,6 @@
 package com.spiderbiggen.manga.presentation.di
 
+import com.spiderbiggen.manga.presentation.ui.main.SessionEndViewModel
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.MangaChapterListViewModel
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.reader.MangaChapterReaderViewModel
 import com.spiderbiggen.manga.presentation.ui.manga.list.MangaListViewModel
@@ -15,9 +16,10 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModelOf(::MangaListViewModel)
-    viewModel { AuthViewModel(get(), get(), get(), get(), get()) }
+    viewModel { AuthViewModel(get(), get(), get(), get(), get(), get()) }
     viewModelOf(::ProfileOverviewViewModel)
     viewModelOf(::ProfileViewModel)
+    viewModelOf(::SessionEndViewModel)
     viewModelOf(::ProfileCoversViewModel)
     viewModel { ChangePasswordViewModel(get(), get(), get()) }
     single { ProfileNotices() }

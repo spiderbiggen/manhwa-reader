@@ -47,6 +47,7 @@ private const val SESSION =
 class AuthApiTest {
     private val store = FakeAuthenticationStore()
     private val resetter = FakeBearerTokenResetter()
+    private val sessionEnd = SessionEndFlag()
     private val requests = mutableListOf<HttpRequestData>()
 
     @Test
@@ -271,7 +272,11 @@ class AuthApiTest {
     private fun changePassword(handler: Handler) = runBlocking {
         val service = AuthServiceImpl(client(handler))
         val change =
-            ChangePasswordImpl(service, store, RefreshAccessToken(service, store, resetter))
+            ChangePasswordImpl(
+                service,
+                store,
+                RefreshAccessToken(service, store, resetter, sessionEnd),
+            )
         change("old password", "e\u0301 new passphrase ")
     }
 
@@ -297,7 +302,7 @@ class AuthApiTest {
             install(Auth) {
                 bearer {
                     loadTokens { BearerTokens("old-access", "refresh-token") }
-                    refreshTokens { refreshSession(store) }
+                    refreshTokens { refreshSession(store, sessionEnd) }
                 }
             }
         }
