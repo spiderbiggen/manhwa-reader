@@ -54,14 +54,6 @@ sealed class AppError(override val message: String? = null, override val cause: 
 
         sealed interface ValidationError {
             data class Length(val min: Int, val max: Int?) : ValidationError
-
-            data object Uppercase : ValidationError
-
-            data object Lowercase : ValidationError
-
-            data object Numeric : ValidationError
-
-            data object Special : ValidationError
         }
     }
 

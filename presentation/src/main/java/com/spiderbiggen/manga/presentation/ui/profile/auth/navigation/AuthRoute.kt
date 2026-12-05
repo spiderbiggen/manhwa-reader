@@ -1,24 +1,24 @@
-package com.spiderbiggen.manga.presentation.ui.profile.registration.navigation
+package com.spiderbiggen.manga.presentation.ui.profile.auth.navigation
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import com.spiderbiggen.manga.presentation.ui.profile.registration.RegistrationScreen
+import com.spiderbiggen.manga.presentation.ui.profile.auth.AuthScreen
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 
-@Serializable data object RegistrationRoute : NavKey
+@Serializable data object AuthRoute : NavKey
 
-fun NavBackStack<NavKey>.navigateToRegistration() {
-    add(RegistrationRoute)
+fun NavBackStack<NavKey>.navigateToAuth() {
+    add(AuthRoute)
 }
 
-fun EntryProviderScope<NavKey>.registrationDestination(
+fun EntryProviderScope<NavKey>.authDestination(
     onBackClick: () -> Unit,
     onSuccess: () -> Unit,
 ) {
-    entry<RegistrationRoute> {
-        RegistrationScreen(
+    entry<AuthRoute> {
+        AuthScreen(
             viewModel = koinViewModel(),
             onBackClick = onBackClick,
             onSuccess = onSuccess,

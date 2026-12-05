@@ -1,0 +1,18 @@
+package com.spiderbiggen.manga.presentation.ui.profile.auth
+
+import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+
+private const val MAX_COVERS = 30
+
+/** The covers of the most recently updated manga, newest first. */
+internal fun recentCovers(mangas: List<MangaForOverview>): ImmutableList<String> =
+    mangas
+        .asSequence()
+        .map { it.manga }
+        .filter { it.coverImage.isNotBlank() }
+        .sortedByDescending { it.updatedAt }
+        .take(MAX_COVERS)
+        .map { it.coverImage }
+        .toImmutableList()
