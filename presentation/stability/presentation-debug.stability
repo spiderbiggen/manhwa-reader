@@ -95,13 +95,12 @@ public fun com.spiderbiggen.manga.presentation.components.ReaderScaffold(lazyLis
     - content: STABLE (composable function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.components.StickyTopEffect(items: kotlinx.collections.immutable.ImmutableCollection<T of com.spiderbiggen.manga.presentation.components.StickyTopEffect>, listState: androidx.compose.foundation.lazy.LazyListState, isManuallyScrolled: kotlin.Function0<kotlin.Boolean>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.components.StickyTopEffect(items: kotlinx.collections.immutable.ImmutableCollection<*>, listState: androidx.compose.foundation.lazy.LazyListState): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - items: UNKNOWN (interface or non-final class; concrete implementation unknown)
     - listState: STABLE (marked @Stable or @Immutable)
-    - isManuallyScrolled: STABLE (function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.components.SystemBarsVisibilityEffect(visible: kotlin.Boolean): kotlin.Unit
@@ -109,22 +108,6 @@ private fun com.spiderbiggen.manga.presentation.components.SystemBarsVisibilityE
   restartable: true
   params:
     - visible: STABLE (primitive type)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.rememberManualScrollState(listState: androidx.compose.foundation.lazy.LazyListState): androidx.compose.runtime.State<kotlin.Boolean>
-  skippable: false
-  restartable: false
-  params:
-    - listState: STABLE (marked @Stable or @Immutable)
-
-@Composable
-public fun com.spiderbiggen.manga.presentation.components.rememberManualScrollState(interactionSource: androidx.compose.foundation.interaction.InteractionSource, hasItems: kotlin.Function0<kotlin.Boolean>, canScrollBackwards: kotlin.Function0<kotlin.Boolean>): androidx.compose.runtime.State<kotlin.Boolean>
-  skippable: false
-  restartable: false
-  params:
-    - interactionSource: STABLE (marked @Stable or @Immutable)
-    - hasItems: STABLE (function type)
-    - canScrollBackwards: STABLE (function type)
 
 @Composable
 public fun com.spiderbiggen.manga.presentation.framework.adapter.InterruptBackHandler(enabled: kotlin.Boolean): kotlin.Unit

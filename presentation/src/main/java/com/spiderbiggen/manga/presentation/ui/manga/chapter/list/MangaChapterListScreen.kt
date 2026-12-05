@@ -65,6 +65,7 @@ import com.spiderbiggen.manga.domain.model.chapter.Chapter
 import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.presentation.R
+import com.spiderbiggen.manga.presentation.components.StickyTopEffect
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.model.ChapterRowData
 import kotlin.time.Clock.System.now
 import kotlin.time.Duration.Companion.milliseconds
@@ -218,20 +219,13 @@ private fun ChaptersList(
 ) {
     val floatAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val intOffsetAnimateSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-    val chapterListHeader = stringResource(R.string.chapter_list_header)
+    StickyTopEffect(chapters, lazyListState)
     LazyColumn(
         modifier = modifier,
         state = lazyListState,
-        contentPadding = contentPadding + PaddingValues(horizontal = 8.dp),
+        contentPadding = contentPadding + PaddingValues(horizontal = 8.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
-        item(contentType = "header") {
-            Text(
-                text = chapterListHeader,
-                style = MaterialTheme.typography.titleLargeEmphasized,
-                modifier = Modifier.padding(bottom = 4.dp),
-            )
-        }
         itemsIndexed(items = chapters, key = { _, item -> item.id.value }) { index, item ->
             ChapterRow(
                 item = item,
