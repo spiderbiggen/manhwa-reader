@@ -12,6 +12,15 @@
     <string name="manga_filter_favorites">Favorite manga</string>
     <string name="action_show_password">Show password</string>
     <string name="action_hide_password">Hide password</string>
+    <string name="profile_avatar">Your avatar</string>
+    <string name="profile_edit_avatar">Edit avatar</string>
+    <string name="profile_sync">Sync</string>
+    <string name="profile_sync_now">Sync now</string>
+    <string name="profile_syncing">Syncing…</string>
+    <string name="profile_sync_running">Favorites and reading progress</string>
+    <string name="profile_sync_never">Not synced yet</string>
+    <string name="profile_sync_last">Last synced %1$s</string>
+    <string name="profile_sign_out">Sign out</string>
     <string name="auth_rule_hint">A few unrelated words are easy to remember and hard to guess.</string>
     <string name="auth_username">Username</string>
     <string name="auth_username_or_email">Username or email</string>

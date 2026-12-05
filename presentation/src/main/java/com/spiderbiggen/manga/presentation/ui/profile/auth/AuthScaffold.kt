@@ -132,7 +132,7 @@ private fun SheetLayout(
                         Footer(content = slots.footer)
                     }
                 }
-                BackButton(frame.isBackEnabled, onBackClick)
+                AuthBackButton(frame.isBackEnabled, onBackClick)
             }
         }
     }
@@ -166,7 +166,7 @@ private fun CenteredPanelLayout(
                 FormArea { slots.fields(isRegistering) }
             }
         }
-        BackButton(frame.isBackEnabled, onBackClick)
+        AuthBackButton(frame.isBackEnabled, onBackClick)
     }
 }
 
@@ -200,7 +200,7 @@ private fun EndCardLayout(
                 }
             }
         }
-        BackButton(frame.isBackEnabled, onBackClick)
+        AuthBackButton(frame.isBackEnabled, onBackClick)
     }
 }
 
@@ -262,7 +262,7 @@ private fun SwitchingForm(
 }
 
 @Composable
-private fun BoxScope.BackButton(
+internal fun BoxScope.AuthBackButton(
     isEnabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
