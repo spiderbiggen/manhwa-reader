@@ -32,12 +32,13 @@ fun PasswordTextField(
     enabled: Boolean = true,
     isError: Boolean = false,
     supportingText: String? = null,
+    label: String = stringResource(R.string.auth_password),
     onKeyboardAction: KeyboardActionHandler? = null,
 ) {
     var isVisible by rememberSaveable { mutableStateOf(false) }
     OutlinedSecureTextField(
         state = state,
-        label = { Text(stringResource(R.string.auth_password)) },
+        label = { Text(label) },
         enabled = enabled,
         isError = isError,
         supportingText = supportingText?.let { { Text(it) } },

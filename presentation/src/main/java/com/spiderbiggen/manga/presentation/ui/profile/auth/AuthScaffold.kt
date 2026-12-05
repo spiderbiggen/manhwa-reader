@@ -52,14 +52,28 @@ private val sheetCorner = 28.dp
 /** How much of the covers stays above the sheet at least, which leaves room for the back button. */
 private val minCoverHeight = 96.dp
 
-/** What the frame of the screen shows around the form. */
-@Immutable internal data class AuthFrame(val isRegistering: Boolean, val isBackEnabled: Boolean)
+/** The forms that this frame is shown around. */
+enum class AuthForm {
+    SignIn,
+    Register,
 
-/** The parts of the form: the fields differ per mode, the footer is shared. */
+    /** Choosing a new password, which an account can require before it signs in. */
+    ReplacePassword,
+}
+
+/** What the frame of the screen shows around the form. [account] names whose password it is. */
+@Immutable
+internal data class AuthFrame(
+    val form: AuthForm,
+    val isBackEnabled: Boolean,
+    val account: String = "",
+)
+
+/** The parts of the form: the fields differ per form, the footer is shared. */
 @Immutable
 internal data class AuthSlots(
-    val fields: @Composable (isRegistering: Boolean) -> Unit,
-    val footer: @Composable () -> Unit,
+    val fields: @Composable (form: AuthForm) -> Unit,
+    val footer: @Composable () -> Unit = {},
 )
 
 /** The covers, introduction and back button around the form, laid out to suit the window size. */
@@ -121,13 +135,13 @@ private fun SheetLayout(
                         modifier = Modifier.navigationBarsPadding().padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        SwitchingForm(frame.isRegistering) { isRegistering ->
+                        SwitchingForm(frame.form) { form ->
                             if (layout == AuthLayout.TallSheet) {
-                                StackedHeader(isRegistering)
+                                StackedHeader(form, frame.account)
                             } else {
-                                SideBySideHeader(isRegistering, logoSize = 48.dp)
+                                SideBySideHeader(form, frame.account, logoSize = 48.dp)
                             }
-                            FormArea { slots.fields(isRegistering) }
+                            FormArea { slots.fields(form) }
                         }
                         Footer(content = slots.footer)
                     }
@@ -161,9 +175,9 @@ private fun CenteredPanelLayout(
             verticalPadding = 8.dp,
             footer = slots.footer,
         ) {
-            SwitchingForm(frame.isRegistering) { isRegistering ->
-                if (!isKeyboardOpen) SideBySideHeader(isRegistering, logoSize = 40.dp)
-                FormArea { slots.fields(isRegistering) }
+            SwitchingForm(frame.form) { form ->
+                if (!isKeyboardOpen) SideBySideHeader(form, frame.account, logoSize = 40.dp)
+                FormArea { slots.fields(form) }
             }
         }
         AuthBackButton(frame.isBackEnabled, onBackClick)
@@ -194,9 +208,9 @@ private fun EndCardLayout(
                 verticalPadding = 24.dp,
                 footer = slots.footer,
             ) {
-                SwitchingForm(frame.isRegistering) { isRegistering ->
-                    StackedHeader(isRegistering)
-                    FormArea { slots.fields(isRegistering) }
+                SwitchingForm(frame.form) { form ->
+                    StackedHeader(form, frame.account)
+                    FormArea { slots.fields(form) }
                 }
             }
         }
@@ -237,12 +251,12 @@ private fun Panel(
 /** Fades from one form to the other while resizing, with the bottom edge held in place. */
 @Composable
 private fun SwitchingForm(
-    isRegistering: Boolean,
+    form: AuthForm,
     modifier: Modifier = Modifier,
-    content: @Composable (isRegistering: Boolean) -> Unit,
+    content: @Composable (form: AuthForm) -> Unit,
 ) {
     AnimatedContent(
-        targetState = isRegistering,
+        targetState = form,
         modifier = modifier.fillMaxWidth(),
         transitionSpec = {
             fadeThrough()

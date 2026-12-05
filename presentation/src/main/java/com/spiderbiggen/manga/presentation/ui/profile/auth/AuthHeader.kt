@@ -23,7 +23,8 @@ import com.spiderbiggen.manga.presentation.components.InkyLogo
 
 @Composable
 internal fun SideBySideHeader(
-    isRegistering: Boolean,
+    form: AuthForm,
+    account: String,
     logoSize: Dp,
     modifier: Modifier = Modifier,
 ) {
@@ -33,14 +34,18 @@ internal fun SideBySideHeader(
     ) {
         InkyLogo(Modifier.size(logoSize))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Title(title(isRegistering), style = MaterialTheme.typography.headlineSmallEmphasized)
-            Subtitle(subtitle(isRegistering))
+            Title(title(form), style = MaterialTheme.typography.headlineSmallEmphasized)
+            Subtitle(subtitle(form, account))
         }
     }
 }
 
 @Composable
-internal fun StackedHeader(isRegistering: Boolean, modifier: Modifier = Modifier) {
+internal fun StackedHeader(
+    form: AuthForm,
+    account: String,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier.widthIn(max = authFormMaxWidth),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -48,21 +53,31 @@ internal fun StackedHeader(isRegistering: Boolean, modifier: Modifier = Modifier
     ) {
         InkyLogo(Modifier.size(64.dp))
         Title(
-            title(isRegistering),
+            title(form),
             style = MaterialTheme.typography.headlineMediumEmphasized,
             textAlign = TextAlign.Center,
         )
-        Subtitle(subtitle(isRegistering), textAlign = TextAlign.Center)
+        Subtitle(subtitle(form, account), textAlign = TextAlign.Center)
     }
 }
 
 @Composable
-private fun title(isRegistering: Boolean): String =
-    stringResource(if (isRegistering) R.string.registration_title else R.string.login_title)
+private fun title(form: AuthForm): String =
+    stringResource(
+        when (form) {
+            AuthForm.SignIn -> R.string.login_title
+            AuthForm.Register -> R.string.registration_title
+            AuthForm.ReplacePassword -> R.string.replace_password_title
+        }
+    )
 
 @Composable
-private fun subtitle(isRegistering: Boolean): String =
-    stringResource(if (isRegistering) R.string.registration_subtitle else R.string.login_subtitle)
+private fun subtitle(form: AuthForm, account: String): String =
+    when (form) {
+        AuthForm.SignIn -> stringResource(R.string.login_subtitle)
+        AuthForm.Register -> stringResource(R.string.registration_subtitle)
+        AuthForm.ReplacePassword -> stringResource(R.string.replace_password_subtitle, account)
+    }
 
 @Composable
 private fun Title(

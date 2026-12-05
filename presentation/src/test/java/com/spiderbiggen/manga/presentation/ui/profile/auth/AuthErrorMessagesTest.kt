@@ -26,8 +26,8 @@ class AuthErrorMessagesTest {
     }
 
     @Test
-    fun `given a bad request when registering then a possible breach is mentioned`() {
-        assertTrue("data breach" in format.forRegistration(AppError.Remote.BadRequest()))
+    fun `given an unexplained bad request when registering then the details are blamed`() {
+        assertTrue("details" in format.forRegistration(AppError.Remote.BadRequest()))
     }
 
     @Test

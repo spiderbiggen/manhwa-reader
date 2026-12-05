@@ -13,7 +13,7 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModelOf(::MangaListViewModel)
-    viewModelOf(::AuthViewModel)
+    viewModel { AuthViewModel(get(), get(), get(), get(), get()) }
     viewModelOf(::ProfileOverviewViewModel)
     viewModelOf(::ProfileViewModel)
     viewModelOf(::ProfileCoversViewModel)
