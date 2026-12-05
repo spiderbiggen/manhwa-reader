@@ -27,6 +27,7 @@ import kotlinx.collections.immutable.persistentListOf
 @Immutable
 data class ProfileNavigationActions(
     val onBack: () -> Unit,
+    val onChangePassword: () -> Unit,
     val onSignedOut: () -> Unit,
 )
 
@@ -35,6 +36,7 @@ internal data class ProfileActions(
     val onBack: () -> Unit = {},
     val onChangeAvatar: (Uri) -> Unit = {},
     val onSync: () -> Unit = {},
+    val onChangePassword: () -> Unit = {},
     val onSignOut: () -> Unit = {},
 )
 
@@ -70,6 +72,7 @@ fun ProfileOverview(
                 onBack = navigation.onBack,
                 onChangeAvatar = viewModel::handleChangeAvatar,
                 onSync = viewModel::handleSync,
+                onChangePassword = navigation.onChangePassword,
                 onSignOut = viewModel::handleLogout,
             ),
     )
@@ -98,7 +101,7 @@ private fun ProfileOverviewContent(
                 state = SyncState(account.isSynchronizing, account.lastSynchronizationTime),
                 onSyncClick = actions.onSync,
             )
-            AccountRows(actions.onSignOut)
+            AccountRows(actions.onChangePassword, actions.onSignOut)
         }
     }
 }

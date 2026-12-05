@@ -2,6 +2,7 @@ package com.spiderbiggen.manga.presentation.ui.profile.overview
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -24,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.presentation.R
 
 private val outerCorner = 20.dp
+private val innerCorner = 4.dp
 
 /** The colour of what lies on the profile sheet, lighter than the sheet in both themes. */
 @Composable
@@ -34,17 +36,32 @@ internal fun profileCardColor(): Color {
 }
 
 @Composable
-internal fun AccountRows(onSignOut: () -> Unit, modifier: Modifier = Modifier) {
-    AccountRow(
-        content =
-            AccountRowContent(
-                icon = R.drawable.logout,
-                title = stringResource(R.string.profile_sign_out),
-            ),
-        shape = RoundedCornerShape(outerCorner),
-        onClick = onSignOut,
-        modifier = modifier,
-    )
+internal fun AccountRows(
+    onChangePassword: () -> Unit,
+    onSignOut: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        AccountRow(
+            content =
+                AccountRowContent(
+                    icon = R.drawable.key,
+                    title = stringResource(R.string.change_password_title),
+                    trailingIcon = R.drawable.chevron_forward,
+                ),
+            shape = RoundedCornerShape(outerCorner, outerCorner, innerCorner, innerCorner),
+            onClick = onChangePassword,
+        )
+        AccountRow(
+            content =
+                AccountRowContent(
+                    icon = R.drawable.logout,
+                    title = stringResource(R.string.profile_sign_out),
+                ),
+            shape = RoundedCornerShape(innerCorner, innerCorner, outerCorner, outerCorner),
+            onClick = onSignOut,
+        )
+    }
 }
 
 @Immutable

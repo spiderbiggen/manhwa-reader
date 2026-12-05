@@ -983,10 +983,11 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRow(c
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRows(onSignOut: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.AccountRows(onChangePassword: kotlin.Function0<kotlin.Unit>, onSignOut: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
+    - onChangePassword: STABLE (function type)
     - onSignOut: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
 
@@ -1106,4 +1107,53 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.overview.syncDetail(s
   restartable: false
   params:
     - state: STABLE (marked @Stable or @Immutable)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordContent(state: com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordState, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, onSubmit: kotlin.Function2<kotlin.String, kotlin.String, kotlin.Unit>, onEdit: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - state: STABLE (marked @Stable or @Immutable)
+    - covers: STABLE (known stable type)
+    - onBackClick: STABLE (function type)
+    - onSubmit: STABLE (function type)
+    - onEdit: STABLE (function type)
+
+@Composable
+internal fun com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordFields(current: androidx.compose.foundation.text.input.TextFieldState, replacement: androidx.compose.foundation.text.input.TextFieldState, state: com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordState, onSubmit: kotlin.Function2<kotlin.String, kotlin.String, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - current: STABLE (marked @Stable or @Immutable)
+    - replacement: STABLE (marked @Stable or @Immutable)
+    - state: STABLE (marked @Stable or @Immutable)
+    - onSubmit: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+public fun com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordScreen(viewModel: com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordViewModel, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, onDone: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - viewModel: UNSTABLE (has mutable properties or unstable members)
+    - covers: STABLE (known stable type)
+    - onBackClick: STABLE (function type)
+    - onDone: STABLE (function type)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordSubmit(state: com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordState, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - state: STABLE (marked @Stable or @Immutable)
+    - onClick: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.profile.password.currentPasswordError(state: com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordState, isMissing: kotlin.Boolean): kotlin.String?
+  skippable: false
+  restartable: false
+  params:
+    - state: STABLE (marked @Stable or @Immutable)
+    - isMissing: STABLE (primitive type)
 

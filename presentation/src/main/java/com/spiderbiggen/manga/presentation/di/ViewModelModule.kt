@@ -4,8 +4,10 @@ import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.MangaChapterLis
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.reader.MangaChapterReaderViewModel
 import com.spiderbiggen.manga.presentation.ui.manga.list.MangaListViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileCoversViewModel
+import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.ui.profile.auth.AuthViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewModel
+import com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -17,6 +19,8 @@ val viewModelModule = module {
     viewModelOf(::ProfileOverviewViewModel)
     viewModelOf(::ProfileViewModel)
     viewModelOf(::ProfileCoversViewModel)
+    viewModel { ChangePasswordViewModel(get(), get(), get()) }
+    single { ProfileNotices() }
 
     viewModel { params ->
         MangaChapterListViewModel(
