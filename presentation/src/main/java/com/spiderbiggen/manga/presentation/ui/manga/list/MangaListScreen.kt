@@ -72,6 +72,7 @@ import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.compose.LocalPlatformContext
 import coil3.compose.rememberConstraintsSizeResolver
 import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 import com.spiderbiggen.manga.presentation.BuildConfig
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.InkyLogo

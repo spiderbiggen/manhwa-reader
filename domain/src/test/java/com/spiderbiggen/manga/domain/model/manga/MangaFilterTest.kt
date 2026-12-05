@@ -1,9 +1,7 @@
-package com.spiderbiggen.manga.presentation.ui.manga.list
+package com.spiderbiggen.manga.domain.model.manga
 
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.MangaId
-import com.spiderbiggen.manga.domain.model.manga.Manga
-import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
 import kotlin.time.Instant
 import kotlinx.collections.immutable.persistentSetOf
 import org.junit.Assert.assertFalse

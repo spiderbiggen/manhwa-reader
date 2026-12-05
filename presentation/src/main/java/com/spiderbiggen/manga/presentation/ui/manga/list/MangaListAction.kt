@@ -1,6 +1,7 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list
 
 import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 
 sealed interface MangaListAction {
     data object Refresh : MangaListAction

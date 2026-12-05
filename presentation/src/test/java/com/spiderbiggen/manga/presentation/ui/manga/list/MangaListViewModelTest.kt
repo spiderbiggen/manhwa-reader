@@ -1,40 +1,41 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list
 
-import androidx.lifecycle.SavedStateHandle
+import arrow.core.Either
+import arrow.core.left
 import arrow.core.right
+import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.MangaId
 import com.spiderbiggen.manga.domain.model.manga.Manga
+import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
+import com.spiderbiggen.manga.domain.usecase.manga.MangaFilterSettings
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
 import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenState
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.time.Instant
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-private const val ACTIVE_FILTER_KEYS_KEY = "activeFilterKeys"
-
 class MangaListViewModelTest {
     @Test
-    fun `given unknown persisted keys when state is collected then all manga remain in source order`() =
+    fun `given no chosen filters when state is collected then all manga remain in source order`() =
         runBlocking {
             val source = listOf(overview("first"), overview("second", isRead = true))
-            val savedStateHandle =
-                SavedStateHandle(mapOf(ACTIVE_FILTER_KEYS_KEY to listOf("future")))
 
-            val state =
-                viewModel(savedStateHandle, source).state.first {
-                    it.state is MangaScreenState.Ready
-                }
+            val state = viewModel(manga = source).state.first { it.state is MangaScreenState.Ready }
             val readyState = state.state as MangaScreenState.Ready
 
             assertEquals(listOf("first", "second"), readyState.manga.map { it.id.value })
@@ -42,26 +43,13 @@ class MangaListViewModelTest {
         }
 
     @Test
-    fun `given empty filters when state is collected then all manga remain in source order`() =
-        runBlocking {
-            val source =
-                listOf(overview("first", isFavorite = true), overview("second", isRead = true))
-
-            val state = viewModel(manga = source).state.first { it.state is MangaScreenState.Ready }
-            val readyState = state.state as MangaScreenState.Ready
-
-            assertEquals(listOf("first", "second"), readyState.manga.map { it.id.value })
-        }
-
-    @Test
     fun `given unread filter when state is collected then only unread manga remain`() =
         runBlocking {
             val source = listOf(overview("unread"), overview("read", isRead = true))
-            val savedStateHandle =
-                SavedStateHandle(mapOf(ACTIVE_FILTER_KEYS_KEY to listOf("unread")))
+            val filters = FakeFilterSettings(MangaFilter.Unread)
 
             val state =
-                viewModel(savedStateHandle, source).state.first {
+                viewModel(filters, source).state.first {
                     it.state is MangaScreenState.Ready
                 }
             val readyState = state.state as MangaScreenState.Ready
@@ -73,11 +61,10 @@ class MangaListViewModelTest {
     fun `given favorites filter when state is collected then only favorite manga remain`() =
         runBlocking {
             val source = listOf(overview("favorite", isFavorite = true), overview("other"))
-            val savedStateHandle =
-                SavedStateHandle(mapOf(ACTIVE_FILTER_KEYS_KEY to listOf("favorites")))
+            val filters = FakeFilterSettings(MangaFilter.Favorites)
 
             val state =
-                viewModel(savedStateHandle, source).state.first {
+                viewModel(filters, source).state.first {
                     it.state is MangaScreenState.Ready
                 }
             val readyState = state.state as MangaScreenState.Ready
@@ -94,11 +81,10 @@ class MangaListViewModelTest {
                     overview("read-favorite", isRead = true, isFavorite = true),
                     overview("unread-not-favorite"),
                 )
-            val savedStateHandle =
-                SavedStateHandle(mapOf(ACTIVE_FILTER_KEYS_KEY to listOf("unread", "favorites")))
+            val filters = FakeFilterSettings(MangaFilter.Unread, MangaFilter.Favorites)
 
             val state =
-                viewModel(savedStateHandle, source).state.first {
+                viewModel(filters, source).state.first {
                     it.state is MangaScreenState.Ready
                 }
             val readyState = state.state as MangaScreenState.Ready
@@ -107,40 +93,46 @@ class MangaListViewModelTest {
         }
 
     @Test
-    fun `given persisted filters when set filter is repeated then keys are canonical and deterministic`() {
-        val savedStateHandle =
-            SavedStateHandle(
-                mapOf(ACTIVE_FILTER_KEYS_KEY to listOf("favorites", "future", "unread", "unread"))
+    fun `given a filter when it is enabled then it is remembered`() = runBlocking {
+        val filters = FakeFilterSettings()
+
+        viewModel(filters).onAction(MangaListAction.SetFilter(MangaFilter.Unread, enabled = true))
+
+        val _ = withTimeout(5_000) { filters.active.first { it == setOf(MangaFilter.Unread) } }
+    }
+
+    @Test
+    fun `given active filters when one is disabled then the other stays`() = runBlocking {
+        val filters = FakeFilterSettings(MangaFilter.Unread, MangaFilter.Favorites)
+
+        viewModel(filters).onAction(MangaListAction.SetFilter(MangaFilter.Unread, enabled = false))
+
+        val _ = withTimeout(5_000) { filters.active.first { it == setOf(MangaFilter.Favorites) } }
+    }
+
+    @Test
+    fun `given active filters when cleared then none is active`() = runBlocking {
+        val filters = FakeFilterSettings(MangaFilter.Unread, MangaFilter.Favorites)
+
+        viewModel(filters).onAction(MangaListAction.ClearFilters)
+
+        val _ = withTimeout(5_000) { filters.active.first { it.isEmpty() } }
+    }
+
+    @Test
+    fun `given filters that cannot be saved when one is chosen then it is reported`() =
+        runBlocking {
+            val viewModel = viewModel(FakeFilterSettings(failure = AppError.Remote.NoConnection()))
+            val notice =
+                async(start = CoroutineStart.UNDISPATCHED) { viewModel.snackbarFlow.first() }
+
+            viewModel.onAction(MangaListAction.SetFilter(MangaFilter.Unread, enabled = true))
+
+            assertEquals(
+                FormatAppError()(AppError.Remote.NoConnection()),
+                withTimeout(5_000) { notice.await() }.message,
             )
-        val viewModel = viewModel(savedStateHandle)
-
-        viewModel.onAction(MangaListAction.SetFilter(MangaFilter.Favorites, enabled = true))
-        viewModel.onAction(MangaListAction.SetFilter(MangaFilter.Unread, enabled = true))
-
-        assertEquals(listOf("unread", "favorites"), savedStateHandle[ACTIVE_FILTER_KEYS_KEY])
-    }
-
-    @Test
-    fun `given active filters when one filter is disabled then only remaining key is persisted`() {
-        val savedStateHandle =
-            SavedStateHandle(mapOf(ACTIVE_FILTER_KEYS_KEY to listOf("unread", "favorites")))
-        val viewModel = viewModel(savedStateHandle)
-
-        viewModel.onAction(MangaListAction.SetFilter(MangaFilter.Unread, enabled = false))
-
-        assertEquals(listOf("favorites"), savedStateHandle[ACTIVE_FILTER_KEYS_KEY])
-    }
-
-    @Test
-    fun `given active filters when clear action is dispatched then one empty collection is persisted`() {
-        val savedStateHandle =
-            SavedStateHandle(mapOf(ACTIVE_FILTER_KEYS_KEY to listOf("unread", "favorites")))
-        val viewModel = viewModel(savedStateHandle)
-
-        viewModel.onAction(MangaListAction.ClearFilters)
-
-        assertEquals(emptyList<String>(), savedStateHandle[ACTIVE_FILTER_KEYS_KEY])
-    }
+        }
 
     @Test
     fun `when refresh action is dispatched then remote update skips cache`() {
@@ -180,13 +172,12 @@ class MangaListViewModelTest {
     }
 
     private fun viewModel(
-        savedStateHandle: SavedStateHandle = SavedStateHandle(),
+        filters: MangaFilterSettings = FakeFilterSettings(),
         manga: List<MangaForOverview> = emptyList(),
         onFavoriteClicked: (MangaId) -> Unit = {},
         onRefresh: (Boolean) -> Unit = {},
     ) =
         MangaListViewModel(
-            savedStateHandle = savedStateHandle,
             getOverviewManga = GetOverviewManga { flowOf(manga) },
             mapMangaListViewData = MapMangaListViewData(),
             toggleFavorite =
@@ -200,6 +191,7 @@ class MangaListViewModelTest {
                     Unit.right()
                 },
             formatAppError = FormatAppError(),
+            filterSettings = filters,
         )
 
     private fun overview(
@@ -225,4 +217,24 @@ class MangaListViewModelTest {
             readChapterCount = 0,
             totalChapterCount = 1,
         )
+}
+
+private class FakeFilterSettings(
+    vararg initial: MangaFilter,
+    private val failure: AppError? = null,
+) : MangaFilterSettings {
+    override val active = MutableStateFlow(initial.toSet())
+
+    override suspend fun set(filter: MangaFilter, enabled: Boolean): Either<AppError, Unit> =
+        change(if (enabled) active.value + filter else active.value - filter)
+
+    override suspend fun clear(): Either<AppError, Unit> = change(emptySet())
+
+    private fun change(filters: Set<MangaFilter>): Either<AppError, Unit> {
+        failure?.let {
+            return it.left()
+        }
+        active.value = filters
+        return Unit.right()
+    }
 }
