@@ -3,7 +3,6 @@ package com.spiderbiggen.manga.presentation.ui.profile.auth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,7 +16,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.components.input.ButtonWithLoadingState
 import com.spiderbiggen.manga.presentation.components.input.PasswordTextField
 import com.spiderbiggen.manga.presentation.extensions.asString
 
@@ -39,6 +37,7 @@ internal fun SignInFields(
     val submit = {
         isSubmitted = true
         when {
+            state is AuthState.Waiting -> Unit
             input.username.text.isBlank() -> {
                 val _ = usernameFocus.requestFocus()
             }
@@ -70,16 +69,7 @@ internal fun SignInFields(
                 modifier = Modifier.fillMaxWidth().focusRequester(passwordFocus),
                 onKeyboardAction = { submit() },
             )
-            if (state is AuthState.Error) {
-                AuthErrorBanner(state.message)
-            }
-            ButtonWithLoadingState(
-                isLoading = isLoading,
-                onClick = submit,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.login_action))
-            }
+            AuthSubmit(state, stringResource(R.string.login_action), onClick = submit)
         }
     }
 }

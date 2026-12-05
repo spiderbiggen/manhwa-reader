@@ -14,8 +14,6 @@ internal fun FormatAppError.forLogin(error: AppError): String =
 internal fun FormatAppError.forRegistration(error: AppError): String =
     when (error) {
         is AppError.Remote.Conflict -> "That username or email is already taken."
-        is AppError.Remote.BadRequest ->
-            "Those details weren't accepted. Check your email address, or try another password: " +
-                "this one may have appeared in a data breach."
+        is AppError.Remote.BadRequest -> "Those details weren't accepted. Check them and try again."
         else -> invoke(error)
     }

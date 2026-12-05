@@ -48,6 +48,7 @@ internal fun NewUsernameTextField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isError: Boolean = false,
+    rejection: String? = null,
 ) {
     val hint =
         stringResource(
@@ -59,8 +60,8 @@ internal fun NewUsernameTextField(
         state = state,
         label = { Text(stringResource(R.string.auth_username)) },
         enabled = enabled,
-        isError = isError,
-        supportingText = { Text(hint) },
+        isError = isError || rejection != null,
+        supportingText = { Text(rejection ?: hint) },
         modifier = modifier.semantics { contentType = ContentType.NewUsername },
         lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Next),
@@ -73,14 +74,16 @@ internal fun EmailTextField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isError: Boolean = false,
+    rejection: String? = null,
 ) {
-    val error = stringResource(R.string.auth_email_invalid)
+    val invalid = stringResource(R.string.auth_email_invalid)
+    val error = rejection ?: invalid.takeIf { isError }
     OutlinedTextField(
         state = state,
         label = { Text(stringResource(R.string.auth_email_optional)) },
         enabled = enabled,
-        isError = isError,
-        supportingText = if (isError) ({ Text(error) }) else null,
+        isError = error != null,
+        supportingText = error?.let { { Text(it) } },
         modifier = modifier.semantics { contentType = ContentType.EmailAddress },
         lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions =
