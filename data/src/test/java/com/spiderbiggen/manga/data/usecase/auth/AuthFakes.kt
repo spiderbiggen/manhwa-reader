@@ -5,6 +5,7 @@ import arrow.core.left
 import arrow.core.right
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
 import com.spiderbiggen.manga.data.source.remote.AuthService
+import com.spiderbiggen.manga.data.source.remote.model.auth.ChangePasswordBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.LoginBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.RefreshTokenBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.RegisterBody
@@ -43,6 +44,9 @@ class FakeAuthenticationStore(private val saveError: AppError? = null) : Authent
         refreshToken = null
         return Unit.right()
     }
+
+    override suspend fun getAccessToken(): Either<AppError, TokenEntity?> =
+        refreshToken?.let { TokenEntity("stored-access", it.expiresAt) }.right()
 
     override suspend fun getRefreshToken(): Either<AppError, TokenEntity?> = refreshToken.right()
 
@@ -84,6 +88,9 @@ class FakeAuthService(
     override suspend fun logout(body: RefreshTokenBody) {
         logoutException?.let { throw it }
     }
+
+    override suspend fun changePassword(body: ChangePasswordBody, accessToken: String): Unit =
+        error("not used")
 
     private fun session(): SessionResponse {
         sessionException?.let { throw it }

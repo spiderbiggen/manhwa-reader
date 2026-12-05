@@ -54,7 +54,7 @@ class AuthViewModel(
     }
 
     fun signIn(usernameOrEmail: String, password: String) = submit {
-        login(usernameOrEmail, password)
+        login(usernameOrEmail, password, null)
             .fold({ AuthState.Error(formatAppError.forLogin(it)) }, { AuthState.Success })
     }
 

@@ -9,12 +9,16 @@ import arrow.core.right
 import com.spiderbiggen.manga.domain.model.AppError
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.RedirectResponseException
+import io.ktor.client.plugins.ResponseException
 import io.ktor.client.plugins.ServerResponseException
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import java.io.IOException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import okhttp3.internal.http2.ConnectionShutdownException
 
 fun Throwable.toAppError(): AppError =
@@ -54,9 +58,20 @@ private fun handleResponseException(status: HttpStatusCode, cause: Throwable): A
         HttpStatusCode.Forbidden -> AppError.Auth.Forbidden(cause)
         HttpStatusCode.NotFound -> AppError.Remote.NotFound(cause)
         HttpStatusCode.Conflict -> AppError.Remote.Conflict(cause)
+        HttpStatusCode.TooManyRequests -> AppError.Remote.TooManyRequests(retryAfter(cause), cause)
         else -> AppError.Remote.Http(status.value, message, cause)
     }
 }
+
+/** How long the server asks to wait. Not every refusal says, one by a proxy may leave it out. */
+private fun retryAfter(cause: Throwable): Duration? =
+    (cause as? ResponseException)
+        ?.response
+        ?.headers
+        ?.get(HttpHeaders.RetryAfter)
+        ?.toLongOrNull()
+        ?.takeIf { it > 0 }
+        ?.seconds
 
 fun <R> Result<R>.either(): Either<AppError, R> =
     fold(

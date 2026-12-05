@@ -8,7 +8,6 @@ import com.spiderbiggen.manga.data.source.remote.model.auth.RegisterBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.SessionResponse
 import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
 import com.spiderbiggen.manga.data.source.remote.usecase.CurrentUserFetcher
-import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.auth.User
 import com.spiderbiggen.manga.domain.usecase.auth.Register
@@ -24,7 +23,7 @@ class RegisterImpl(
         email: String?,
         password: String,
     ): Either<AppError, User> = either {
-        val session = appError {
+        val session = authRequest {
             val body =
                 RegisterBody(
                     username = username,

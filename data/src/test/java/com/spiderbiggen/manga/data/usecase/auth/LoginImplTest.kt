@@ -20,7 +20,7 @@ class LoginImplTest {
     @Test
     fun `given everything succeeds when signing in then the user is returned and synchronized`() =
         runBlocking {
-            val result = login().invoke("reader", "password")
+            val result = login().invoke("reader", "password", null)
 
             assertEquals(testUser.right(), result)
             assertEquals(testSession.refreshToken, store.refreshToken)
@@ -31,7 +31,7 @@ class LoginImplTest {
     fun `given rejected credentials when signing in then nothing is stored`() = runBlocking {
         val authService = FakeAuthService(sessionException = IOException("rejected"))
 
-        val result = login(authService = authService).invoke("reader", "password")
+        val result = login(authService = authService).invoke("reader", "password", null)
 
         assertTrue(result.isLeft())
         assertNull(store.refreshToken)
@@ -44,7 +44,7 @@ class LoginImplTest {
             val error = AppError.Remote.NoConnection()
             val fetcher = FakeCurrentUserFetcher(error.left())
 
-            val result = login(fetcher = fetcher).invoke("reader", "password")
+            val result = login(fetcher = fetcher).invoke("reader", "password", null)
 
             assertEquals(error.left(), result)
             assertNull(store.refreshToken)
@@ -57,7 +57,7 @@ class LoginImplTest {
     fun `given synchronizing fails when signing in then the user stays signed in`() = runBlocking {
         val result =
             login(synchronizeResult = AppError.Auth.Unauthorized().left())
-                .invoke("reader", "password")
+                .invoke("reader", "password", null)
 
         assertEquals(testUser.right(), result)
         assertEquals(testSession.refreshToken, store.refreshToken)

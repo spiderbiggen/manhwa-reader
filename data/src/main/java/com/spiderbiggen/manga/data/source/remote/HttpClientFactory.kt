@@ -4,10 +4,7 @@ import android.content.Context
 import arrow.core.getOrElse
 import com.spiderbiggen.manga.data.BuildConfig
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
-import com.spiderbiggen.manga.data.source.remote.model.auth.RefreshTokenBody
-import com.spiderbiggen.manga.data.source.remote.model.auth.SessionResponse
 import io.ktor.client.HttpClient
-import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
@@ -22,11 +19,8 @@ import io.ktor.client.plugins.logging.DEFAULT
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.header
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
-import io.ktor.http.HttpStatusCode
 import io.ktor.http.Url
 import io.ktor.http.encodedPath
 import io.ktor.serialization.kotlinx.json.json
@@ -85,28 +79,7 @@ class HttpClientFactory(
                                 BearerTokens(it.accessToken.token, it.refreshToken.token)
                             }
                     }
-                    refreshTokens {
-                        val refreshToken = oldTokens?.refreshToken ?: return@refreshTokens null
-                        val response =
-                            client.post("api/v1/auth/refresh") {
-                                setBody(RefreshTokenBody(refreshToken))
-                                markAsRefreshTokenRequest()
-                            }
-                        if (response.status == HttpStatusCode.OK) {
-                            val sessionResponse: SessionResponse = response.body()
-                            val _ =
-                                authRepository.saveTokens(
-                                    sessionResponse.accessToken,
-                                    sessionResponse.refreshToken,
-                                )
-                            BearerTokens(
-                                accessToken = sessionResponse.accessToken.token,
-                                refreshToken = sessionResponse.refreshToken.token,
-                            )
-                        } else {
-                            null
-                        }
-                    }
+                    refreshTokens { refreshSession(authRepository) }
                     sendWithoutRequest { request ->
                         request.url.host == host && !request.url.encodedPath.contains("/auth")
                     }

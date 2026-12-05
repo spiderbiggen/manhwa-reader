@@ -34,13 +34,25 @@ class FormatAppError {
 
             is AppError.Remote.Conflict -> "Conflict"
 
-            // Auth
+            is AppError.Remote.TooManyRequests -> "Too many attempts. Try again later."
+
+            is AppError.Auth -> formatAuthError(error)
+        }
+
+    private fun formatAuthError(error: AppError.Auth): String =
+        when (error) {
             is AppError.Auth.Unauthorized -> "Not authorized"
 
             is AppError.Auth.Forbidden -> "Access forbidden"
 
             is AppError.Auth.SignInRequired ->
                 "Your account was created, but signing in failed. Please sign in."
+
+            is AppError.Auth.PasswordChangeRequired -> "Your password has to be changed"
+
+            is AppError.Auth.WrongPassword -> "That isn't your current password."
+
+            is AppError.Auth.SessionExpired -> "Your session has expired. Please sign in again."
 
             // TODO format list of validation errors
             is AppError.Auth.Invalid -> "Invalid data"

@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.map
 interface AuthenticationStore {
     suspend fun clear(): Either<AppError, Unit>
 
+    suspend fun getAccessToken(): Either<AppError, TokenEntity?>
+
     suspend fun getRefreshToken(): Either<AppError, TokenEntity?>
 
     suspend fun saveTokens(
@@ -50,7 +52,7 @@ class AuthenticationRepository(context: Context) : AuthenticationStore {
         appError { dataStore.data.firstOrNull() as? AuthenticationPreferences.Authenticated }
     }
 
-    suspend fun getAccessToken(): Either<AppError, TokenEntity?> = either {
+    override suspend fun getAccessToken(): Either<AppError, TokenEntity?> = either {
         getAuthenticatedState().bind()?.accessToken
     }
 

@@ -7,4 +7,5 @@ import kotlinx.serialization.Serializable
 data class LoginBody(
     @SerialName("username_or_email") val usernameOrEmail: String,
     val password: String,
+    @SerialName("new_password") val newPassword: String? = null,
 )
