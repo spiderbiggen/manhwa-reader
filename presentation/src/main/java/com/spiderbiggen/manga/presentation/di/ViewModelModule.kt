@@ -3,6 +3,7 @@ package com.spiderbiggen.manga.presentation.di
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.list.MangaChapterListViewModel
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.reader.MangaChapterReaderViewModel
 import com.spiderbiggen.manga.presentation.ui.manga.list.MangaListViewModel
+import com.spiderbiggen.manga.presentation.ui.profile.ProfileCoversViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.auth.AuthViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileViewModel
@@ -15,6 +16,7 @@ val viewModelModule = module {
     viewModelOf(::AuthViewModel)
     viewModelOf(::ProfileOverviewViewModel)
     viewModelOf(::ProfileViewModel)
+    viewModelOf(::ProfileCoversViewModel)
 
     viewModel { params ->
         MangaChapterListViewModel(

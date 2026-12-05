@@ -8,6 +8,7 @@ import com.spiderbiggen.manga.presentation.navigation.popUpToInclusive
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.AuthRoute
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.authDestination
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.navigateToAuth
+import com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileNavigationActions
 import com.spiderbiggen.manga.presentation.ui.profile.overview.navigation.ProfileOverviewRoute
 import com.spiderbiggen.manga.presentation.ui.profile.overview.navigation.navigateToProfileOverview
 import com.spiderbiggen.manga.presentation.ui.profile.overview.navigation.profileOverviewDestination
@@ -23,8 +24,11 @@ fun EntryProviderScope<NavKey>.profile(
 ) {
     profileOverviewDestination(
         snackbarHostState = snackbarHostState,
-        onBackClick = { backStack.popUpToInclusive<ProfileOverviewRoute>() },
-        onLogout = { backStack[backStack.lastIndex] = AuthRoute },
+        navigation =
+            ProfileNavigationActions(
+                onBack = { backStack.popUpToInclusive<ProfileOverviewRoute>() },
+                onSignedOut = { backStack[backStack.lastIndex] = AuthRoute },
+            ),
     )
     authDestination(
         onBackClick = { backStack.removeLastOrNull() },

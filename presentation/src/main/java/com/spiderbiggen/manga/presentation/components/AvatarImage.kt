@@ -10,6 +10,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -29,8 +32,10 @@ fun AvatarImage(
     model: String?,
     contentDescription: String,
     modifier: Modifier = Modifier,
+    fallbackTint: Color = Color.Unspecified,
 ) {
     var isPictureShown by remember(model) { mutableStateOf(false) }
+    var isFallbackShown by remember(model) { mutableStateOf(false) }
     val outlineColor = MaterialTheme.colorScheme.onSurface.copy(alpha = AVATAR_OUTLINE_ALPHA)
     val outline =
         if (isPictureShown) {
@@ -43,9 +48,18 @@ fun AvatarImage(
         contentDescription = contentDescription,
         contentScale = ContentScale.Crop,
         error = painterResource(R.drawable.account_circle),
-        onLoading = { isPictureShown = false },
+        colorFilter =
+            if (isFallbackShown && fallbackTint.isSpecified) ColorFilter.tint(fallbackTint)
+            else null,
+        onLoading = {
+            isPictureShown = false
+            isFallbackShown = false
+        },
         onSuccess = { isPictureShown = true },
-        onError = { isPictureShown = false },
+        onError = {
+            isPictureShown = false
+            isFallbackShown = true
+        },
         modifier = modifier.clip(CircleShape).then(outline),
     )
 }

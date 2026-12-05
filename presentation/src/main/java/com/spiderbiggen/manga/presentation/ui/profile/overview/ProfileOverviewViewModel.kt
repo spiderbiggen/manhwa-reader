@@ -12,6 +12,7 @@ import com.spiderbiggen.manga.presentation.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.presentation.extensions.suspended
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import java.net.URI
+import kotlin.time.Clock
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -20,28 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.format
-import kotlinx.datetime.format.DayOfWeekNames
-import kotlinx.datetime.format.MonthNames
-import kotlinx.datetime.format.Padding
-import kotlinx.datetime.format.char
-import kotlinx.datetime.toLocalDateTime
-
-private val localDateTimeFormat = LocalDateTime.Format {
-    dayOfWeek(DayOfWeekNames.ENGLISH_ABBREVIATED)
-    chars(", ")
-    monthName(MonthNames.ENGLISH_FULL)
-    char(' ')
-    day(Padding.NONE)
-    chars(", ")
-    year(Padding.NONE)
-    char(' ')
-    hour()
-    char(':')
-    minute()
-}
 
 class ProfileOverviewViewModel(
     private val getUser: GetUser,
@@ -85,9 +65,9 @@ class ProfileOverviewViewModel(
                     updatedAt = user.updatedAt,
                     isSynchronizing = isSynchronizing,
                     lastSynchronizationTime =
-                        lastSynchronizationTime
-                            ?.toLocalDateTime(TimeZone.currentSystemDefault())
-                            ?.format(localDateTimeFormat),
+                        lastSynchronizationTime?.let {
+                            formatSyncTime(it, Clock.System.now(), TimeZone.currentSystemDefault())
+                        },
                 )
             }
         }
