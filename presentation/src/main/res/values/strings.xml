@@ -12,6 +12,7 @@
     <string name="manga_filter_favorites">Favorite manga</string>
     <string name="action_show_password">Show password</string>
     <string name="action_hide_password">Hide password</string>
+    <string name="auth_rule_hint">A few unrelated words are easy to remember and hard to guess.</string>
     <string name="auth_username">Username</string>
     <string name="auth_username_or_email">Username or email</string>
     <string name="auth_email_optional">Email (optional)</string>
@@ -21,10 +22,6 @@
     <string name="auth_username_length">%1$d to %2$d characters</string>
     <string name="auth_email_invalid">Enter a valid email address, or leave it empty</string>
     <string name="auth_rule_length">At least %1$d characters</string>
-    <string name="auth_rule_uppercase">An uppercase letter</string>
-    <string name="auth_rule_lowercase">A lowercase letter</string>
-    <string name="auth_rule_numeric">A number</string>
-    <string name="auth_rule_special">A symbol or other special character</string>
     <string name="auth_rule_met">Met</string>
     <string name="auth_rule_unmet">Not met yet</string>
     <string name="login_title">Welcome back</string>

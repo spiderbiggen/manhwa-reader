@@ -36,6 +36,13 @@ internal fun PasswordRequirements(
         CredentialRules.passwordRules.forEach { rule ->
             Requirement(label = ruleLabel(rule), isMet = rule !in unmet, isError = isError)
         }
+        Text(
+            text = stringResource(R.string.auth_rule_hint),
+            // Lines up with the text of the rule, past its icon.
+            modifier = Modifier.padding(start = 24.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodySmall,
+        )
     }
 }
 
@@ -70,11 +77,5 @@ private fun Requirement(
 }
 
 @Composable
-private fun ruleLabel(rule: ValidationError): String =
-    when (rule) {
-        is ValidationError.Length -> stringResource(R.string.auth_rule_length, rule.min)
-        ValidationError.Uppercase -> stringResource(R.string.auth_rule_uppercase)
-        ValidationError.Lowercase -> stringResource(R.string.auth_rule_lowercase)
-        ValidationError.Numeric -> stringResource(R.string.auth_rule_numeric)
-        ValidationError.Special -> stringResource(R.string.auth_rule_special)
-    }
+private fun ruleLabel(rule: ValidationError.Length): String =
+    stringResource(R.string.auth_rule_length, rule.min)

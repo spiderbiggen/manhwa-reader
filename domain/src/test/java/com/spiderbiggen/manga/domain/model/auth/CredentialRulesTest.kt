@@ -32,28 +32,32 @@ class CredentialRulesTest {
     }
 
     @Test
-    fun `given an empty password when checked then every rule is unmet`() {
-        assertEquals(CredentialRules.passwordRules, CredentialRules.unmetPasswordRules(""))
+    fun `given passwords around the minimum when checked then 12 characters are needed`() {
+        assertEquals(CredentialRules.passwordRules, unmet("abcdefghijk"))
+        assertEquals(none, unmet("abcdefghijkl"))
     }
 
     @Test
-    fun `given a strong password when checked then no rule is unmet`() {
-        assertEquals(emptyList<ValidationError>(), CredentialRules.unmetPasswordRules("Passw0rd!"))
+    fun `given only lowercase letters or spaces when long enough then nothing else is needed`() {
+        assertEquals(none, unmet("correct horse battery staple"))
+        assertEquals(none, unmet(" ".repeat(12)))
     }
 
     @Test
-    fun `given only ascii letters and digits when checked then a special character is missing`() {
-        assertEquals(
-            listOf(ValidationError.Special),
-            CredentialRules.unmetPasswordRules("Passw0rds"),
-        )
+    fun `given decomposed characters when checked then their composed form is counted`() {
+        val decomposed = "e\u0301"
+
+        assertEquals(CredentialRules.passwordRules, unmet(decomposed.repeat(11)))
+        assertEquals(none, unmet(decomposed.repeat(12)))
     }
 
     @Test
-    fun `given a non ascii letter when checked then it counts as special`() {
-        assertEquals(
-            emptyList<ValidationError>(),
-            CredentialRules.unmetPasswordRules("Passw0rdé"),
-        )
+    fun `given emoji when checked then each counts once`() {
+        assertEquals(CredentialRules.passwordRules, unmet("😀".repeat(11)))
+        assertEquals(none, unmet("😀".repeat(12)))
     }
+
+    private val none = emptyList<ValidationError>()
+
+    private fun unmet(password: String) = CredentialRules.unmetPasswordRules(password)
 }
