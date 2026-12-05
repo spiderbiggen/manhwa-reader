@@ -14,10 +14,10 @@ import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlin.time.Instant
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -57,22 +57,23 @@ class ProfileOverviewViewModelTest {
     }
 
     @Test
-    fun `given synchronizing fails when the profile opens then it is reported`() = test {
-        val finish = CompletableDeferred<Unit>()
+    fun `given synchronizing fails before anyone listens then it is still reported`() = test {
         val failure: Either<AppError, Unit> = AppError.Remote.NoConnection().left()
+        val finished = CompletableDeferred<Unit>()
         val viewModel =
             viewModel(
                 SynchronizeWithRemote {
-                    finish.await()
+                    finished.complete(Unit)
                     failure
                 }
             )
-        val notice = async(start = CoroutineStart.UNDISPATCHED) { viewModel.snackbarFlow.first() }
 
-        viewModel.state.first { it.isSynchronizing }
-        finish.complete(Unit)
+        val opened = launch { viewModel.state.collect() }
+        finished.await()
+        val notice = viewModel.snackbarFlow.first()
 
-        assertEquals(FormatAppError()(AppError.Remote.NoConnection()), notice.await().message)
+        assertEquals(FormatAppError()(AppError.Remote.NoConnection()), notice.message)
+        opened.cancel()
     }
 
     private val ProfileOverviewViewState.isSynchronizing: Boolean
