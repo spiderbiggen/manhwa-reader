@@ -18,8 +18,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private const val BODY =
-    """{"latest":{"version":"1.35.0","published_at":"2026-12-04T10:00:00Z","url":"https://example.com/r","apk_url":"https://example.com/a.apk"},""" +
-        """"update_available":true,"releases":[{"version":"1.35.0","published_at":"2026-12-04T10:00:00Z","url":"https://example.com/r","changes":[{"kind":"fix","summary":"Fixed it"}]}]}"""
+    """{"latest":{"version":"1.35.0","published_at":"2026-12-04T10:00:00Z",""" +
+        """"url":"https://example.com/r","apk_url":"https://example.com/a.apk"},""" +
+        """"update_available":true,"releases":[{"version":"1.35.0",""" +
+        """"published_at":"2026-12-04T10:00:00Z","url":"https://example.com/r",""" +
+        """"changes":[{"kind":"fix","summary":"Fixed it"}]}]}"""
 
 class AppReleaseServiceImplTest {
     private val requests = mutableListOf<HttpRequestData>()
