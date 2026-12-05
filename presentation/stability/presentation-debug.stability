@@ -354,6 +354,15 @@ private fun com.spiderbiggen.manga.presentation.ui.main.MangaNavHost(snackbarHos
     - profileState: STABLE (marked @Stable or @Immutable)
 
 @Composable
+internal fun com.spiderbiggen.manga.presentation.ui.main.SessionEndEffect(ended: kotlinx.coroutines.flow.Flow<kotlin.Unit>, backStack: androidx.navigation3.runtime.NavBackStack<androidx.navigation3.runtime.NavKey>, snackbarHostState: androidx.compose.material3.SnackbarHostState): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - ended: UNKNOWN (interface or non-final class; concrete implementation unknown)
+    - backStack: STABLE (class with no mutable properties)
+    - snackbarHostState: STABLE (marked @Stable or @Immutable)
+
+@Composable
 public fun com.spiderbiggen.manga.presentation.ui.manga.chapter.list.ChapterListScreen(viewModel: com.spiderbiggen.manga.presentation.ui.manga.chapter.list.MangaChapterListViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, onBackClick: kotlin.Function0<kotlin.Unit>, onChapterClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.ChapterId, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true

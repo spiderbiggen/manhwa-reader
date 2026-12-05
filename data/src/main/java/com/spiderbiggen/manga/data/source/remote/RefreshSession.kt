@@ -3,6 +3,7 @@ package com.spiderbiggen.manga.data.source.remote
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
 import com.spiderbiggen.manga.data.source.remote.model.auth.RefreshTokenBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.SessionResponse
+import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
 import com.spiderbiggen.manga.data.usecase.auth.discardExpiredSession
 import io.ktor.client.call.body
 import io.ktor.client.plugins.ClientRequestException
@@ -14,12 +15,14 @@ import io.ktor.http.HttpStatusCode
 
 /** Renews the access token after a request was refused. Signs the user out if that is refused. */
 internal suspend fun RefreshTokensParams.refreshSession(
-    authenticationStore: AuthenticationStore
-): BearerTokens? = oldTokens?.refreshToken?.let { renew(it, authenticationStore) }
+    authenticationStore: AuthenticationStore,
+    sessionEnd: SessionEndFlag,
+): BearerTokens? = oldTokens?.refreshToken?.let { renew(it, authenticationStore, sessionEnd) }
 
 private suspend fun RefreshTokensParams.renew(
     refreshToken: String,
     authenticationStore: AuthenticationStore,
+    sessionEnd: SessionEndFlag,
 ): BearerTokens? {
     val response =
         try {
@@ -29,7 +32,7 @@ private suspend fun RefreshTokensParams.renew(
             }
         } catch (e: ClientRequestException) {
             if (e.response.status != HttpStatusCode.Unauthorized) throw e
-            discardExpiredSession(authenticationStore, refreshToken)
+            discardExpiredSession(authenticationStore, refreshToken, sessionEnd)
             // Renewed elsewhere in the meantime, which is why this token was refused.
             return authenticationStore.bearerTokens()
         }

@@ -34,7 +34,10 @@ class SynchronizeWithRemoteImpl(
 
     private val mutex = Mutex()
 
-    override suspend operator fun invoke(ignoreInterval: Boolean): Either<AppError, Unit> = either {
+    override suspend operator fun invoke(ignoreInterval: Boolean): Either<AppError, Unit> =
+        synchronize(ignoreInterval).unlessSignedOut(authenticationRepository)
+
+    private suspend fun synchronize(ignoreInterval: Boolean): Either<AppError, Unit> = either {
         if (mutex.isLocked) return@either
         mutex.withLock {
             val authenticationState =

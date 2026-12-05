@@ -34,6 +34,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -47,6 +48,7 @@ private const val SESSION =
 class AuthApiTest {
     private val store = FakeAuthenticationStore()
     private val resetter = FakeBearerTokenResetter()
+    private val sessionEnd = SessionEndFlag()
     private val requests = mutableListOf<HttpRequestData>()
 
     @Test
@@ -196,6 +198,7 @@ class AuthApiTest {
         assertEquals(listOf("refresh"), requests.map { it.lastSegment() })
         assertEquals(1, store.clearCount)
         assertEquals(1, resetter.resetCount)
+        assertTrue(sessionEnd.isPending.value)
     }
 
     @Test
@@ -204,6 +207,7 @@ class AuthApiTest {
 
         assertTrue(result.isLeft())
         assertEquals(0, store.clearCount)
+        assertFalse(sessionEnd.isPending.value)
     }
 
     @Test
@@ -216,6 +220,7 @@ class AuthApiTest {
             assertTrue(failure.exceptionOrNull() is ClientRequestException)
             assertNull(store.refreshToken)
             assertEquals(1, store.clearCount)
+            assertTrue(sessionEnd.isPending.value)
         }
 
     @Test
@@ -238,6 +243,7 @@ class AuthApiTest {
 
             assertEquals(HttpStatusCode.OK, response.status)
             assertEquals(0, store.clearCount)
+            assertFalse(sessionEnd.isPending.value)
         }
 
     private fun password(reason: String) = """{"errors":{"password":[$reason]}}"""
@@ -271,7 +277,11 @@ class AuthApiTest {
     private fun changePassword(handler: Handler) = runBlocking {
         val service = AuthServiceImpl(client(handler))
         val change =
-            ChangePasswordImpl(service, store, RefreshAccessToken(service, store, resetter))
+            ChangePasswordImpl(
+                service,
+                store,
+                RefreshAccessToken(service, store, resetter, sessionEnd),
+            )
         change("old password", "e\u0301 new passphrase ")
     }
 
@@ -297,7 +307,7 @@ class AuthApiTest {
             install(Auth) {
                 bearer {
                     loadTokens { BearerTokens("old-access", "refresh-token") }
-                    refreshTokens { refreshSession(store) }
+                    refreshTokens { refreshSession(store, sessionEnd) }
                 }
             }
         }

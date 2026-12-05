@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.usecase.auth.Login
 import com.spiderbiggen.manga.domain.usecase.auth.Register
+import com.spiderbiggen.manga.domain.usecase.auth.SessionEndNotice
 import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
@@ -24,6 +25,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 private const val FORM_KEY = "form"
+internal const val SESSION_ENDED_MESSAGE = "Your session ended. Please sign in again."
+
+/** Says why signing in is needed again, when it was the server that ended the session. */
+private fun initialState(sessionEnd: SessionEndNotice): AuthState {
+    if (!sessionEnd.isPending.value) return AuthState.Idle
+    sessionEnd.dismiss()
+    return AuthState.Error(SESSION_ENDED_MESSAGE)
+}
 
 /** Drives the one screen that signs in, creates accounts and replaces a password that has to be. */
 class AuthViewModel(
@@ -32,10 +41,11 @@ class AuthViewModel(
     private val register: Register,
     getOverviewManga: GetOverviewManga,
     private val formatAppError: FormatAppError,
+    sessionEnd: SessionEndNotice,
     private val timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow<AuthState>(AuthState.Idle)
+    private val _state = MutableStateFlow(initialState(sessionEnd))
     val state = _state.asStateFlow()
 
     val form: StateFlow<AuthForm> = savedStateHandle.getStateFlow(FORM_KEY, AuthForm.SignIn)

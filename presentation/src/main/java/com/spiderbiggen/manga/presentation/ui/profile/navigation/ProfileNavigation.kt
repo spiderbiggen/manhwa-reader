@@ -12,6 +12,7 @@ import com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileNavigation
 import com.spiderbiggen.manga.presentation.ui.profile.overview.navigation.ProfileOverviewRoute
 import com.spiderbiggen.manga.presentation.ui.profile.overview.navigation.navigateToProfileOverview
 import com.spiderbiggen.manga.presentation.ui.profile.overview.navigation.profileOverviewDestination
+import com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordRoute
 import com.spiderbiggen.manga.presentation.ui.profile.password.changePasswordDestination
 import com.spiderbiggen.manga.presentation.ui.profile.password.navigateToChangePassword
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
@@ -35,7 +36,7 @@ fun EntryProviderScope<NavKey>.profile(
     )
     changePasswordDestination(
         onBackClick = {
-            val _ = backStack.removeLastOrNull()
+            val _ = backStack.remove(ChangePasswordRoute)
         }
     )
     authDestination(

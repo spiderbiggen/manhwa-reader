@@ -55,6 +55,8 @@ fun MainContent() {
 @Composable
 private fun MangaNavHost(snackbarHostState: SnackbarHostState, profileState: State<ProfileState>) {
     val backStack = rememberNavBackStack(MangaListRoute)
+    val sessionEndViewModel: SessionEndViewModel = koinViewModel()
+    SessionEndEffect(sessionEndViewModel.ended, backStack, snackbarHostState)
     val animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val floatAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     NavDisplay(

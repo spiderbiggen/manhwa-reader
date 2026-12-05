@@ -14,6 +14,7 @@ class RefreshAccessToken(
     private val authService: AuthService,
     private val authenticationRepository: AuthenticationStore,
     private val resetBearerToken: BearerTokenResetter,
+    private val sessionEnd: SessionEndFlag,
 ) {
     suspend operator fun invoke(): Either<AppError, String> = either {
         val refreshToken =
@@ -23,7 +24,7 @@ class RefreshAccessToken(
             catch({ authService.refresh(RefreshTokenBody(refreshToken.token)) }) {
                 val error = it.toAppError()
                 if (error !is AppError.Auth.Unauthorized) raise(error)
-                discardExpiredSession(authenticationRepository, refreshToken.token)
+                discardExpiredSession(authenticationRepository, refreshToken.token, sessionEnd)
                 resetBearerToken()
                 raise(AppError.Auth.SessionExpired(it))
             }

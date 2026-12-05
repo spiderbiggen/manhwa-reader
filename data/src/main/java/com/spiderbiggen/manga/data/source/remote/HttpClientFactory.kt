@@ -4,6 +4,7 @@ import android.content.Context
 import arrow.core.getOrElse
 import com.spiderbiggen.manga.data.BuildConfig
 import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
+import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -30,6 +31,7 @@ class HttpClientFactory(
     private val context: Context,
     private val json: Json,
     private val authRepository: AuthenticationRepository,
+    private val sessionEnd: SessionEndFlag,
     private val logger: Logger = Logger.DEFAULT,
 ) {
     fun create(baseUrl: String): HttpClient {
@@ -79,7 +81,7 @@ class HttpClientFactory(
                                 BearerTokens(it.accessToken.token, it.refreshToken.token)
                             }
                     }
-                    refreshTokens { refreshSession(authRepository) }
+                    refreshTokens { refreshSession(authRepository, sessionEnd) }
                     sendWithoutRequest { request ->
                         request.url.host == host && !request.url.encodedPath.contains("/auth")
                     }

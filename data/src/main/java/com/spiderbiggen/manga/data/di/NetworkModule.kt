@@ -28,7 +28,7 @@ val networkModule = module {
     single(named<BaseUrl>()) { "https://manga.spiderbiggen.com/" }
 
     factoryOf(::HttpLogger) bind Logger::class
-    factory { HttpClientFactory(androidContext(), get(), get(), get()) }
+    factory { HttpClientFactory(androidContext(), get(), get(), get(), get()) }
 
     single {
         get<HttpClientFactory>().create(baseUrl = get(named<BaseUrl>()))

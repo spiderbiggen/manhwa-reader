@@ -23,11 +23,14 @@ internal suspend fun discardSession(
 internal suspend fun discardExpiredSession(
     authenticationStore: AuthenticationStore,
     rejectedToken: String,
+    sessionEnd: SessionEndFlag,
 ) {
     val current = authenticationStore.getRefreshToken().getOrNull()?.token
     if (current != rejectedToken) return
-    val _ =
-        authenticationStore.clear().onLeft {
-            Log.w("DiscardSession", "failed to clear the expired session", it)
-        }
+    authenticationStore
+        .clear()
+        .fold(
+            { Log.w("DiscardSession", "failed to clear the expired session", it) },
+            { sessionEnd.raise() },
+        )
 }
