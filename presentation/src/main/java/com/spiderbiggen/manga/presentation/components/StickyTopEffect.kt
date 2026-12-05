@@ -1,54 +1,22 @@
 package com.spiderbiggen.manga.presentation.components
 
-import androidx.compose.foundation.interaction.InteractionSource
-import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.collections.immutable.ImmutableCollection
 
+/**
+ * Keeps a list that shows its first item at the top when [items] change, so that items added at the
+ * start come into view. A keyed list would otherwise stay on the item it showed first. A list that
+ * was scrolled further keeps its place.
+ */
 @Composable
-fun rememberManualScrollState(listState: LazyListState): State<Boolean> =
-    rememberManualScrollState(
-        listState.interactionSource,
-        hasItems = { listState.layoutInfo.totalItemsCount > 0 },
-        canScrollBackwards = { listState.canScrollBackward },
-    )
-
-@Composable
-fun rememberManualScrollState(
-    interactionSource: InteractionSource,
-    hasItems: () -> Boolean,
-    canScrollBackwards: () -> Boolean,
-): State<Boolean> {
-    val manuallyScrolled = rememberSaveable { mutableStateOf(false) }
-    val isDragged by interactionSource.collectIsDraggedAsState()
-    SideEffect {
-        when {
-            hasItems() && !canScrollBackwards() -> manuallyScrolled.value = false
-            isDragged -> manuallyScrolled.value = true
-        }
-    }
-    return manuallyScrolled
-}
-
-@Composable
-fun <T> StickyTopEffect(
-    items: ImmutableCollection<T>,
-    listState: LazyListState,
-    isManuallyScrolled: () -> Boolean,
-) {
-    val isManuallyScrolledState = rememberUpdatedState(isManuallyScrolled)
-    LaunchedEffect(items) {
-        if (!isManuallyScrolledState.value()) {
-            // scroll to top to ensure latest added element becomes visible
-            listState.animateScrollToItem(0)
+fun StickyTopEffect(items: ImmutableCollection<*>, listState: LazyListState) {
+    // A side effect runs before the new items are measured, so the list jumps without first showing
+    // the old position.
+    SideEffect(items) {
+        if (listState.firstVisibleItemIndex == 0) {
+            listState.requestScrollToItem(0)
         }
     }
 }
