@@ -8,7 +8,6 @@ import com.spiderbiggen.manga.data.source.remote.AuthService
 import com.spiderbiggen.manga.data.source.remote.model.auth.LoginBody
 import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
 import com.spiderbiggen.manga.data.source.remote.usecase.CurrentUserFetcher
-import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.auth.User
 import com.spiderbiggen.manga.domain.usecase.auth.Login
@@ -21,30 +20,27 @@ class LoginImpl(
     private val synchronizeWithRemote: SynchronizeWithRemote,
     private val resetBearerToken: BearerTokenResetter,
 ) : Login {
-    override suspend fun invoke(usernameOrEmail: String, password: String): Either<AppError, User> =
-        either {
-            updateSession(usernameOrEmail, password).bind()
-            val user =
-                fetchCurrentUser()
-                    .onLeft { discardSession(authenticationRepository, resetBearerToken) }
-                    .bind()
-            // The user is signed in by now, so failing to synchronize doesn't fail the sign in.
-            // The synchronization time stays unset, and the next synchronization reports errors.
-            val _ =
-                synchronizeWithRemote(true).onLeft {
-                    Log.w("LoginImpl", "failed to synchronize after signing in", it)
-                }
-            user
-        }
-
-    private suspend fun updateSession(
+    override suspend fun invoke(
         usernameOrEmail: String,
         password: String,
-    ): Either<AppError, Unit> = either {
-        val session = appError {
-            val body = LoginBody(usernameOrEmail, password)
-            authService.login(body)
-        }
+        newPassword: String?,
+    ): Either<AppError, User> = either {
+        updateSession(LoginBody(usernameOrEmail, password, newPassword)).bind()
+        val user =
+            fetchCurrentUser()
+                .onLeft { discardSession(authenticationRepository, resetBearerToken) }
+                .bind()
+        // The user is signed in by now, so failing to synchronize doesn't fail the sign in.
+        // The synchronization time stays unset, and the next synchronization reports errors.
+        val _ =
+            synchronizeWithRemote(true).onLeft {
+                Log.w("LoginImpl", "failed to synchronize after signing in", it)
+            }
+        user
+    }
+
+    private suspend fun updateSession(body: LoginBody): Either<AppError, Unit> = either {
+        val session = authRequest { authService.login(body) }
         authenticationRepository.saveTokens(session.accessToken, session.refreshToken).bind()
         resetBearerToken()
     }

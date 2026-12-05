@@ -43,7 +43,7 @@ class AuthViewModelTest {
 
     @Test
     fun `given rejected credentials when signing in then they are blamed`() = test {
-        val viewModel = viewModel(login = { _, _ -> AppError.Auth.Unauthorized().left() })
+        val viewModel = viewModel(login = { _, _, _ -> AppError.Auth.Unauthorized().left() })
 
         viewModel.signIn("reader", "password")
 
@@ -79,7 +79,7 @@ class AuthViewModelTest {
 
     @Test
     fun `given a failed attempt when switching forms then the error is dropped`() = test {
-        val viewModel = viewModel(login = { _, _ -> AppError.Auth.Unauthorized().left() })
+        val viewModel = viewModel(login = { _, _, _ -> AppError.Auth.Unauthorized().left() })
         viewModel.signIn("reader", "password")
         val _ = viewModel.settled()
 
@@ -95,7 +95,7 @@ class AuthViewModelTest {
         var registrations = 0
         val viewModel =
             viewModel(
-                login = { _, _ -> result.await() },
+                login = { _, _, _ -> result.await() },
                 register = { _, _, _ ->
                     registrations++
                     user.right()
@@ -129,7 +129,7 @@ class AuthViewModelTest {
     }
 
     private fun viewModel(
-        login: Login = Login { _, _ -> user.right() },
+        login: Login = Login { _, _, _ -> user.right() },
         register: Register = Register { _, _, _ -> user.right() },
         manga: GetOverviewManga = GetOverviewManga { flowOf(emptyList()) },
     ) =

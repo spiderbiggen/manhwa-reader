@@ -5,5 +5,10 @@ import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.auth.User
 
 fun interface Login {
-    suspend operator fun invoke(usernameOrEmail: String, password: String): Either<AppError, User>
+    /** [newPassword] replaces the password, only for an account that is required to change it. */
+    suspend operator fun invoke(
+        usernameOrEmail: String,
+        password: String,
+        newPassword: String?,
+    ): Either<AppError, User>
 }

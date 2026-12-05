@@ -1,6 +1,7 @@
 package com.spiderbiggen.manga.domain.model
 
 import arrow.core.NonEmptyList
+import kotlin.time.Duration
 
 sealed class AppError(override val message: String? = null, override val cause: Throwable? = null) :
     Throwable(message, cause) {
@@ -20,6 +21,14 @@ sealed class AppError(override val message: String? = null, override val cause: 
             Remote("No Connection", cause)
 
         data class Conflict(override val cause: Throwable? = null) : Remote("Conflict", cause)
+
+        /**
+         * Refused for having been tried too often. [retryAfter] is how long, when the server says.
+         */
+        data class TooManyRequests(
+            val retryAfter: Duration? = null,
+            override val cause: Throwable? = null,
+        ) : Remote("Too Many Requests", cause)
 
         /** Fall back http error */
         data class Http(
@@ -46,14 +55,42 @@ sealed class AppError(override val message: String? = null, override val cause: 
         data class SignInRequired(override val cause: Throwable? = null) :
             Auth("Sign In Required", cause)
 
+        /** The password is right, but has to be replaced before it signs the user in. */
+        data class PasswordChangeRequired(override val cause: Throwable? = null) :
+            Auth("Password Change Required", cause)
+
+        /** The password given as the current one isn't it. */
+        data class WrongPassword(override val cause: Throwable? = null) :
+            Auth("Wrong Password", cause)
+
+        /** The session is over, so the user is signed out and has to sign in again. */
+        data class SessionExpired(override val cause: Throwable? = null) :
+            Auth("Session Expired", cause)
+
         data class Invalid(
             val username: List<ValidationError> = emptyList(),
+            val email: List<ValidationError> = emptyList(),
             val password: List<ValidationError> = emptyList(),
             override val cause: Throwable? = null,
         ) : Auth("Invalid Credentials", cause)
 
         sealed interface ValidationError {
             data class Length(val min: Int, val max: Int?) : ValidationError
+
+            /** Made up of the username, the email address or the name of the service. */
+            data object Context : ValidationError
+
+            /** A repeated or sequential pattern. */
+            data object Pattern : ValidationError
+
+            /** Found in a known data breach. */
+            data object Breached : ValidationError
+
+            /** The same as the password it should replace. */
+            data object Unchanged : ValidationError
+
+            /** A reason this version of the app doesn't know about. */
+            data class Unknown(val code: String) : ValidationError
         }
     }
 

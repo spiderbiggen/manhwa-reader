@@ -105,6 +105,7 @@ ktor-client-logging = { group = "io.ktor", name = "ktor-client-logging" }
 ktor-client-content-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation" }
 ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serialization-kotlinx-json" }
 ktor-client-auth = { group = "io.ktor", name = "ktor-client-auth" }
+ktor-client-mock = { group = "io.ktor", name = "ktor-client-mock" }
 ktor-client-encoding = { group = "io.ktor", name = "ktor-client-encoding" }
 
 # Kotlin std

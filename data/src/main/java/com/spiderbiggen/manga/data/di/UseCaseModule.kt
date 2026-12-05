@@ -6,6 +6,7 @@ import com.spiderbiggen.manga.data.source.remote.usecase.FetchCurrentUser
 import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteChapters
 import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteManga
 import com.spiderbiggen.manga.data.source.remote.usecase.ResetBearerToken
+import com.spiderbiggen.manga.data.usecase.auth.ChangePasswordImpl
 import com.spiderbiggen.manga.data.usecase.auth.LoginImpl
 import com.spiderbiggen.manga.data.usecase.auth.LogoutImpl
 import com.spiderbiggen.manga.data.usecase.auth.RefreshAccessToken
@@ -36,6 +37,7 @@ import com.spiderbiggen.manga.data.usecase.user.GetUserImpl
 import com.spiderbiggen.manga.data.usecase.user.MapUserEntity
 import com.spiderbiggen.manga.data.usecase.user.SynchronizeWithRemoteImpl
 import com.spiderbiggen.manga.data.usecase.user.profile.UpdateAvatarImpl
+import com.spiderbiggen.manga.domain.usecase.auth.ChangePassword
 import com.spiderbiggen.manga.domain.usecase.auth.Login
 import com.spiderbiggen.manga.domain.usecase.auth.Logout
 import com.spiderbiggen.manga.domain.usecase.auth.Register
@@ -70,6 +72,7 @@ val useCaseModule = module {
     singleOf(::LoginImpl) { bind<Login>() }
     singleOf(::RegisterImpl) { bind<Register>() }
     singleOf(::LogoutImpl) { bind<Logout>() }
+    singleOf(::ChangePasswordImpl) { bind<ChangePassword>() }
     singleOf(::GetLastSynchronizationTimeImpl) { bind<GetLastSynchronizationTime>() }
     singleOf(::GetUserImpl) { bind<GetUser>() }
     singleOf(::SynchronizeWithRemoteImpl) { bind<SynchronizeWithRemote>() }
