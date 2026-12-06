@@ -278,7 +278,7 @@ private fun com.spiderbiggen.manga.presentation.ui.library.SeriesOverviewContent
     - onChangelogClick: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.library.components.CoverDetails(title: kotlin.String, isRead: kotlin.Boolean, accentColor: androidx.compose.ui.graphics.Color, progress: kotlin.Function0<kotlin.Float>, unreadBadge: kotlin.String?): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.library.components.CoverDetails(title: kotlin.String, isRead: kotlin.Boolean, accentColor: androidx.compose.ui.graphics.Color, progress: kotlin.Function0<kotlin.Float>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -286,15 +286,6 @@ private fun com.spiderbiggen.manga.presentation.ui.library.components.CoverDetai
     - isRead: STABLE (primitive type)
     - accentColor: STABLE (marked @Stable or @Immutable)
     - progress: STABLE (function type)
-    - unreadBadge: STABLE (class with no mutable properties)
-
-@Composable
-private fun com.spiderbiggen.manga.presentation.ui.library.components.CoverProgress(progress: kotlin.Function0<kotlin.Float>, unreadBadge: kotlin.String?): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-    - progress: STABLE (function type)
-    - unreadBadge: STABLE (class with no mutable properties)
 
 @Composable
 public fun com.spiderbiggen.manga.presentation.ui.library.components.SeriesCoverCard(series: com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, onSeriesFavoriteToggleClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, modifier: androidx.compose.ui.Modifier, coverSizeResolver: coil3.compose.ConstraintsSizeResolver): kotlin.Unit

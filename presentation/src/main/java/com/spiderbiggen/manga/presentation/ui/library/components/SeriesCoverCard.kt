@@ -1,11 +1,9 @@
 package com.spiderbiggen.manga.presentation.ui.library.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +16,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -94,7 +91,6 @@ fun SeriesCoverCard(
                 isRead = series.isRead,
                 accentColor = accentColor,
                 progress = { series.readProgress },
-                unreadBadge = series.unreadBadge,
             )
 
             IconButton(
@@ -123,7 +119,6 @@ private fun BoxScope.CoverDetails(
     isRead: Boolean,
     accentColor: Color,
     progress: () -> Float,
-    unreadBadge: String?,
 ) {
     Box(
         modifier =
@@ -164,45 +159,12 @@ private fun BoxScope.CoverDetails(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            CoverProgress(progress = progress, unreadBadge = unreadBadge)
-        }
-    }
-}
-
-@Composable
-private fun CoverProgress(progress: () -> Float, unreadBadge: String?) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        GappedLinearProgressIndicator(
-            progress = progress,
-            modifier = Modifier.weight(1f),
-            // White on a dark track stays visible on any cover colour.
-            color = Color.White,
-            trackColor = Color.Black.copy(alpha = 0.5f),
-            // The unread count takes the place of the stop dot.
-            drawStopIndicator =
-                if (unreadBadge == null) {
-                    {
-                        ProgressIndicatorDefaults.drawStopIndicator(
-                            drawScope = this,
-                            stopSize = ProgressIndicatorDefaults.LinearTrackStopIndicatorSize,
-                            color = Color.White,
-                            strokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
-                        )
-                    }
-                } else {
-                    {}
-                },
-        )
-        if (unreadBadge != null) {
-            Text(
-                text = unreadBadge,
-                style = MaterialTheme.typography.labelSmall,
+            GappedLinearProgressIndicator(
+                progress = progress,
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                // White on a dark track stays visible on any cover colour.
                 color = Color.White,
-                maxLines = 1,
+                trackColor = Color.Black.copy(alpha = 0.5f),
             )
         }
     }
