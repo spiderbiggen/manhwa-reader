@@ -37,14 +37,16 @@ interface LocalSeriesDao {
                     LIMIT 1
             ) as chapter_id,
             COALESCE(r.read_chapter_count, 0) as read_chapter_count,
-            COALESCE(r.total_chapter_count, 0) as total_chapter_count
+            COALESCE(r.total_chapter_count, 0) as total_chapter_count,
+            r.last_read_at as last_read_at
         FROM series s
             LEFT JOIN series_favorite f on f.series_id = s.id
             LEFT JOIN (
                 SELECT c.series_id,
                     MIN(COALESCE(r.is_read, 0)) as is_read,
                     CAST(SUM(CASE WHEN COALESCE(r.is_read, 0) = 1 THEN 1 ELSE 0 END) AS INTEGER) as read_chapter_count,
-                    CAST(COUNT(c.id) AS INTEGER) as total_chapter_count
+                    CAST(COUNT(c.id) AS INTEGER) as total_chapter_count,
+                    MAX(CASE WHEN r.is_read = 1 THEN r.updated_at END) as last_read_at
                     FROM chapter c
                     LEFT JOIN series_read r ON r.series_id = c.series_id
                         AND r.index_num = c.index_num AND r.sub_index = c.sub_index

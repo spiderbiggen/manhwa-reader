@@ -20,6 +20,7 @@ import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToDomainChapter
 import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToLocalChapter
 import com.spiderbiggen.manga.data.usecase.favorite.IsFavoriteFlowImpl
 import com.spiderbiggen.manga.data.usecase.favorite.ToggleFavoriteImpl
+import com.spiderbiggen.manga.data.usecase.home.GetHomeShelvesImpl
 import com.spiderbiggen.manga.data.usecase.image.DecodeAvatarBitmap
 import com.spiderbiggen.manga.data.usecase.image.EncodeBitmap
 import com.spiderbiggen.manga.data.usecase.read.IsReadImpl
@@ -34,6 +35,7 @@ import com.spiderbiggen.manga.data.usecase.series.GetOverviewSeriesImpl
 import com.spiderbiggen.manga.data.usecase.series.GetSeriesImpl
 import com.spiderbiggen.manga.data.usecase.series.UpdateSeriesFromRemoteImpl
 import com.spiderbiggen.manga.data.usecase.series.mapper.ToDomainSeries
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToHomeCandidate
 import com.spiderbiggen.manga.data.usecase.series.mapper.ToLocalSeries
 import com.spiderbiggen.manga.data.usecase.user.GetLastSynchronizationTimeImpl
 import com.spiderbiggen.manga.data.usecase.user.GetUserImpl
@@ -51,6 +53,9 @@ import com.spiderbiggen.manga.domain.usecase.chapter.GetOverviewChapters
 import com.spiderbiggen.manga.domain.usecase.chapter.GetSurroundingChapters
 import com.spiderbiggen.manga.domain.usecase.favorite.IsFavoriteFlow
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
+import com.spiderbiggen.manga.domain.usecase.home.BuildHomeShelves
+import com.spiderbiggen.manga.domain.usecase.home.BuildHomeShelvesImpl
+import com.spiderbiggen.manga.domain.usecase.home.GetHomeShelves
 import com.spiderbiggen.manga.domain.usecase.read.IsReadFlow
 import com.spiderbiggen.manga.domain.usecase.read.SetRead
 import com.spiderbiggen.manga.domain.usecase.read.SetReadUpToChapter
@@ -66,6 +71,7 @@ import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
+import kotlin.time.Clock
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
@@ -85,6 +91,9 @@ val useCaseModule = module {
     singleOf(::UpdateAvatarImpl) { bind<UpdateAvatar>() }
     singleOf(::GetOverviewSeriesImpl) { bind<GetOverviewSeries>() }
     singleOf(::GetSeriesImpl) { bind<GetSeries>() }
+    single<Clock> { Clock.System }
+    singleOf(::BuildHomeShelvesImpl) { bind<BuildHomeShelves>() }
+    singleOf(::GetHomeShelvesImpl) { bind<GetHomeShelves>() }
     singleOf(::GetChapterImpl) { bind<GetChapter>() }
     singleOf(::GetSurroundingChaptersImpl) { bind<GetSurroundingChapters>() }
     singleOf(::GetOverviewChaptersImpl) { bind<GetOverviewChapters>() }
@@ -113,6 +122,7 @@ val useCaseModule = module {
     factoryOf(::ToDomainChapter)
     factoryOf(::ToLocalSeries)
     factoryOf(::ToDomainSeries)
+    factoryOf(::ToHomeCandidate)
     factoryOf(::DecodeAvatarBitmap)
     factoryOf(::EncodeBitmap)
 }
