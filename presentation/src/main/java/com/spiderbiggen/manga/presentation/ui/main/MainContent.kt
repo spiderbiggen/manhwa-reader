@@ -1,15 +1,27 @@
 package com.spiderbiggen.manga.presentation.ui.main
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
@@ -59,41 +71,60 @@ private fun AppNavHost(snackbarHostState: SnackbarHostState, profileState: State
     SessionEndEffect(sessionEndViewModel.ended, backStack, snackbarHostState)
     val animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val floatAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    NavDisplay(
-        modifier = Modifier.background(MaterialTheme.colorScheme.background),
-        entryDecorators =
-            listOf(
-                // Add the default decorators for managing scenes and saving state
-                rememberSaveableStateHolderNavEntryDecorator(),
-                // Then add the view model store decorator
-                rememberViewModelStoreNavEntryDecorator(),
-            ),
-        backStack = backStack,
-        transitionSpec = {
-            slideInHorizontally(animationSpec) { it } togetherWith
-                slideOutHorizontally(animationSpec)
-        },
-        popTransitionSpec = {
-            slideInHorizontally(animationSpec) togetherWith
-                slideOutHorizontally(animationSpec) { it }
-        },
-        predictivePopTransitionSpec = { _ ->
-            slideInHorizontally(animationSpec) togetherWith
-                slideOutHorizontally(animationSpec) { it }
-        },
-        entryProvider =
-            entryProvider {
-                series(
-                    backStack = backStack,
-                    profileState = profileState,
-                    snackbarHostState = snackbarHostState,
-                    floatAnimationSpec = floatAnimationSpec,
-                )
-
-                profile(
-                    backStack = backStack,
-                    snackbarHostState = snackbarHostState,
-                )
+    val currentTab = backStack.lastOrNull()?.mainTab()
+    // The bar slides away on the other screens, so remember which tab it showed last.
+    var shownTab by remember { mutableStateOf(MainTab.Home) }
+    if (currentTab != null) shownTab = currentTab
+    Column(Modifier.background(MaterialTheme.colorScheme.background)) {
+        NavDisplay(
+            modifier =
+                Modifier.weight(1f)
+                    .consumeWindowInsets(
+                        if (currentTab != null) {
+                            WindowInsets.systemBars.only(WindowInsetsSides.Bottom)
+                        } else {
+                            WindowInsets(0)
+                        }
+                    ),
+            entryDecorators =
+                listOf(
+                    // Add the default decorators for managing scenes and saving state
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    // Then add the view model store decorator
+                    rememberViewModelStoreNavEntryDecorator(),
+                ),
+            backStack = backStack,
+            transitionSpec = {
+                slideInHorizontally(animationSpec) { it } togetherWith
+                    slideOutHorizontally(animationSpec)
             },
-    )
+            popTransitionSpec = {
+                slideInHorizontally(animationSpec) togetherWith
+                    slideOutHorizontally(animationSpec) { it }
+            },
+            predictivePopTransitionSpec = { _ ->
+                slideInHorizontally(animationSpec) togetherWith
+                    slideOutHorizontally(animationSpec) { it }
+            },
+            entryProvider =
+                entryProvider {
+                    series(
+                        backStack = backStack,
+                        profileState = profileState,
+                        snackbarHostState = snackbarHostState,
+                        floatAnimationSpec = floatAnimationSpec,
+                    )
+
+                    profile(backStack = backStack, snackbarHostState = snackbarHostState)
+                },
+        )
+        // The bar belongs to the top-level destinations only and stays put while switching tabs.
+        AnimatedVisibility(
+            visible = currentTab != null,
+            enter = expandVertically(),
+            exit = shrinkVertically(),
+        ) {
+            MainNavigationBar(selected = shownTab, onSelect = backStack::selectTab)
+        }
+    }
 }

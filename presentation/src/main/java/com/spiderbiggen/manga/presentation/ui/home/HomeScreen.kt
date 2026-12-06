@@ -47,8 +47,6 @@ import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.CoverImage
 import com.spiderbiggen.manga.presentation.components.ProfileIcon
 import com.spiderbiggen.manga.presentation.ui.home.model.HomeViewData
-import com.spiderbiggen.manga.presentation.ui.main.MainNavigationBar
-import com.spiderbiggen.manga.presentation.ui.main.MainTab
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -66,7 +64,6 @@ fun HomeScreen(
     profileState: ProfileState,
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
-    onLibraryClick: () -> Unit,
 ) {
     LaunchedEffect(viewModel, snackbarHostState) {
         viewModel.snackbarFlow.collect { snackbarHostState.showSnackbar(it) }
@@ -78,7 +75,6 @@ fun HomeScreen(
         profileState = profileState,
         onProfileClick = onProfileClick,
         onSeriesClick = onSeriesClick,
-        onLibraryClick = onLibraryClick,
     )
 }
 
@@ -91,7 +87,6 @@ fun HomeScreen(
     profileState: ProfileState,
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
-    onLibraryClick: () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
@@ -101,13 +96,6 @@ fun HomeScreen(
                 title = { InkyLogo(Modifier.offset(x = LogoOffset)) },
                 actions = { IconButton(onClick = onProfileClick) { ProfileIcon(profileState) } },
                 scrollBehavior = scrollBehavior,
-            )
-        },
-        bottomBar = {
-            MainNavigationBar(
-                selected = MainTab.Home,
-                onHomeClick = {},
-                onLibraryClick = onLibraryClick,
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },

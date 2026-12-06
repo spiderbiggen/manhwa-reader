@@ -13,20 +13,19 @@ import com.spiderbiggen.manga.presentation.R
 @Composable
 fun MainNavigationBar(
     selected: MainTab,
-    onHomeClick: () -> Unit,
-    onLibraryClick: () -> Unit,
+    onSelect: (MainTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavigationBar(modifier = modifier) {
         NavigationBarItem(
             selected = selected == MainTab.Home,
-            onClick = onHomeClick,
+            onClick = { onSelect(MainTab.Home) },
             icon = { Icon(painterResource(R.drawable.home), contentDescription = null) },
             label = { Text(stringResource(R.string.home_nav_home)) },
         )
         NavigationBarItem(
             selected = selected == MainTab.Library,
-            onClick = onLibraryClick,
+            onClick = { onSelect(MainTab.Library) },
             icon = { Icon(painterResource(R.drawable.library), contentDescription = null) },
             label = { Text(stringResource(R.string.home_nav_library)) },
         )

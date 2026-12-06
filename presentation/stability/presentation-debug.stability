@@ -210,7 +210,7 @@ private fun com.spiderbiggen.manga.presentation.ui.home.ContinueReading(state: c
     - onSeriesClick: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.home.HomeScreen(viewModel: com.spiderbiggen.manga.presentation.ui.home.HomeViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, onLibraryClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.home.HomeScreen(viewModel: com.spiderbiggen.manga.presentation.ui.home.HomeViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -219,10 +219,9 @@ public fun com.spiderbiggen.manga.presentation.ui.home.HomeScreen(viewModel: com
     - profileState: STABLE (marked @Stable or @Immutable)
     - onProfileClick: STABLE (function type)
     - onSeriesClick: STABLE (function type)
-    - onLibraryClick: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.home.HomeScreen(state: com.spiderbiggen.manga.presentation.ui.home.model.HomeViewData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, onLibraryClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.home.HomeScreen(state: com.spiderbiggen.manga.presentation.ui.home.model.HomeViewData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -231,7 +230,6 @@ public fun com.spiderbiggen.manga.presentation.ui.home.HomeScreen(state: com.spi
     - profileState: STABLE (marked @Stable or @Immutable)
     - onProfileClick: STABLE (function type)
     - onSeriesClick: STABLE (function type)
-    - onLibraryClick: STABLE (function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.home.HomeShelves(state: com.spiderbiggen.manga.presentation.ui.home.model.HomeViewData, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, contentPadding: androidx.compose.foundation.layout.PaddingValues): kotlin.Unit
@@ -267,21 +265,21 @@ private fun com.spiderbiggen.manga.presentation.ui.home.TopRatedByGenre(state: c
     - onSeriesClick: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.home.badgeText(badge: com.spiderbiggen.manga.presentation.ui.home.model.HomeBadge): kotlin.String
+internal fun com.spiderbiggen.manga.presentation.ui.home.badgeText(badge: com.spiderbiggen.manga.presentation.ui.home.model.HomeBadge): kotlin.String
   skippable: false
   restartable: false
   params:
     - badge: STABLE (class with no mutable properties)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.home.heroReason(reason: com.spiderbiggen.manga.presentation.ui.home.model.PickReason): kotlin.String?
+internal fun com.spiderbiggen.manga.presentation.ui.home.heroReason(reason: com.spiderbiggen.manga.presentation.ui.home.model.PickReason): kotlin.String?
   skippable: false
   restartable: false
   params:
     - reason: UNKNOWN (interface or non-final class; concrete implementation unknown)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.home.pickReason(reason: com.spiderbiggen.manga.presentation.ui.home.model.PickReason, genres: kotlinx.collections.immutable.ImmutableList<kotlin.String>): kotlin.String
+internal fun com.spiderbiggen.manga.presentation.ui.home.pickReason(reason: com.spiderbiggen.manga.presentation.ui.home.model.PickReason, genres: kotlinx.collections.immutable.ImmutableList<kotlin.String>): kotlin.String
   skippable: false
   restartable: false
   params:
@@ -289,7 +287,7 @@ private fun com.spiderbiggen.manga.presentation.ui.home.pickReason(reason: com.s
     - genres: STABLE (known stable type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.home.ratingText(rating: kotlin.Double): kotlin.String
+internal fun com.spiderbiggen.manga.presentation.ui.home.ratingText(rating: kotlin.Double): kotlin.String
   skippable: false
   restartable: false
   params:
@@ -324,7 +322,7 @@ private fun com.spiderbiggen.manga.presentation.ui.library.FilterSheet(activeFil
     - onDismiss: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.library.LibraryScreen(viewModel: com.spiderbiggen.manga.presentation.ui.library.LibraryViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>, bottomBar: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.library.LibraryScreen(viewModel: com.spiderbiggen.manga.presentation.ui.library.LibraryViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -336,10 +334,9 @@ public fun com.spiderbiggen.manga.presentation.ui.library.LibraryScreen(viewMode
     - updateNotice: STABLE (marked @Stable or @Immutable)
     - onDismissUpdate: STABLE (function type)
     - onChangelogClick: STABLE (function type)
-    - bottomBar: STABLE (composable function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.library.LibraryScreen(state: com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.library.LibraryAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>, bottomBar: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.library.LibraryScreen(state: com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.library.LibraryAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -353,7 +350,6 @@ public fun com.spiderbiggen.manga.presentation.ui.library.LibraryScreen(state: c
     - updateNotice: STABLE (marked @Stable or @Immutable)
     - onDismissUpdate: STABLE (function type)
     - onChangelogClick: STABLE (function type)
-    - bottomBar: STABLE (composable function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.library.LibraryTopAppBar(topAppBarScrollBehavior: androidx.compose.material3.TopAppBarScrollBehavior, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, activeFilterCount: kotlin.Int, onProfileClick: kotlin.Function0<kotlin.Unit>, onFilterClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
@@ -382,7 +378,7 @@ private fun com.spiderbiggen.manga.presentation.ui.library.SeriesGrid(series: ko
     - onFavoriteClick: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.library.SeriesOverviewContent(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, series: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData>, activeFilters: kotlinx.collections.immutable.ImmutableSet<com.spiderbiggen.manga.domain.model.series.SeriesFilter>, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.library.LibraryAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>, bottomBar: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.library.SeriesOverviewContent(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, series: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData>, activeFilters: kotlinx.collections.immutable.ImmutableSet<com.spiderbiggen.manga.domain.model.series.SeriesFilter>, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.library.LibraryAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onSeriesClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -397,7 +393,6 @@ private fun com.spiderbiggen.manga.presentation.ui.library.SeriesOverviewContent
     - updateNotice: STABLE (marked @Stable or @Immutable)
     - onDismissUpdate: STABLE (function type)
     - onChangelogClick: STABLE (function type)
-    - bottomBar: STABLE (composable function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.library.components.CoverDetails(title: kotlin.String, isRead: kotlin.Boolean, accentColor: androidx.compose.ui.graphics.Color, progress: kotlin.Function0<kotlin.Float>): kotlin.Unit
@@ -435,13 +430,12 @@ public fun com.spiderbiggen.manga.presentation.ui.main.MainContent(): kotlin.Uni
   params:
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.main.MainNavigationBar(selected: com.spiderbiggen.manga.presentation.ui.main.MainTab, onHomeClick: kotlin.Function0<kotlin.Unit>, onLibraryClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.main.MainNavigationBar(selected: com.spiderbiggen.manga.presentation.ui.main.MainTab, onSelect: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.main.MainTab, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - selected: STABLE (class with no mutable properties)
-    - onHomeClick: STABLE (function type)
-    - onLibraryClick: STABLE (function type)
+    - onSelect: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable

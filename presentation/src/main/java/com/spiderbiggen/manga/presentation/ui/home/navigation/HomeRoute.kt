@@ -17,7 +17,6 @@ fun EntryProviderScope<NavKey>.homeDestination(
     profileState: State<ProfileState>,
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
-    onLibraryClick: () -> Unit,
 ) {
     entry<HomeRoute> {
         HomeScreen(
@@ -26,7 +25,6 @@ fun EntryProviderScope<NavKey>.homeDestination(
             profileState = profileState.value,
             onProfileClick = onProfileClick,
             onSeriesClick = onSeriesClick,
-            onLibraryClick = onLibraryClick,
         )
     }
 }

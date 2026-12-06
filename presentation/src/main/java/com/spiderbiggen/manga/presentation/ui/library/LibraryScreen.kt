@@ -134,7 +134,6 @@ fun LibraryScreen(
     updateNotice: UpdateNoticeViewData? = null,
     onDismissUpdate: () -> Unit = {},
     onChangelogClick: () -> Unit = {},
-    bottomBar: @Composable () -> Unit = {},
 ) {
     LaunchedEffect(viewModel, snackbarHostState) {
         viewModel.snackbarFlow.collect {
@@ -155,7 +154,6 @@ fun LibraryScreen(
         updateNotice = updateNotice,
         onDismissUpdate = onDismissUpdate,
         onChangelogClick = onChangelogClick,
-        bottomBar = bottomBar,
     )
 }
 
@@ -172,7 +170,6 @@ fun LibraryScreen(
     updateNotice: UpdateNoticeViewData? = null,
     onDismissUpdate: () -> Unit = {},
     onChangelogClick: () -> Unit = {},
-    bottomBar: @Composable () -> Unit = {},
 ) {
     val series = (state.state as? SeriesScreenState.Ready)?.series ?: persistentListOf()
     SeriesOverviewContent(
@@ -187,7 +184,6 @@ fun LibraryScreen(
         updateNotice = updateNotice,
         onDismissUpdate = onDismissUpdate,
         onChangelogClick = onChangelogClick,
-        bottomBar = bottomBar,
     )
 }
 
@@ -205,7 +201,6 @@ private fun SeriesOverviewContent(
     updateNotice: UpdateNoticeViewData? = null,
     onDismissUpdate: () -> Unit = {},
     onChangelogClick: () -> Unit = {},
-    bottomBar: @Composable () -> Unit = {},
 ) {
     val lazyGridState = rememberLazyGridState()
     var isFilterSheetVisible by rememberSaveable { mutableStateOf(false) }
@@ -227,7 +222,6 @@ private fun SeriesOverviewContent(
                     onFilterClick = { isFilterSheetVisible = true },
                 )
             },
-            bottomBar = bottomBar,
             snackbarHost = { SnackbarHost(snackbarHostState) },
         ) { contentPadding ->
             PullToRefreshBox(
