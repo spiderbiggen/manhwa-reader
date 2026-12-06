@@ -7,7 +7,7 @@ import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.usecase.auth.Login
 import com.spiderbiggen.manga.domain.usecase.auth.Register
 import com.spiderbiggen.manga.domain.usecase.auth.SessionEndNotice
-import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
+import com.spiderbiggen.manga.domain.usecase.series.GetOverviewSeries
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlin.time.TimeMark
@@ -39,7 +39,7 @@ class AuthViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val login: Login,
     private val register: Register,
-    getOverviewManga: GetOverviewManga,
+    getOverviewSeries: GetOverviewSeries,
     private val formatAppError: FormatAppError,
     sessionEnd: SessionEndNotice,
     private val timeSource: TimeSource = TimeSource.Monotonic,
@@ -53,7 +53,7 @@ class AuthViewModel(
     private val waits = AuthWaits(defaultScope) { _state.value = it }
 
     val covers: StateFlow<ImmutableList<String>> =
-        getOverviewManga()
+        getOverviewSeries()
             .map { recentCovers(it) }
             .distinctUntilChanged()
             .stateIn(

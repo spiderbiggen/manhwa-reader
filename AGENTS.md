@@ -78,12 +78,12 @@ src/androidTest/java/com/spiderbiggen/manga/[module]/[package]/  # For Android t
 ./gradlew :app:connectedAndroidTest
 
 # Run a specific test class
-./gradlew :presentation:test --tests "com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewDataTest"
+./gradlew :presentation:test --tests "com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesViewDataTest"
 ```
 
 ### Test Example
 The project includes a representative unit test in the presentation module:
-- Location: `presentation/src/test/java/com/spiderbiggen/manga/presentation/ui/manga/list/model/MangaViewDataTest.kt`
+- Location: `presentation/src/test/java/com/spiderbiggen/manga/presentation/ui/series/list/model/SeriesViewDataTest.kt`
 - Uses JUnit 4 and tests manga view-data mapping behavior
 - Follow the module build files for the test dependencies available in each source set
 
@@ -121,8 +121,8 @@ The project uses **Spotless** with **ktfmt 0.64** for automatic code formatting:
 #### Domain Layer
 - **Use Cases**: Implemented as functional interfaces with suspend operator invoke
 ```kotlin
-fun interface GetManga {
-    suspend operator fun invoke(id: SeriesId): Either<AppError, Manga>
+fun interface GetSeries {
+    suspend operator fun invoke(id: SeriesId): Either<AppError, Series>
 }
 ```
 

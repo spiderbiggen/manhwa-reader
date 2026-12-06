@@ -29,17 +29,17 @@ import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToDomainChapter
 import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToLocalChapter
 import com.spiderbiggen.manga.data.usecase.favorite.IsFavoriteFlowImpl
 import com.spiderbiggen.manga.data.usecase.favorite.ToggleFavoriteImpl
-import com.spiderbiggen.manga.data.usecase.manga.GetMangaImpl
-import com.spiderbiggen.manga.data.usecase.manga.GetOverviewMangaImpl
-import com.spiderbiggen.manga.data.usecase.manga.UpdateMangaFromRemoteImpl
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToDomainManga
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToLocalSeries
 import com.spiderbiggen.manga.data.usecase.read.IsReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadUpToChapterImpl
 import com.spiderbiggen.manga.data.usecase.read.ToggleReadImpl
 import com.spiderbiggen.manga.data.usecase.remote.MigrateLegacyState
 import com.spiderbiggen.manga.data.usecase.remote.UpdateStateFromRemoteImpl
+import com.spiderbiggen.manga.data.usecase.series.GetOverviewSeriesImpl
+import com.spiderbiggen.manga.data.usecase.series.GetSeriesImpl
+import com.spiderbiggen.manga.data.usecase.series.UpdateSeriesFromRemoteImpl
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToDomainSeries
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToLocalSeries
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
@@ -120,13 +120,13 @@ class SeriesUpdateTest {
         Either.Right(Unit)
     }
 
-    private val seriesRepository = SeriesRepository(seriesDao, ToDomainManga())
+    private val seriesRepository = SeriesRepository(seriesDao, ToDomainSeries())
     private val chapterRepository = ChapterRepository(chapterDao, sourceDao, ToDomainChapter())
     private val favoritesRepository = FavoritesRepository(favoriteDao)
     private val readRepository = ReadRepository(readDao)
 
     private val updateSeries =
-        UpdateMangaFromRemoteImpl(GetRemoteSeries(service), seriesRepository, ToLocalSeries())
+        UpdateSeriesFromRemoteImpl(GetRemoteSeries(service), seriesRepository, ToLocalSeries())
     private val updateChapters =
         UpdateChaptersFromRemoteImpl(
             GetRemoteSeriesChapters(service),
@@ -143,9 +143,9 @@ class SeriesUpdateTest {
         assertEquals("/api/v2/series", requests.last().url.encodedPath)
         assertEquals("2026-01-02T00:00:00Z", requests.last().url.parameters["since"])
         assertEquals("max-age=0", requests.last().headers[HttpHeaders.CacheControl])
-        val overview = GetOverviewMangaImpl(seriesRepository)().first().single()
-        assertEquals(series, overview.manga.id)
-        assertEquals(series, GetMangaImpl(seriesRepository)(series).first()?.manga?.id)
+        val overview = GetOverviewSeriesImpl(seriesRepository)().first().single()
+        assertEquals(series, overview.series.id)
+        assertEquals(series, GetSeriesImpl(seriesRepository)(series).first()?.series?.id)
     }
 
     @Test

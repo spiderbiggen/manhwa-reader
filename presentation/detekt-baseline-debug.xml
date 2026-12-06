@@ -6,13 +6,13 @@
     <ID>ForbiddenComment:MapChapterRowData.kt:MapChapterRowData$// TODO: Update domain model with optional release date</ID>
     <ID>InjectDispatcher:ViewModelExtensions.kt:Default</ID>
     <ID>LongParameterList:GappedLinearProgressIndicator.kt:@Composable fun GappedLinearProgressIndicator</ID>
-    <ID>LongParameterList:MangaChapterListScreen.kt:@Suppress("ModifierMissing") @Composable fun ChapterListScreen</ID>
-    <ID>LongParameterList:MangaChapterListViewModel.kt:MangaChapterListViewModel</ID>
-    <ID>LongParameterList:MangaChapterReaderScreen.kt:@OptIn( ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class, ) @Suppress("ModifierMissing") @Composable fun MangaChapterReaderScreen</ID>
-    <ID>LongParameterList:MangaChapterReaderViewModel.kt:MangaChapterReaderViewModel</ID>
-    <ID>LongParameterList:MangaListScreen.kt:@Composable private fun MangaGrid</ID>
-    <ID>LongParameterList:MangaListScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun MangaOverviewContent</ID>
-    <ID>LongParameterList:MangaListScreen.kt:@Suppress("ModifierMissing") @Composable fun MangaListScreen</ID>
+    <ID>LongParameterList:SeriesChapterListScreen.kt:@Suppress("ModifierMissing") @Composable fun ChapterListScreen</ID>
+    <ID>LongParameterList:SeriesChapterListViewModel.kt:SeriesChapterListViewModel</ID>
+    <ID>LongParameterList:SeriesChapterReaderScreen.kt:@OptIn( ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class, ) @Suppress("ModifierMissing") @Composable fun SeriesChapterReaderScreen</ID>
+    <ID>LongParameterList:SeriesChapterReaderViewModel.kt:SeriesChapterReaderViewModel</ID>
+    <ID>LongParameterList:SeriesListScreen.kt:@Composable private fun SeriesGrid</ID>
+    <ID>LongParameterList:SeriesListScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun SeriesOverviewContent</ID>
+    <ID>LongParameterList:SeriesListScreen.kt:@Suppress("ModifierMissing") @Composable fun SeriesListScreen</ID>
     <ID>LongParameterList:MangaTopAppBar.kt:@Composable fun MangaTopAppBar</ID>
     <ID>LongParameterList:PreloadImages.kt:@Composable private fun PreloadImagesInternal</ID>
     <ID>LongParameterList:ProfileOverview.kt:@Suppress("ModifierMissing") @Composable fun ProfileOverviewContent</ID>
@@ -20,14 +20,14 @@
     <ID>LongParameterList:ReaderScaffold.kt:@Composable fun ReaderScaffold</ID>
     <ID>MissingReadOnlyComposable:Padding.kt:@Composable operator fun PaddingValues.plus: PaddingValues</ID>
     <ID>StateParam:MainContent.kt:profileState: State&lt;ProfileState&gt;</ID>
-    <ID>UnsafeCallOnNullableType:MangaChapterReaderScreen.kt:ResourcesCompat.getDrawable( context.resources, R.mipmap.preview_cover_placeholder, null, )!!</ID>
-    <ID>UnsafeCallOnNullableType:MangaCoverCard.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
-    <ID>UnsafeCallOnNullableType:MangaListScreen.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
+    <ID>UnsafeCallOnNullableType:SeriesChapterReaderScreen.kt:ResourcesCompat.getDrawable( context.resources, R.mipmap.preview_cover_placeholder, null, )!!</ID>
+    <ID>UnsafeCallOnNullableType:SeriesCoverCard.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
+    <ID>UnsafeCallOnNullableType:SeriesListScreen.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
     <ID>UnusedPrivateFunction:LoginScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun LoginScreenPreview</ID>
-    <ID>UnusedPrivateFunction:MangaChapterListScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewManga</ID>
-    <ID>UnusedPrivateFunction:MangaChapterReaderScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewReadChapterScreen</ID>
-    <ID>UnusedPrivateFunction:MangaCoverCard.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @Composable private fun PreviewMangaCoverCard</ID>
-    <ID>UnusedPrivateFunction:MangaListScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewManga</ID>
+    <ID>UnusedPrivateFunction:SeriesChapterListScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewSeries</ID>
+    <ID>UnusedPrivateFunction:SeriesChapterReaderScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewReadChapterScreen</ID>
+    <ID>UnusedPrivateFunction:SeriesCoverCard.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @Composable private fun PreviewSeriesCoverCard</ID>
+    <ID>UnusedPrivateFunction:SeriesListScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewSeries</ID>
     <ID>UnusedPrivateFunction:ProfileOverview.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun ProfileOverviewPreview</ID>
     <ID>UnusedPrivateFunction:RegistrationScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun RegistrationScreenPreview</ID>
   </CurrentIssues>

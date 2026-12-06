@@ -10,7 +10,7 @@ import com.spiderbiggen.manga.domain.model.auth.User
 import com.spiderbiggen.manga.domain.usecase.auth.Login
 import com.spiderbiggen.manga.domain.usecase.auth.Register
 import com.spiderbiggen.manga.domain.usecase.auth.SessionEndNotice
-import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
+import com.spiderbiggen.manga.domain.usecase.series.GetOverviewSeries
 import com.spiderbiggen.manga.presentation.ui.main.FakeSessionEndNotice
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlin.time.Duration.Companion.seconds
@@ -119,10 +119,10 @@ class AuthViewModelTest {
     }
 
     @Test
-    fun `given manga when covers are collected then they are offered newest first`() = test {
-        val manga = GetOverviewManga { flowOf(listOf(overview("a", 1), overview("b", 2))) }
+    fun `given series when covers are collected then they are offered newest first`() = test {
+        val series = GetOverviewSeries { flowOf(listOf(overview("a", 1), overview("b", 2))) }
 
-        val covers = viewModel(manga = manga).covers.first { it.isNotEmpty() }
+        val covers = viewModel(series = series).covers.first { it.isNotEmpty() }
 
         assertEquals(listOf("b", "a"), covers)
     }
@@ -251,7 +251,7 @@ class AuthViewModelTest {
     private fun viewModel(
         login: Login = Login { _, _, _ -> user.right() },
         register: Register = Register { _, _, _ -> user.right() },
-        manga: GetOverviewManga = GetOverviewManga { flowOf(emptyList()) },
+        series: GetOverviewSeries = GetOverviewSeries { flowOf(emptyList()) },
         time: TimeSource = TimeSource.Monotonic,
         sessionEnd: SessionEndNotice = FakeSessionEndNotice(),
     ) =
@@ -259,7 +259,7 @@ class AuthViewModelTest {
             savedStateHandle = SavedStateHandle(),
             login = login,
             register = register,
-            getOverviewManga = manga,
+            getOverviewSeries = series,
             formatAppError = FormatAppError(),
             sessionEnd = sessionEnd,
             timeSource = time,

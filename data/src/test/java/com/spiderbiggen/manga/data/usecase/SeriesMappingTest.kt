@@ -14,8 +14,8 @@ import com.spiderbiggen.manga.data.source.remote.model.SeriesEntity
 import com.spiderbiggen.manga.data.source.remote.model.auth.TokenEntity
 import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToDomainChapter
 import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToLocalChapter
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToDomainManga
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToLocalSeries
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToDomainSeries
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToLocalSeries
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
@@ -47,7 +47,7 @@ class SeriesMappingTest {
     fun `given a remote series when mapped then the domain series has all its sources`() {
         val remote = json.decodeFromString<SeriesEntity>(SERIES_JSON)
 
-        val result = ToDomainManga()(ToLocalSeries()(remote))
+        val result = ToDomainSeries()(ToLocalSeries()(remote))
 
         assertEquals(SeriesId("series"), result.id)
         assertEquals(listOf("Asura", "Flame"), result.sources)

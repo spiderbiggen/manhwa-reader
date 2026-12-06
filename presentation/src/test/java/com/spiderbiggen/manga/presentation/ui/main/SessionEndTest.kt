@@ -1,9 +1,9 @@
 package com.spiderbiggen.manga.presentation.ui.main
 
-import com.spiderbiggen.manga.presentation.ui.manga.list.navigation.MangaListRoute
 import com.spiderbiggen.manga.presentation.ui.profile.auth.navigation.AuthRoute
 import com.spiderbiggen.manga.presentation.ui.profile.overview.navigation.ProfileOverviewRoute
 import com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordRoute
+import com.spiderbiggen.manga.presentation.ui.series.list.navigation.SeriesListRoute
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -15,7 +15,7 @@ import org.junit.Test
 class SessionEndTest {
     @Test
     fun `given a screen without an account when the session ends then signing in is offered`() {
-        assertEquals(SessionEndResponse.OfferSignIn, sessionEndResponse(MangaListRoute))
+        assertEquals(SessionEndResponse.OfferSignIn, sessionEndResponse(SeriesListRoute))
     }
 
     @Test

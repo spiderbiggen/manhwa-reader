@@ -21,11 +21,11 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.spiderbiggen.manga.design.theme.MangaReaderTheme
 import com.spiderbiggen.manga.presentation.framework.adapter.StatusBarProtection
-import com.spiderbiggen.manga.presentation.ui.manga.list.navigation.MangaListRoute
-import com.spiderbiggen.manga.presentation.ui.manga.navigation.manga
 import com.spiderbiggen.manga.presentation.ui.profile.navigation.profile
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileViewModel
+import com.spiderbiggen.manga.presentation.ui.series.list.navigation.SeriesListRoute
+import com.spiderbiggen.manga.presentation.ui.series.navigation.manga
 import org.koin.androidx.compose.koinViewModel
 
 val LocalAppVersion = staticCompositionLocalOf { "" }
@@ -54,7 +54,7 @@ fun MainContent() {
 
 @Composable
 private fun MangaNavHost(snackbarHostState: SnackbarHostState, profileState: State<ProfileState>) {
-    val backStack = rememberNavBackStack(MangaListRoute)
+    val backStack = rememberNavBackStack(SeriesListRoute)
     val sessionEndViewModel: SessionEndViewModel = koinViewModel()
     SessionEndEffect(sessionEndViewModel.ended, backStack, snackbarHostState)
     val animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
