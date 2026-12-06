@@ -24,7 +24,7 @@
     <ID>UnsafeCallOnNullableType:SeriesCoverCard.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
     <ID>UnsafeCallOnNullableType:LibraryScreen.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
     <ID>UnusedPrivateFunction:LoginScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun LoginScreenPreview</ID>
-    <ID>UnusedPrivateFunction:SeriesChapterListScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewSeries</ID>
+    <ID>UnusedPrivateFunction:SeriesChapterListScreen.kt:@PreviewLightDark @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewChapters</ID>
     <ID>UnusedPrivateFunction:SeriesChapterReaderScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewReadChapterScreen</ID>
     <ID>UnusedPrivateFunction:SeriesCoverCard.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @Composable private fun PreviewSeriesCoverCard</ID>
     <ID>UnusedPrivateFunction:LibraryScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewSeries</ID>
