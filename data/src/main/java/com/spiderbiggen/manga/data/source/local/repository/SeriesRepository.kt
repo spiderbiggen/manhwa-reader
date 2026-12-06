@@ -7,7 +7,9 @@ import com.spiderbiggen.manga.data.source.local.room.model.series.LocalSeriesEnt
 import com.spiderbiggen.manga.data.source.local.room.model.series.SeriesChapterSyncEntity
 import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.data.usecase.series.mapper.ToDomainSeries
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToHomeCandidate
 import com.spiderbiggen.manga.domain.model.AppError
+import com.spiderbiggen.manga.domain.model.home.HomeCandidate
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.series.SeriesForOverview
 import com.spiderbiggen.manga.domain.model.series.SeriesWithFavorite
@@ -18,6 +20,7 @@ import kotlinx.coroutines.flow.map
 class SeriesRepository(
     private val seriesDao: LocalSeriesDao,
     private val toDomain: ToDomainSeries,
+    private val toHomeCandidate: ToHomeCandidate,
 ) {
 
     suspend fun insert(series: List<LocalSeriesEntity>): Either<AppError, Unit> = either {
@@ -37,6 +40,9 @@ class SeriesRepository(
                 )
             }
         }
+
+    fun getHomeCandidates(): Flow<List<HomeCandidate>> =
+        seriesDao.getAllNotDropped().map { entities -> entities.map(toHomeCandidate::invoke) }
 
     fun getSeriesWithFavoriteStatus(id: SeriesId): Flow<SeriesWithFavorite?> =
         seriesDao.getWithFavorite(id).map { entity ->

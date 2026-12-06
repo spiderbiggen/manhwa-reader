@@ -39,6 +39,7 @@ import com.spiderbiggen.manga.data.usecase.series.GetOverviewSeriesImpl
 import com.spiderbiggen.manga.data.usecase.series.GetSeriesImpl
 import com.spiderbiggen.manga.data.usecase.series.UpdateSeriesFromRemoteImpl
 import com.spiderbiggen.manga.data.usecase.series.mapper.ToDomainSeries
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToHomeCandidate
 import com.spiderbiggen.manga.data.usecase.series.mapper.ToLocalSeries
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.SeriesId
@@ -120,7 +121,8 @@ class SeriesUpdateTest {
         Either.Right(Unit)
     }
 
-    private val seriesRepository = SeriesRepository(seriesDao, ToDomainSeries())
+    private val seriesRepository =
+        SeriesRepository(seriesDao, ToDomainSeries(), ToHomeCandidate(ToDomainSeries()))
     private val chapterRepository = ChapterRepository(chapterDao, sourceDao, ToDomainChapter())
     private val favoritesRepository = FavoritesRepository(favoriteDao)
     private val readRepository = ReadRepository(readDao)
