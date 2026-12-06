@@ -10,6 +10,7 @@ import com.spiderbiggen.manga.presentation.navigation.popUpToInclusive
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.ChangelogRoute
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.changelogDestination
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.navigateToChangelog
+import com.spiderbiggen.manga.presentation.ui.home.navigation.homeDestination
 import com.spiderbiggen.manga.presentation.ui.library.navigation.seriesListDestination
 import com.spiderbiggen.manga.presentation.ui.profile.navigation.navigateToProfile
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
@@ -26,6 +27,12 @@ fun EntryProviderScope<NavKey>.series(
     snackbarHostState: SnackbarHostState,
     floatAnimationSpec: FiniteAnimationSpec<Float>,
 ) {
+    homeDestination(
+        snackbarHostState = snackbarHostState,
+        profileState = profileState,
+        onProfileClick = { backStack.navigateToProfile(profileState.value) },
+        onSeriesClick = backStack::navigateToSeriesChapterList,
+    )
     seriesListDestination(
         snackbarHostState = snackbarHostState,
         profileState = profileState,

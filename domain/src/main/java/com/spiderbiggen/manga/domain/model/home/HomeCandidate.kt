@@ -22,6 +22,8 @@ data class HomeCandidate(
     val latestReleaseDate: LocalDate?,
     val hiatusFrom: LocalDate?,
     val returnedAt: LocalDate?,
+    /** The highest chapter number that has been read. */
+    val lastReadChapter: Int? = null,
 ) {
     val isStarted: Boolean
         get() = readChapterCount > 0

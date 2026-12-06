@@ -14,6 +14,7 @@ class ToHomeCandidate(private val toDomain: ToDomainSeries) {
             readChapterCount = entity.readChapterCount,
             totalChapterCount = entity.totalChapterCount,
             lastReadAt = entity.lastReadAt,
+            lastReadChapter = entity.lastReadChapter,
             genres = series.genres.toImmutableList(),
             rating = series.rating?.toDouble(),
             recommendations = series.recommendations.map(::SeriesId).toImmutableList(),
