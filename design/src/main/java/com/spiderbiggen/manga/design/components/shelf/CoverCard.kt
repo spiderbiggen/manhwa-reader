@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -26,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.spiderbiggen.manga.design.components.GappedLinearProgressIndicator
 
 /**
  * A 2:3 cover with a title and one line below it. Used for the cells of the picks grid and for the
@@ -99,8 +99,8 @@ private fun BoxScope.CoverOverlays(badge: String?, progress: Float?, rank: Int?)
         Badge(badge, modifier = Modifier.align(Alignment.TopStart).padding(6.dp))
     }
     if (progress != null) {
-        LinearProgressIndicator(
-            progress = { progress.coerceIn(0f, 1f) },
+        GappedLinearProgressIndicator(
+            progress = { progress },
             modifier =
                 Modifier.align(Alignment.BottomCenter)
                     .fillMaxWidth()
@@ -108,7 +108,6 @@ private fun BoxScope.CoverOverlays(badge: String?, progress: Float?, rank: Int?)
                     .height(4.dp),
             color = Color.White,
             trackColor = Color.Black.copy(alpha = TRACK_ALPHA),
-            drawStopIndicator = {},
         )
     }
     if (rank != null) {
