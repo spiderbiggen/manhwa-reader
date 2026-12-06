@@ -13,9 +13,10 @@ import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesReadEntit
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesSourceEntity
 import com.spiderbiggen.manga.data.source.remote.impl.SeriesServiceImpl
 import com.spiderbiggen.manga.data.source.remote.impl.UserServiceImpl
+import com.spiderbiggen.manga.data.source.remote.model.LegacyMangaId
 import com.spiderbiggen.manga.data.usecase.remote.MigrateLegacyState
 import com.spiderbiggen.manga.data.usecase.user.SynchronizeState
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -47,7 +48,7 @@ private val NEW = Instant.parse("2026-02-01T00:00:00Z")
 
 /** Runs the series use cases against responses shaped like the server's. */
 class SeriesSyncTest {
-    private val series = MangaId(SERIES)
+    private val series = SeriesId(SERIES)
     private val key = ChapterKey(series, 3, NO_SUB_INDEX)
     private val requests = Collections.synchronizedList(mutableListOf<HttpRequestData>())
     private val bodies = ConcurrentHashMap<String, String>()
@@ -195,7 +196,7 @@ class SeriesSyncTest {
         runBlocking {
             val dao =
                 FakeLegacyStateDao(
-                    favorites = listOf(LegacyFavoriteEntity(MangaId("manga"), true, OLD))
+                    favorites = listOf(LegacyFavoriteEntity(LegacyMangaId("manga"), true, OLD))
                 )
             val migrate = MigrateLegacyState(SeriesServiceImpl(client), dao)
             status = HttpStatusCode.InternalServerError

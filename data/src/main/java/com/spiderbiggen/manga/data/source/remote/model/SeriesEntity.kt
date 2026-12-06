@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.data.source.remote.model
 
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.SerialName
@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class SeriesEntity(
-    val id: MangaId,
+    val id: SeriesId,
     val title: String,
     val description: String,
     val cover: String,

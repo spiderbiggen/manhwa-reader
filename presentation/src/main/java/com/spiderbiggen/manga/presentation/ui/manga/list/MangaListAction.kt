@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list
 
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 
 sealed interface MangaListAction {
@@ -10,5 +10,5 @@ sealed interface MangaListAction {
 
     data object ClearFilters : MangaListAction
 
-    data class FavoriteClicked(val id: MangaId) : MangaListAction
+    data class FavoriteClicked(val id: SeriesId) : MangaListAction
 }

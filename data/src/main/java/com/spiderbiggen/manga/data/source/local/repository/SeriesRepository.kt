@@ -8,7 +8,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.series.SeriesChapterS
 import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.data.usecase.manga.mapper.ToDomainManga
 import com.spiderbiggen.manga.domain.model.AppError
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
 import com.spiderbiggen.manga.domain.model.manga.MangaWithFavorite
 import kotlin.time.Instant
@@ -35,7 +35,7 @@ class SeriesRepository(private val seriesDao: LocalSeriesDao, private val toDoma
             }
         }
 
-    fun getSeriesWithFavoriteStatus(id: MangaId): Flow<MangaWithFavorite?> =
+    fun getSeriesWithFavoriteStatus(id: SeriesId): Flow<MangaWithFavorite?> =
         seriesDao.getWithFavorite(id).map { entity ->
             entity?.let {
                 MangaWithFavorite(
@@ -45,7 +45,7 @@ class SeriesRepository(private val seriesDao: LocalSeriesDao, private val toDoma
             }
         }
 
-    suspend fun getSeriesForUpdate(): Either<AppError, Set<MangaId>> = either {
+    suspend fun getSeriesForUpdate(): Either<AppError, Set<SeriesId>> = either {
         appError { seriesDao.getForUpdate().toSet() }
     }
 
@@ -53,12 +53,12 @@ class SeriesRepository(private val seriesDao: LocalSeriesDao, private val toDoma
         appError { seriesDao.getLastUpdatedAt() }
     }
 
-    suspend fun getLastChapterUpdatedAt(id: MangaId): Either<AppError, Instant?> = either {
+    suspend fun getLastChapterUpdatedAt(id: SeriesId): Either<AppError, Instant?> = either {
         appError { seriesDao.getLastChapterUpdatedAt(id) }
     }
 
     suspend fun markChaptersSynced(
-        id: MangaId,
+        id: SeriesId,
         lastChapterUpdatedAt: Instant,
     ): Either<AppError, Unit> = either {
         appError { seriesDao.markChaptersSynced(SeriesChapterSyncEntity(id, lastChapterUpdatedAt)) }

@@ -1,7 +1,7 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list.components
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData
 
 internal open class MangaViewDataProvider : PreviewParameterProvider<MangaViewData> {
@@ -11,7 +11,7 @@ internal open class MangaViewDataProvider : PreviewParameterProvider<MangaViewDa
             return sequenceOf(
                 MangaViewData(
                     source = "Asura",
-                    id = MangaId("1"),
+                    id = SeriesId("1"),
                     title = TITLE,
                     coverImage = COVER_IMAGE,
                     status = "Ongoing",
@@ -22,7 +22,7 @@ internal open class MangaViewDataProvider : PreviewParameterProvider<MangaViewDa
                 ),
                 MangaViewData(
                     source = "Asura",
-                    id = MangaId("2"),
+                    id = SeriesId("2"),
                     title = TITLE,
                     coverImage = COVER_IMAGE,
                     status = "Ongoing",

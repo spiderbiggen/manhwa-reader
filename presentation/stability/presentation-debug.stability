@@ -375,7 +375,7 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.FilterSheet(active
     - onDismiss: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaGrid(mangas: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, contentPadding: androidx.compose.foundation.layout.PaddingValues, lazyGridState: androidx.compose.foundation.lazy.grid.LazyGridState, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, onFavoriteClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaGrid(mangas: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, contentPadding: androidx.compose.foundation.layout.PaddingValues, lazyGridState: androidx.compose.foundation.lazy.grid.LazyGridState, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, onFavoriteClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -390,7 +390,7 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaGrid(mangas: 
     - onFavoriteClick: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(viewModel: com.spiderbiggen.manga.presentation.ui.manga.list.MangaListViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(viewModel: com.spiderbiggen.manga.presentation.ui.manga.list.MangaListViewModel, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -404,7 +404,7 @@ public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(vie
     - onChangelogClick: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(state: com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen(state: com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaScreenData, snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -431,7 +431,7 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaListTopAppBar
     - onFilterClick: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaOverviewContent(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, manga: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, activeFilters: kotlinx.collections.immutable.ImmutableSet<com.spiderbiggen.manga.domain.model.manga.MangaFilter>, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.manga.list.MangaOverviewContent(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState, manga: kotlinx.collections.immutable.ImmutableList<com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData>, activeFilters: kotlinx.collections.immutable.ImmutableSet<com.spiderbiggen.manga.domain.model.manga.MangaFilter>, isRefreshing: kotlin.Boolean, onAction: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.manga.list.MangaListAction, kotlin.Unit>, onProfileClick: kotlin.Function0<kotlin.Unit>, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -458,7 +458,7 @@ private fun com.spiderbiggen.manga.presentation.ui.manga.list.components.CoverDe
     - progress: STABLE (function type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.manga.list.components.MangaCoverCard(manga: com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, onMangaFavoriteToggleClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.MangaId, kotlin.Unit>, modifier: androidx.compose.ui.Modifier, coverSizeResolver: coil3.compose.ConstraintsSizeResolver): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.manga.list.components.MangaCoverCard(manga: com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData, onMangaClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, onMangaFavoriteToggleClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.SeriesId, kotlin.Unit>, modifier: androidx.compose.ui.Modifier, coverSizeResolver: coil3.compose.ConstraintsSizeResolver): kotlin.Unit
   skippable: true
   restartable: true
   params:

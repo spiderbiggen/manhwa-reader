@@ -8,6 +8,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.chapter.NO_SUB_INDEX
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.sourceFor
 import com.spiderbiggen.manga.data.source.remote.model.LegacyChapterEntity
 import com.spiderbiggen.manga.data.source.remote.model.LegacyIdsEntity
+import com.spiderbiggen.manga.data.source.remote.model.LegacyMangaId
 import com.spiderbiggen.manga.data.source.remote.model.SeriesChapterEntity
 import com.spiderbiggen.manga.data.source.remote.model.SeriesEntity
 import com.spiderbiggen.manga.data.source.remote.model.auth.TokenEntity
@@ -16,7 +17,7 @@ import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToLocalChapter
 import com.spiderbiggen.manga.data.usecase.manga.mapper.ToDomainManga
 import com.spiderbiggen.manga.data.usecase.manga.mapper.ToLocalSeries
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -48,7 +49,7 @@ class SeriesMappingTest {
 
         val result = ToDomainManga()(ToLocalSeries()(remote))
 
-        assertEquals(MangaId("series"), result.id)
+        assertEquals(SeriesId("series"), result.id)
         assertEquals(listOf("Asura", "Flame"), result.sources)
         assertEquals(Instant.parse("2026-01-02T00:00:00Z"), result.updatedAt)
         assertNull(result.dominantColor)
@@ -58,7 +59,7 @@ class SeriesMappingTest {
     fun `given a remote chapter without sub index when mapped then it stays without one`() {
         val remote = json.decodeFromString<SeriesChapterEntity>(CHAPTER_JSON)
 
-        val local = toLocalChapter(MangaId("series"), listOf(remote)).single()
+        val local = toLocalChapter(SeriesId("series"), listOf(remote)).single()
 
         assertEquals(NO_SUB_INDEX, local.key.subIndex)
         assertNull(toDomainChapter(local).subIndex)
@@ -69,7 +70,7 @@ class SeriesMappingTest {
     fun `given a sub index of zero when mapped then it is kept`() {
         val remote = json.decodeFromString<SeriesChapterEntity>(CHAPTER_JSON).copy(subIndex = 0u)
 
-        val local = toLocalChapter(MangaId("series"), remote)
+        val local = toLocalChapter(SeriesId("series"), remote)
 
         assertEquals(0u, toDomainChapter(local).subIndex)
     }
@@ -78,7 +79,7 @@ class SeriesMappingTest {
     fun `given a preferred source when choosing then it is used if the chapter has it`() {
         val local =
             toLocalChapter(
-                MangaId("series"),
+                SeriesId("series"),
                 json.decodeFromString<SeriesChapterEntity>(CHAPTER_JSON),
             )
 
@@ -92,7 +93,7 @@ class SeriesMappingTest {
     fun `given lists when converted to a column and back then nothing is lost`() {
         val alternatives =
             toLocalChapter(
-                    MangaId("series"),
+                    SeriesId("series"),
                     json.decodeFromString<SeriesChapterEntity>(CHAPTER_JSON),
                 )
                 .alternatives
@@ -110,11 +111,11 @@ class SeriesMappingTest {
                 """{"mangas":{"m":"s"},"chapters":[["a","s",4,null],["b","s",4,5]]}"""
             )
 
-        assertEquals(mapOf(MangaId("m") to MangaId("s")), ids.mangas)
+        assertEquals(mapOf(LegacyMangaId("m") to SeriesId("s")), ids.mangas)
         assertEquals(
             listOf(
-                LegacyChapterEntity(ChapterId("a"), MangaId("s"), 4u, null),
-                LegacyChapterEntity(ChapterId("b"), MangaId("s"), 4u, 5u),
+                LegacyChapterEntity(ChapterId("a"), SeriesId("s"), 4u, null),
+                LegacyChapterEntity(ChapterId("b"), SeriesId("s"), 4u, 5u),
             ),
             ids.chapters,
         )

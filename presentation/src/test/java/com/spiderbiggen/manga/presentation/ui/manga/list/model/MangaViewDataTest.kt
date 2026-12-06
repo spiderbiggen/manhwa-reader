@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.manga.list.model
 
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -22,7 +22,7 @@ class MangaViewDataTest {
 
     private fun viewData(readChapterCount: Int, totalChapterCount: Int) =
         MangaViewData(
-            id = MangaId("test"),
+            id = SeriesId("test"),
             source = "test",
             title = "Test",
             status = "Ongoing",

@@ -1,7 +1,7 @@
 package com.spiderbiggen.manga.domain.model.manga
 
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
@@ -52,7 +52,7 @@ class MangaFilterTest {
             manga =
                 Manga(
                     sources = persistentListOf("test"),
-                    id = MangaId("test"),
+                    id = SeriesId("test"),
                     title = "Test",
                     coverImage = "",
                     dominantColor = null,

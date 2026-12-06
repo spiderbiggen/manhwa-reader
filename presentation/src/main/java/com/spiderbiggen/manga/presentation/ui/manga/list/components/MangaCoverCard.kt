@@ -48,15 +48,15 @@ import coil3.request.ImageRequest
 import com.spiderbiggen.manga.design.components.FavoriteToggle
 import com.spiderbiggen.manga.design.components.GappedLinearProgressIndicator
 import com.spiderbiggen.manga.design.theme.MangaReaderTheme
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.ui.manga.list.model.MangaViewData
 
 @Composable
 fun MangaCoverCard(
     manga: MangaViewData,
-    onMangaClick: (MangaId) -> Unit,
-    onMangaFavoriteToggleClick: (MangaId) -> Unit,
+    onMangaClick: (SeriesId) -> Unit,
+    onMangaFavoriteToggleClick: (SeriesId) -> Unit,
     modifier: Modifier = Modifier,
     coverSizeResolver: ConstraintsSizeResolver = rememberConstraintsSizeResolver(),
 ) {

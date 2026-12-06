@@ -122,7 +122,7 @@ The project uses **Spotless** with **ktfmt 0.64** for automatic code formatting:
 - **Use Cases**: Implemented as functional interfaces with suspend operator invoke
 ```kotlin
 fun interface GetManga {
-    suspend operator fun invoke(id: MangaId): Either<AppError, Manga>
+    suspend operator fun invoke(id: SeriesId): Either<AppError, Manga>
 }
 ```
 
@@ -131,7 +131,7 @@ fun interface GetManga {
 ```kotlin
 @JvmInline
 @Serializable
-value class MangaId(val value: String)
+value class SeriesId(val value: String)
 ```
 
 #### Presentation Layer

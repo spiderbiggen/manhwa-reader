@@ -5,7 +5,7 @@ import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.Upsert
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesFavoriteEntity
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -22,13 +22,13 @@ interface SeriesFavoriteDao {
     suspend fun getUnsynced(): List<SeriesFavoriteEntity>
 
     @Query("SELECT * FROM series_favorite WHERE series_id = :seriesId")
-    suspend fun find(seriesId: MangaId): SeriesFavoriteEntity?
+    suspend fun find(seriesId: SeriesId): SeriesFavoriteEntity?
 
     @Query("SELECT is_favorite FROM series_favorite WHERE series_id = :seriesId")
-    suspend fun isFavorite(seriesId: MangaId): Boolean?
+    suspend fun isFavorite(seriesId: SeriesId): Boolean?
 
     @Query("SELECT is_favorite FROM series_favorite WHERE series_id = :seriesId")
-    fun isFavoriteFlow(seriesId: MangaId): Flow<Boolean?>
+    fun isFavoriteFlow(seriesId: SeriesId): Flow<Boolean?>
 
     /** Stores the values of the server that are not older than the ones on this device. */
     @Transaction

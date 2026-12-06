@@ -13,7 +13,7 @@ import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToDomainChapter
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -28,17 +28,18 @@ class ChapterRepository(
     }
 
     suspend fun replace(
-        seriesId: MangaId,
+        seriesId: SeriesId,
         chapters: List<LocalChapterEntity>,
     ): Either<AppError, Unit> = either {
         appError { chapterDao.replace(seriesId, chapters) }
     }
 
-    suspend fun getLastUpdatedAtBySeriesId(seriesId: MangaId): Either<AppError, Instant?> = either {
-        appError { chapterDao.getLastUpdatedAtBySeriesId(seriesId) }
-    }
+    suspend fun getLastUpdatedAtBySeriesId(seriesId: SeriesId): Either<AppError, Instant?> =
+        either {
+            appError { chapterDao.getLastUpdatedAtBySeriesId(seriesId) }
+        }
 
-    fun getChaptersAsFlow(seriesId: MangaId): Flow<List<ChapterForOverview>> =
+    fun getChaptersAsFlow(seriesId: SeriesId): Flow<List<ChapterForOverview>> =
         chapterDao.getFlowForSeriesOverview(seriesId).map { entities ->
             entities.map {
                 ChapterForOverview(

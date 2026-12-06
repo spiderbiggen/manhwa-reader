@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.profile.auth
 
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.manga.Manga
 import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
 import kotlin.time.Instant
@@ -11,7 +11,7 @@ internal fun overview(cover: String, updatedAt: Long): MangaForOverview =
         manga =
             Manga(
                 sources = persistentListOf("source"),
-                id = MangaId(cover),
+                id = SeriesId(cover),
                 title = cover,
                 coverImage = cover,
                 dominantColor = null,

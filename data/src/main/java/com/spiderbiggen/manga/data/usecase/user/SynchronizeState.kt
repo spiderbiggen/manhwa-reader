@@ -20,7 +20,7 @@ import com.spiderbiggen.manga.data.source.remote.model.user.SourceState
 import com.spiderbiggen.manga.data.source.remote.model.withoutHyphens
 import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.domain.model.AppError
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 
 private const val CHUNK_SIZE = 100
@@ -88,11 +88,11 @@ class SynchronizeState(
     }
 }
 
-private fun Map<MangaId, FavoriteState>.toFavorites() = map { (id, state) ->
+private fun Map<SeriesId, FavoriteState>.toFavorites() = map { (id, state) ->
     SeriesFavoriteEntity(id.withoutHyphens(), state.isFavorite, state.updatedAt, needsSync = false)
 }
 
-private fun Map<MangaId, SourceState>.toSources() = map { (id, state) ->
+private fun Map<SeriesId, SourceState>.toSources() = map { (id, state) ->
     SeriesSourceEntity(id.withoutHyphens(), state.source, state.updatedAt, needsSync = false)
 }
 
