@@ -53,7 +53,7 @@ private fun ShelfPreview() {
                     CoverCard(
                         cover,
                         "A very long title that needs more than two lines to fit",
-                        "Fantasy",
+                        "Wuxia · Weekly",
                         {},
                         width = 112.dp,
                         badge = "New",
