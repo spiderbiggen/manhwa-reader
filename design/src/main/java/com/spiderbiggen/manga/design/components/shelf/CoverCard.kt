@@ -69,23 +69,25 @@ fun CoverCard(
             cover()
             CoverOverlays(badge = badge, progress = progress, rank = rank)
         }
+        // Both lines are reserved, so the height of a card does not depend on its text and a row
+        // of covers keeps its height while it is scrolled.
         Column {
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
-                maxLines = 2,
+                minLines = TITLE_LINES,
+                maxLines = TITLE_LINES,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = subtitleColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            Text(
+                text = subtitle.orEmpty(),
+                style = MaterialTheme.typography.labelMedium,
+                color = subtitleColor,
+                minLines = 1,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -143,6 +145,7 @@ fun Badge(text: String, modifier: Modifier = Modifier) {
 }
 
 private const val COVER_ASPECT_RATIO = 2f / 3f
+private const val TITLE_LINES = 2
 private const val TRACK_ALPHA = 0.5f
 private const val RANK_SHADOW_ALPHA = 0.8f
 private val RANK_FONT_SIZE = 52.sp

@@ -50,8 +50,15 @@ private fun ShelfPreview() {
                         width = 112.dp,
                         progress = 0.6f,
                     )
-                    CoverCard(cover, "Hollow Crown", "Fantasy", {}, width = 112.dp, badge = "New")
-                    CoverCard(cover, "Ninth Lantern", "★ 8.6", {}, width = 112.dp, rank = 1)
+                    CoverCard(
+                        cover,
+                        "A very long title that needs more than two lines to fit",
+                        "Fantasy",
+                        {},
+                        width = 112.dp,
+                        badge = "New",
+                    )
+                    CoverCard(cover, "Lantern", null, {}, width = 112.dp, rank = 1)
                 }
                 GenreChips(persistentListOf("Fantasy", "Action"), "Fantasy", {})
                 WideCard(
