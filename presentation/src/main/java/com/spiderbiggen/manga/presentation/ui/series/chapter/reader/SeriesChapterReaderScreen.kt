@@ -71,8 +71,8 @@ import coil3.compose.rememberAsyncImagePainter
 import coil3.request.ErrorResult
 import coil3.request.SuccessResult
 import com.spiderbiggen.manga.design.components.FavoriteToggle
-import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.chapter.SurroundingChapters
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.presentation.R
@@ -125,7 +125,7 @@ fun SeriesChapterReaderScreen(
         topBar = {
             val view = LocalView.current
             val context = LocalContext.current
-            MangaTopAppBar(
+            InkyTopAppBar(
                 navigationIcon = {
                     IconButton(
                         onClick =
@@ -406,7 +406,7 @@ private fun PreviewReadChapterScreen(
         }
 
     CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
-        MangaReaderTheme {
+        InkyTheme {
             SeriesChapterReaderScreen(state = data)
         }
     }

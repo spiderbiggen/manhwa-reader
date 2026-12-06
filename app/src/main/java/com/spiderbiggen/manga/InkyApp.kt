@@ -12,14 +12,14 @@ import org.koin.core.context.startKoin
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-class MangaApp : Application() {
+class InkyApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Composer.setDiagnosticStackTraceMode(ComposeStackTraceMode.Auto)
 
         startKoin {
             androidLogger()
-            androidContext(this@MangaApp)
+            androidContext(this@InkyApp)
             modules(dataModule, presentationModule, appModule)
         }
     }

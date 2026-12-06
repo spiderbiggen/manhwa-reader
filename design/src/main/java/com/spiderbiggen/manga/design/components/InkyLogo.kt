@@ -8,7 +8,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.spiderbiggen.manga.design.R
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.theme.InkyTheme
 
 /** The ink drop logo. Its folded corner is dark or light, following the system night mode. */
 @Composable
@@ -23,7 +23,7 @@ fun InkyLogo(modifier: Modifier = Modifier) {
 @PreviewLightDark
 @Composable
 private fun InkyLogoPreview() {
-    MangaReaderTheme {
+    InkyTheme {
         Surface {
             InkyLogo()
         }

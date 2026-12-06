@@ -47,7 +47,7 @@ import coil3.compose.rememberConstraintsSizeResolver
 import coil3.request.ImageRequest
 import com.spiderbiggen.manga.design.components.FavoriteToggle
 import com.spiderbiggen.manga.design.components.GappedLinearProgressIndicator
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesViewData
@@ -185,7 +185,7 @@ private fun PreviewSeriesCoverCard(
             .asImage()
     }
     CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
-        MangaReaderTheme {
+        InkyTheme {
             Surface {
                 SeriesCoverCard(
                     series = state,

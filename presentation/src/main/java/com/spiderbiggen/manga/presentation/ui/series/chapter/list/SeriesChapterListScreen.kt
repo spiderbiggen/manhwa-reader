@@ -59,8 +59,8 @@ import com.spiderbiggen.manga.design.components.FavoriteToggle
 import com.spiderbiggen.manga.design.components.list.ReadStateListItem
 import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox
-import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.chapter.Chapter
 import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview
 import com.spiderbiggen.manga.domain.model.id.ChapterId
@@ -165,7 +165,7 @@ private fun ChapterListTopAppBar(
     onToggleFavorite: () -> Unit,
     topAppBarScrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
-    MangaTopAppBar(
+    InkyTopAppBar(
         navigationIcon = {
             IconButton(onClick = onBackClick) {
                 Icon(
@@ -341,7 +341,7 @@ private fun PreviewSeries(
     val isRefreshing = remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
-    MangaReaderTheme {
+    InkyTheme {
         ChapterListScreen(
             state = state,
             snackbarHostState = snackbarHostState,

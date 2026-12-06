@@ -107,5 +107,5 @@ fun AppTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable ()
 }
 
 @Composable
-fun MangaReaderTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) =
+fun InkyTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) =
     AppTheme(darkTheme = darkTheme, content = content)

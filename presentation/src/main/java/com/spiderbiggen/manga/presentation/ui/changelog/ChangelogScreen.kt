@@ -35,8 +35,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.spiderbiggen.manga.design.components.card.ContentCard
 import com.spiderbiggen.manga.design.components.plus
-import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.release.ChangeKind
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
@@ -70,7 +70,7 @@ internal fun ChangelogScreen(
     Scaffold(
         modifier = modifier,
         topBar = {
-            MangaTopAppBar(
+            InkyTopAppBar(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
@@ -206,7 +206,7 @@ private val ChangeKind.titleRes: Int
 
 @PreviewLightDark
 @Composable
-private fun ChangelogScreenPreview() = MangaReaderTheme {
+private fun ChangelogScreenPreview() = InkyTheme {
     ChangelogScreen(
         state =
             ChangelogViewState.Ready(

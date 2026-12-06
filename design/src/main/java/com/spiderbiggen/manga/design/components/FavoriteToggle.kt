@@ -24,7 +24,7 @@ import androidx.compose.ui.tooling.preview.PreviewDynamicColors
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.design.R
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.theme.InkyTheme
 
 private object FavoriteIconPaths {
     val Outline = PathData {
@@ -131,7 +131,7 @@ fun FavoriteToggle(
 @PreviewLightDark
 @Composable
 private fun FavoriteTogglePreview() {
-    MangaReaderTheme {
+    InkyTheme {
         Surface {
             val isFavoriteState = remember { mutableStateOf(true) }
             Column {
