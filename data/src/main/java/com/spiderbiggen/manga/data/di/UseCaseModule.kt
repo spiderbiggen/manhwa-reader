@@ -22,11 +22,6 @@ import com.spiderbiggen.manga.data.usecase.favorite.IsFavoriteFlowImpl
 import com.spiderbiggen.manga.data.usecase.favorite.ToggleFavoriteImpl
 import com.spiderbiggen.manga.data.usecase.image.DecodeAvatarBitmap
 import com.spiderbiggen.manga.data.usecase.image.EncodeBitmap
-import com.spiderbiggen.manga.data.usecase.manga.GetMangaImpl
-import com.spiderbiggen.manga.data.usecase.manga.GetOverviewMangaImpl
-import com.spiderbiggen.manga.data.usecase.manga.UpdateMangaFromRemoteImpl
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToDomainManga
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToLocalSeries
 import com.spiderbiggen.manga.data.usecase.read.IsReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadImpl
 import com.spiderbiggen.manga.data.usecase.read.SetReadUpToChapterImpl
@@ -35,6 +30,11 @@ import com.spiderbiggen.manga.data.usecase.release.AppUpdatesImpl
 import com.spiderbiggen.manga.data.usecase.release.GetChangelogImpl
 import com.spiderbiggen.manga.data.usecase.remote.MigrateLegacyState
 import com.spiderbiggen.manga.data.usecase.remote.UpdateStateFromRemoteImpl
+import com.spiderbiggen.manga.data.usecase.series.GetOverviewSeriesImpl
+import com.spiderbiggen.manga.data.usecase.series.GetSeriesImpl
+import com.spiderbiggen.manga.data.usecase.series.UpdateSeriesFromRemoteImpl
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToDomainSeries
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToLocalSeries
 import com.spiderbiggen.manga.data.usecase.user.GetLastSynchronizationTimeImpl
 import com.spiderbiggen.manga.data.usecase.user.GetUserImpl
 import com.spiderbiggen.manga.data.usecase.user.MapUserEntity
@@ -51,8 +51,6 @@ import com.spiderbiggen.manga.domain.usecase.chapter.GetOverviewChapters
 import com.spiderbiggen.manga.domain.usecase.chapter.GetSurroundingChapters
 import com.spiderbiggen.manga.domain.usecase.favorite.IsFavoriteFlow
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
-import com.spiderbiggen.manga.domain.usecase.manga.GetManga
-import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
 import com.spiderbiggen.manga.domain.usecase.read.IsReadFlow
 import com.spiderbiggen.manga.domain.usecase.read.SetRead
 import com.spiderbiggen.manga.domain.usecase.read.SetReadUpToChapter
@@ -60,8 +58,10 @@ import com.spiderbiggen.manga.domain.usecase.read.ToggleRead
 import com.spiderbiggen.manga.domain.usecase.release.AppUpdates
 import com.spiderbiggen.manga.domain.usecase.release.GetChangelog
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateChaptersFromRemote
-import com.spiderbiggen.manga.domain.usecase.remote.UpdateMangaFromRemote
+import com.spiderbiggen.manga.domain.usecase.remote.UpdateSeriesFromRemote
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
+import com.spiderbiggen.manga.domain.usecase.series.GetOverviewSeries
+import com.spiderbiggen.manga.domain.usecase.series.GetSeries
 import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
@@ -83,8 +83,8 @@ val useCaseModule = module {
     singleOf(::GetUserImpl) { bind<GetUser>() }
     singleOf(::SynchronizeWithRemoteImpl) { bind<SynchronizeWithRemote>() }
     singleOf(::UpdateAvatarImpl) { bind<UpdateAvatar>() }
-    singleOf(::GetOverviewMangaImpl) { bind<GetOverviewManga>() }
-    singleOf(::GetMangaImpl) { bind<GetManga>() }
+    singleOf(::GetOverviewSeriesImpl) { bind<GetOverviewSeries>() }
+    singleOf(::GetSeriesImpl) { bind<GetSeries>() }
     singleOf(::GetChapterImpl) { bind<GetChapter>() }
     singleOf(::GetSurroundingChaptersImpl) { bind<GetSurroundingChapters>() }
     singleOf(::GetOverviewChaptersImpl) { bind<GetOverviewChapters>() }
@@ -96,7 +96,7 @@ val useCaseModule = module {
     singleOf(::ToggleReadImpl) { bind<ToggleRead>() }
     singleOf(::SetReadUpToChapterImpl) { bind<SetReadUpToChapter>() }
     singleOf(::UpdateStateFromRemoteImpl) { bind<UpdateStateFromRemote>() }
-    singleOf(::UpdateMangaFromRemoteImpl) { bind<UpdateMangaFromRemote>() }
+    singleOf(::UpdateSeriesFromRemoteImpl) { bind<UpdateSeriesFromRemote>() }
     singleOf(::UpdateChaptersFromRemoteImpl) { bind<UpdateChaptersFromRemote>() }
     single { AppUpdatesImpl(get(), get(), get(named<InstalledVersion>())) } bind AppUpdates::class
     single { GetChangelogImpl(get(), get(named<InstalledVersion>())) } bind GetChangelog::class
@@ -112,7 +112,7 @@ val useCaseModule = module {
     factoryOf(::ToLocalChapter)
     factoryOf(::ToDomainChapter)
     factoryOf(::ToLocalSeries)
-    factoryOf(::ToDomainManga)
+    factoryOf(::ToDomainSeries)
     factoryOf(::DecodeAvatarBitmap)
     factoryOf(::EncodeBitmap)
 }

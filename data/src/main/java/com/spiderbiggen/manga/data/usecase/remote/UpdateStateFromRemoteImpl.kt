@@ -9,7 +9,7 @@ import com.spiderbiggen.manga.data.source.local.repository.FavoritesRepository
 import com.spiderbiggen.manga.data.source.local.repository.SeriesRepository
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateChaptersFromRemote
-import com.spiderbiggen.manga.domain.usecase.remote.UpdateMangaFromRemote
+import com.spiderbiggen.manga.domain.usecase.remote.UpdateSeriesFromRemote
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 
@@ -19,7 +19,7 @@ class UpdateStateFromRemoteImpl(
     private val seriesRepository: SeriesRepository,
     // Use-cases
     private val migrateLegacyState: MigrateLegacyState,
-    private val updateMangaFromRemote: UpdateMangaFromRemote,
+    private val updateSeriesFromRemote: UpdateSeriesFromRemote,
     private val updateChaptersFromRemote: UpdateChaptersFromRemote,
     private val synchronizeWithRemote: SynchronizeWithRemote,
 ) : UpdateStateFromRemote {
@@ -31,7 +31,7 @@ class UpdateStateFromRemoteImpl(
 
         parZip(
             { synchronizeWithRemote(ignoreInterval = false).bind() },
-            { updateMangaFromRemote(skipCache).bind() },
+            { updateSeriesFromRemote(skipCache).bind() },
         ) { _, _ ->
         }
 

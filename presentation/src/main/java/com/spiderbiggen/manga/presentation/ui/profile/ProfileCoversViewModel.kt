@@ -1,7 +1,7 @@
 package com.spiderbiggen.manga.presentation.ui.profile
 
 import androidx.lifecycle.ViewModel
-import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
+import com.spiderbiggen.manga.domain.usecase.series.GetOverviewSeries
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.ui.profile.auth.recentCovers
 import kotlinx.collections.immutable.ImmutableList
@@ -13,9 +13,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 /** The covers behind the profile screens. */
-class ProfileCoversViewModel(getOverviewManga: GetOverviewManga) : ViewModel() {
+class ProfileCoversViewModel(getOverviewSeries: GetOverviewSeries) : ViewModel() {
     val covers: StateFlow<ImmutableList<String>> =
-        getOverviewManga()
+        getOverviewSeries()
             .map { recentCovers(it) }
             .distinctUntilChanged()
             .stateIn(

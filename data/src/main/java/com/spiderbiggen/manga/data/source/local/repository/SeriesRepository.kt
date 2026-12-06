@@ -6,26 +6,29 @@ import com.spiderbiggen.manga.data.source.local.room.dao.LocalSeriesDao
 import com.spiderbiggen.manga.data.source.local.room.model.series.LocalSeriesEntity
 import com.spiderbiggen.manga.data.source.local.room.model.series.SeriesChapterSyncEntity
 import com.spiderbiggen.manga.data.usecase.appError
-import com.spiderbiggen.manga.data.usecase.manga.mapper.ToDomainManga
+import com.spiderbiggen.manga.data.usecase.series.mapper.ToDomainSeries
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.id.SeriesId
-import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
-import com.spiderbiggen.manga.domain.model.manga.MangaWithFavorite
+import com.spiderbiggen.manga.domain.model.series.SeriesForOverview
+import com.spiderbiggen.manga.domain.model.series.SeriesWithFavorite
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class SeriesRepository(private val seriesDao: LocalSeriesDao, private val toDomain: ToDomainManga) {
+class SeriesRepository(
+    private val seriesDao: LocalSeriesDao,
+    private val toDomain: ToDomainSeries,
+) {
 
     suspend fun insert(series: List<LocalSeriesEntity>): Either<AppError, Unit> = either {
         appError { seriesDao.insert(series) }
     }
 
-    fun getSeriesForOverview(): Flow<List<MangaForOverview>> =
+    fun getSeriesForOverview(): Flow<List<SeriesForOverview>> =
         seriesDao.getAllNotDropped().map { entities ->
             entities.map {
-                MangaForOverview(
-                    manga = toDomain(it.series),
+                SeriesForOverview(
+                    series = toDomain(it.series),
                     isFavorite = it.isFavorite,
                     isRead = it.isRead,
                     lastChapterId = it.lastChapterId,
@@ -35,11 +38,11 @@ class SeriesRepository(private val seriesDao: LocalSeriesDao, private val toDoma
             }
         }
 
-    fun getSeriesWithFavoriteStatus(id: SeriesId): Flow<MangaWithFavorite?> =
+    fun getSeriesWithFavoriteStatus(id: SeriesId): Flow<SeriesWithFavorite?> =
         seriesDao.getWithFavorite(id).map { entity ->
             entity?.let {
-                MangaWithFavorite(
-                    manga = toDomain(it.series),
+                SeriesWithFavorite(
+                    series = toDomain(it.series),
                     isFavorite = it.isFavorite,
                 )
             }

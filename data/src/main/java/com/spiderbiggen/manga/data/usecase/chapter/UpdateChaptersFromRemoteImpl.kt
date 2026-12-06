@@ -18,23 +18,23 @@ class UpdateChaptersFromRemoteImpl(
     private val toLocal: ToLocalChapter,
 ) : UpdateChaptersFromRemote {
     override suspend operator fun invoke(
-        mangaId: SeriesId,
+        seriesId: SeriesId,
         skipCache: Boolean,
     ): Either<AppError, Unit> = either {
         // Read before asking, so that a change made in the meantime is fetched again.
-        val lastChange = seriesRepository.getLastChapterUpdatedAt(mangaId).getOrElse { null }
+        val lastChange = seriesRepository.getLastChapterUpdatedAt(seriesId).getOrElse { null }
         // Skipping the cache asks for everything, which also drops chapters that are gone.
         val since =
             if (skipCache) null
-            else chapterRepository.getLastUpdatedAtBySeriesId(mangaId).getOrElse { null }
-        val chapters = toLocal(mangaId, getRemoteChapters(mangaId, since, skipCache).bind())
+            else chapterRepository.getLastUpdatedAtBySeriesId(seriesId).getOrElse { null }
+        val chapters = toLocal(seriesId, getRemoteChapters(seriesId, since, skipCache).bind())
         if (since == null) {
-            chapterRepository.replace(mangaId, chapters).bind()
+            chapterRepository.replace(seriesId, chapters).bind()
         } else {
             chapterRepository.insert(chapters).bind()
         }
         if (skipCache && lastChange != null) {
-            seriesRepository.markChaptersSynced(mangaId, lastChange).bind()
+            seriesRepository.markChaptersSynced(seriesId, lastChange).bind()
         }
     }
 }
