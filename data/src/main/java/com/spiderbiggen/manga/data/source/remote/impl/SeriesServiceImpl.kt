@@ -4,7 +4,7 @@ import com.spiderbiggen.manga.data.source.remote.SeriesService
 import com.spiderbiggen.manga.data.source.remote.model.LegacyIdsEntity
 import com.spiderbiggen.manga.data.source.remote.model.SeriesChapterEntity
 import com.spiderbiggen.manga.data.source.remote.model.SeriesEntity
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.timeout
@@ -26,7 +26,7 @@ class SeriesServiceImpl(private val client: HttpClient) : SeriesService {
             .body()
 
     override suspend fun getSeriesChapters(
-        id: MangaId,
+        id: SeriesId,
         since: Instant?,
         skipCache: Boolean,
     ): List<SeriesChapterEntity> =

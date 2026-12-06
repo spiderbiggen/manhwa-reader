@@ -3,7 +3,7 @@ package com.spiderbiggen.manga.presentation.ui.manga.list
 import androidx.lifecycle.ViewModel
 import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.domain.model.AppError
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.manga.GetOverviewManga
@@ -99,7 +99,7 @@ class MangaListViewModel(
         updateMangas(skipCache = true)
     }
 
-    private fun onFavoriteClick(mangaId: MangaId) = suspended {
+    private fun onFavoriteClick(mangaId: SeriesId) = suspended {
         toggleFavorite(mangaId)
     }
 

@@ -6,7 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.ui.manga.list.MangaListScreen
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewModel
@@ -19,7 +19,7 @@ fun EntryProviderScope<NavKey>.mangaListDestination(
     snackbarHostState: SnackbarHostState,
     profileState: State<ProfileState>,
     onProfileClick: () -> Unit,
-    onMangaClick: (MangaId) -> Unit,
+    onMangaClick: (SeriesId) -> Unit,
     onChangelogClick: () -> Unit,
 ) {
     entry<MangaListRoute> {

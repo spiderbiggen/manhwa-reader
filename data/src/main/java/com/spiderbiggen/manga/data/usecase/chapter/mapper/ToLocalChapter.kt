@@ -5,10 +5,10 @@ import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterE
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterSource
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.NO_SUB_INDEX
 import com.spiderbiggen.manga.data.source.remote.model.SeriesChapterEntity
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 
 class ToLocalChapter {
-    operator fun invoke(seriesId: MangaId, entity: SeriesChapterEntity) =
+    operator fun invoke(seriesId: SeriesId, entity: SeriesChapterEntity) =
         LocalChapterEntity(
             key =
                 ChapterKey(
@@ -30,7 +30,7 @@ class ToLocalChapter {
         )
 
     operator fun invoke(
-        seriesId: MangaId,
+        seriesId: SeriesId,
         entities: List<SeriesChapterEntity>,
     ): List<LocalChapterEntity> = entities.map { invoke(seriesId, it) }
 }

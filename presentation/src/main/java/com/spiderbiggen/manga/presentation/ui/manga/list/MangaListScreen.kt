@@ -77,7 +77,7 @@ import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox
 import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
 import com.spiderbiggen.manga.design.theme.MangaReaderTheme
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 import com.spiderbiggen.manga.presentation.BuildConfig
 import com.spiderbiggen.manga.presentation.R
@@ -130,7 +130,7 @@ fun MangaListScreen(
     snackbarHostState: SnackbarHostState,
     profileState: ProfileState,
     onProfileClick: () -> Unit,
-    onMangaClick: (MangaId) -> Unit,
+    onMangaClick: (SeriesId) -> Unit,
     updateNotice: UpdateNoticeViewData? = null,
     onDismissUpdate: () -> Unit = {},
     onChangelogClick: () -> Unit = {},
@@ -166,7 +166,7 @@ fun MangaListScreen(
     isRefreshing: Boolean = false,
     onAction: (MangaListAction) -> Unit = {},
     onProfileClick: () -> Unit = {},
-    onMangaClick: (MangaId) -> Unit = {},
+    onMangaClick: (SeriesId) -> Unit = {},
     updateNotice: UpdateNoticeViewData? = null,
     onDismissUpdate: () -> Unit = {},
     onChangelogClick: () -> Unit = {},
@@ -197,7 +197,7 @@ private fun MangaOverviewContent(
     isRefreshing: Boolean,
     onAction: (MangaListAction) -> Unit = {},
     onProfileClick: () -> Unit = {},
-    onMangaClick: (MangaId) -> Unit = {},
+    onMangaClick: (SeriesId) -> Unit = {},
     updateNotice: UpdateNoticeViewData? = null,
     onDismissUpdate: () -> Unit = {},
     onChangelogClick: () -> Unit = {},
@@ -345,8 +345,8 @@ private fun MangaGrid(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
     lazyGridState: LazyGridState = rememberLazyGridState(),
-    onMangaClick: (MangaId) -> Unit = {},
-    onFavoriteClick: (MangaId) -> Unit = {},
+    onMangaClick: (SeriesId) -> Unit = {},
+    onFavoriteClick: (SeriesId) -> Unit = {},
 ) {
     val floatAnimationSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val intOffsetAnimateSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
@@ -514,7 +514,7 @@ object MangaProvider {
     private val baseViewData =
         MangaViewData(
             source = "Asura",
-            id = MangaId("7df204a8-2d37-42d1-a2e0-e795ae618388"),
+            id = SeriesId("7df204a8-2d37-42d1-a2e0-e795ae618388"),
             title = "Heavenly Martial God",
             coverImage = "https://www.asurascans.com/wp-content/uploads/2021/09/martialgod.jpg",
             status = "Ongoing",
@@ -531,7 +531,7 @@ object MangaProvider {
             sequenceOf(
                 baseViewData,
                 baseViewData.copy(
-                    id = MangaId("2"),
+                    id = SeriesId("2"),
                     status = "Dropped",
                     isFavorite = true,
                     isRead = false,
@@ -539,14 +539,14 @@ object MangaProvider {
                     totalChapterCount = 10,
                 ),
                 baseViewData.copy(
-                    id = MangaId("3"),
+                    id = SeriesId("3"),
                     isFavorite = true,
                     isRead = true,
                     readChapterCount = 10,
                     totalChapterCount = 10,
                 ),
                 baseViewData.copy(
-                    id = MangaId("4"),
+                    id = SeriesId("4"),
                     isFavorite = false,
                     isRead = false,
                     readChapterCount = 334,

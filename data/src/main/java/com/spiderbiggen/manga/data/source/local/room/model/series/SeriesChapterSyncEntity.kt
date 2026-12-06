@@ -3,7 +3,7 @@ package com.spiderbiggen.manga.data.source.local.room.model.series
 import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 
 /**
@@ -12,6 +12,6 @@ import kotlin.time.Instant
  */
 @Entity(tableName = "series_chapter_sync")
 data class SeriesChapterSyncEntity(
-    @PrimaryKey @ColumnInfo("series_id") val seriesId: MangaId,
+    @PrimaryKey @ColumnInfo("series_id") val seriesId: SeriesId,
     @ColumnInfo("last_chapter_updated_at") val lastChapterUpdatedAt: Instant,
 )

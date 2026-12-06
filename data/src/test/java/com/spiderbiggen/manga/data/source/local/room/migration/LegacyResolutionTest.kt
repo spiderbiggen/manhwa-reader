@@ -11,22 +11,23 @@ import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesFavoriteE
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesReadEntity
 import com.spiderbiggen.manga.data.source.remote.model.LegacyChapterEntity
 import com.spiderbiggen.manga.data.source.remote.model.LegacyIdsEntity
+import com.spiderbiggen.manga.data.source.remote.model.LegacyMangaId
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-private val SERIES = MangaId("series")
+private val SERIES = SeriesId("series")
 private val OLD = Instant.fromEpochSeconds(100)
 private val NEW = Instant.fromEpochSeconds(200)
 
 class LegacyResolutionTest {
     private val ids =
         LegacyIdsEntity(
-            mangas = mapOf(MangaId("first") to SERIES, MangaId("second") to SERIES),
+            mangas = mapOf(LegacyMangaId("first") to SERIES, LegacyMangaId("second") to SERIES),
             chapters =
                 listOf(
                     LegacyChapterEntity(ChapterId("first-1"), SERIES, 1u, null),
@@ -43,7 +44,7 @@ class LegacyResolutionTest {
             )
 
         assertEquals(listOf(SeriesFavoriteEntity(SERIES, false, NEW)), result.favorites)
-        assertEquals(listOf(MangaId("first"), MangaId("second")), result.resolvedMangas)
+        assertEquals(listOf(LegacyMangaId("first"), LegacyMangaId("second")), result.resolvedMangas)
     }
 
     @Test
@@ -111,7 +112,7 @@ class LegacyResolutionTest {
 
         assertEquals(SERIES, result.favorites.single().seriesId)
         assertEquals(key(1), result.reads.single().key)
-        assertEquals(listOf(MangaId("fir-st")), result.resolvedMangas)
+        assertEquals(listOf(LegacyMangaId("fir-st")), result.resolvedMangas)
     }
 
     @Test
@@ -131,7 +132,7 @@ class LegacyResolutionTest {
 
             assertEquals(false, dao.seriesFavorites.rows.getValue(SERIES).isFavorite)
             assertEquals(false, dao.seriesReads.rows.getValue(key(1)).isRead)
-            assertEquals(listOf(MangaId("unknown")), dao.legacyFavorites.map { it.mangaId })
+            assertEquals(listOf(LegacyMangaId("unknown")), dao.legacyFavorites.map { it.mangaId })
             assertTrue(dao.legacyReads.isEmpty())
         }
 
@@ -166,7 +167,7 @@ class LegacyResolutionTest {
     private fun key(index: Int, subIndex: Int = NO_SUB_INDEX) = ChapterKey(SERIES, index, subIndex)
 
     private fun favorite(manga: String, isFavorite: Boolean, updatedAt: Instant) =
-        LegacyFavoriteEntity(MangaId(manga), isFavorite, updatedAt)
+        LegacyFavoriteEntity(LegacyMangaId(manga), isFavorite, updatedAt)
 
     private fun read(
         chapter: String,
@@ -178,7 +179,7 @@ class LegacyResolutionTest {
     ) =
         LegacyReadEntity(
             ChapterId(chapter),
-            manga?.let(::MangaId),
+            manga?.let(::LegacyMangaId),
             index,
             subIndex,
             isRead,

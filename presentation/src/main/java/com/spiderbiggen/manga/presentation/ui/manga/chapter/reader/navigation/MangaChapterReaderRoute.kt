@@ -12,16 +12,16 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.ui.manga.chapter.reader.MangaChapterReaderScreen
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
 @Serializable
-data class MangaChapterReaderRoute(val mangaId: MangaId, val chapterId: ChapterId) : NavKey
+data class MangaChapterReaderRoute(val mangaId: SeriesId, val chapterId: ChapterId) : NavKey
 
-fun NavBackStack<NavKey>.navigateToMangaReader(mangaId: MangaId, chapterId: ChapterId) {
+fun NavBackStack<NavKey>.navigateToMangaReader(mangaId: SeriesId, chapterId: ChapterId) {
     add(MangaChapterReaderRoute(mangaId, chapterId))
 }
 
@@ -29,7 +29,7 @@ fun EntryProviderScope<NavKey>.mangaChapterReaderDestination(
     snackbarHostState: SnackbarHostState,
     floatAnimationSpec: FiniteAnimationSpec<Float>,
     onBackClick: () -> Unit,
-    onChapterClick: (MangaId, ChapterId) -> Unit,
+    onChapterClick: (SeriesId, ChapterId) -> Unit,
 ) {
     entry<MangaChapterReaderRoute>(
         metadata =

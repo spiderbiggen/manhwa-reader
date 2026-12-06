@@ -17,7 +17,7 @@ import com.spiderbiggen.manga.data.source.remote.model.user.SourceState
 import com.spiderbiggen.manga.data.source.remote.model.user.UserEntity
 import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
 import com.spiderbiggen.manga.domain.model.AppError
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
@@ -91,12 +91,12 @@ class SynchronizeWithRemoteImplTest {
 
             override suspend fun updateImage(avatar: ByteArray) = error("not used")
 
-            override suspend fun getFavorites(since: Instant?): Map<MangaId, FavoriteState> {
+            override suspend fun getFavorites(since: Instant?): Map<SeriesId, FavoriteState> {
                 fetchedSince += since
                 return emptyMap()
             }
 
-            override suspend fun updateFavorites(updates: Map<MangaId, FavoriteState>) =
+            override suspend fun updateFavorites(updates: Map<SeriesId, FavoriteState>) =
                 error("nothing to send")
 
             override suspend fun getReads(since: Instant?) = emptyList<SeriesReadState>()
@@ -104,9 +104,9 @@ class SynchronizeWithRemoteImplTest {
             override suspend fun updateReads(updates: List<SeriesReadState>) =
                 error("nothing to send")
 
-            override suspend fun getSources(since: Instant?) = emptyMap<MangaId, SourceState>()
+            override suspend fun getSources(since: Instant?) = emptyMap<SeriesId, SourceState>()
 
-            override suspend fun updateSources(updates: Map<MangaId, SourceState>) =
+            override suspend fun updateSources(updates: Map<SeriesId, SourceState>) =
                 error("nothing to send")
         }
 }

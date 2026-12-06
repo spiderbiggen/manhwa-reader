@@ -9,7 +9,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterE
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterSource
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.NO_SUB_INDEX
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -24,8 +24,8 @@ class LocalChapterDaoTest {
     private lateinit var database: MangaDatabase
     private lateinit var chapterDao: LocalChapterDao
 
-    private val seriesId = MangaId("series")
-    private val otherSeriesId = MangaId("other-series")
+    private val seriesId = SeriesId("series")
+    private val otherSeriesId = SeriesId("other-series")
 
     @Before
     fun setUp() {
@@ -124,7 +124,7 @@ class LocalChapterDaoTest {
         id: String,
         index: Int,
         subIndex: Int = NO_SUB_INDEX,
-        series: MangaId = seriesId,
+        series: SeriesId = seriesId,
     ) =
         LocalChapterEntity(
             key = ChapterKey(series, index, subIndex),

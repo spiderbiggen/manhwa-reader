@@ -8,7 +8,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.chapter.ChapterKey
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterEntity
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterForOverview
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 
@@ -17,11 +17,11 @@ interface LocalChapterDao {
     @Upsert suspend fun insert(chapters: List<LocalChapterEntity>)
 
     @Query("DELETE FROM chapter WHERE series_id = :seriesId")
-    suspend fun deleteForSeries(seriesId: MangaId)
+    suspend fun deleteForSeries(seriesId: SeriesId)
 
     /** Replaces the chapters of a series, which also drops the ones that are gone. */
     @Transaction
-    suspend fun replace(seriesId: MangaId, chapters: List<LocalChapterEntity>) {
+    suspend fun replace(seriesId: SeriesId, chapters: List<LocalChapterEntity>) {
         deleteForSeries(seriesId)
         insert(chapters)
     }
@@ -32,7 +32,7 @@ interface LocalChapterDao {
     @Query(
         "SELECT updated_at FROM chapter WHERE series_id = :seriesId ORDER BY updated_at DESC LIMIT 1"
     )
-    suspend fun getLastUpdatedAtBySeriesId(seriesId: MangaId): Instant?
+    suspend fun getLastUpdatedAtBySeriesId(seriesId: SeriesId): Instant?
 
     @Query(
         """
@@ -44,7 +44,7 @@ interface LocalChapterDao {
         ORDER BY c.index_num DESC, c.sub_index DESC
         """
     )
-    fun getFlowForSeriesOverview(seriesId: MangaId): Flow<List<LocalChapterForOverview>>
+    fun getFlowForSeriesOverview(seriesId: SeriesId): Flow<List<LocalChapterForOverview>>
 
     @Query(
         """

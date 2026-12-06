@@ -12,7 +12,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.series.SeriesChapterS
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesFavoriteEntity
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesReadEntity
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -29,7 +29,7 @@ class LocalSeriesDaoTest {
     private lateinit var database: MangaDatabase
     private lateinit var seriesDao: LocalSeriesDao
 
-    private val seriesId = MangaId("series")
+    private val seriesId = SeriesId("series")
     private val chapterUpdatedAt = Instant.fromEpochSeconds(100)
 
     @Before
@@ -96,16 +96,16 @@ class LocalSeriesDaoTest {
             seriesDao.insert(
                 listOf(
                     series(
-                        id = MangaId("old-chapter"),
+                        id = SeriesId("old-chapter"),
                         updatedAt = Instant.fromEpochSeconds(900),
                         lastChapterUpdatedAt = Instant.fromEpochSeconds(100),
                     ),
                     series(
-                        id = MangaId("new-chapter"),
+                        id = SeriesId("new-chapter"),
                         updatedAt = Instant.fromEpochSeconds(200),
                         lastChapterUpdatedAt = Instant.fromEpochSeconds(800),
                     ),
-                    series(id = MangaId("no-chapter"), updatedAt = Instant.fromEpochSeconds(500)),
+                    series(id = SeriesId("no-chapter"), updatedAt = Instant.fromEpochSeconds(500)),
                 )
             )
 
@@ -168,7 +168,7 @@ class LocalSeriesDaoTest {
     }
 
     private fun series(
-        id: MangaId = seriesId,
+        id: SeriesId = seriesId,
         updatedAt: Instant = chapterUpdatedAt,
         lastChapterUpdatedAt: Instant? = null,
     ) =

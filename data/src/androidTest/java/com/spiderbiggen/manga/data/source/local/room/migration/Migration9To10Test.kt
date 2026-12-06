@@ -15,8 +15,9 @@ import com.spiderbiggen.manga.data.source.local.room.model.legacy.LegacyFavorite
 import com.spiderbiggen.manga.data.source.local.room.model.legacy.LegacyReadEntity
 import com.spiderbiggen.manga.data.source.remote.model.LegacyChapterEntity
 import com.spiderbiggen.manga.data.source.remote.model.LegacyIdsEntity
+import com.spiderbiggen.manga.data.source.remote.model.LegacyMangaId
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -60,8 +61,8 @@ class Migration9To10Test {
         val legacy = database.legacyStateDao()
         assertEquals(
             listOf(
-                LegacyFavoriteEntity(MangaId("first"), true, Instant.parse(OLD)),
-                LegacyFavoriteEntity(MangaId("second"), false, Instant.parse(NEW)),
+                LegacyFavoriteEntity(LegacyMangaId("first"), true, Instant.parse(OLD)),
+                LegacyFavoriteEntity(LegacyMangaId("second"), false, Instant.parse(NEW)),
             ),
             legacy.getFavorites().sortedBy { it.mangaId.value },
         )
@@ -69,7 +70,7 @@ class Migration9To10Test {
             listOf(
                 LegacyReadEntity(
                     ChapterId("first-1"),
-                    MangaId("first"),
+                    LegacyMangaId("first"),
                     1,
                     null,
                     true,
@@ -85,7 +86,7 @@ class Migration9To10Test {
                 ),
                 LegacyReadEntity(
                     ChapterId("second-1"),
-                    MangaId("second"),
+                    LegacyMangaId("second"),
                     1,
                     5,
                     false,
@@ -104,10 +105,11 @@ class Migration9To10Test {
             helper.runMigrationsAndValidate(10, listOf(Migration9To10)).close()
             val database = open()
             val legacy = database.legacyStateDao()
-            val series = MangaId("series")
+            val series = SeriesId("series")
             val ids =
                 LegacyIdsEntity(
-                    mangas = mapOf(MangaId("first") to series, MangaId("second") to series),
+                    mangas =
+                        mapOf(LegacyMangaId("first") to series, LegacyMangaId("second") to series),
                     chapters = listOf(LegacyChapterEntity(ChapterId("first-1"), series, 1u, null)),
                 )
 

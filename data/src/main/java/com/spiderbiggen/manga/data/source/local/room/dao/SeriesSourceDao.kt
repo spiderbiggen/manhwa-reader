@@ -5,7 +5,7 @@ import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.Upsert
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesSourceEntity
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 
 /**
  * The preferred source per series. Values changed on this device are marked until the server has
@@ -21,7 +21,7 @@ interface SeriesSourceDao {
     suspend fun getUnsynced(): List<SeriesSourceEntity>
 
     @Query("SELECT * FROM series_source WHERE series_id = :seriesId")
-    suspend fun find(seriesId: MangaId): SeriesSourceEntity?
+    suspend fun find(seriesId: SeriesId): SeriesSourceEntity?
 
     /** Stores the values of the server that are not older than the ones on this device. */
     @Transaction

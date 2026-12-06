@@ -7,16 +7,17 @@ import com.spiderbiggen.manga.data.source.local.room.model.legacy.LegacyReadEnti
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesFavoriteEntity
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesReadEntity
 import com.spiderbiggen.manga.data.source.remote.model.LegacyIdsEntity
+import com.spiderbiggen.manga.data.source.remote.model.LegacyMangaId
 import com.spiderbiggen.manga.data.source.remote.model.withoutHyphens
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 
 /** The legacy state that could be placed on a series, and the legacy rows it came from. */
 data class LegacyResolution(
     val favorites: List<SeriesFavoriteEntity>,
     val reads: List<SeriesReadEntity>,
-    val resolvedMangas: List<MangaId>,
+    val resolvedMangas: List<LegacyMangaId>,
     val resolvedChapters: List<ChapterId>,
 )
 
@@ -82,7 +83,7 @@ fun resolveLegacyState(
     )
 }
 
-private fun LegacyReadEntity.localKey(seriesOfManga: Map<MangaId, MangaId>): ChapterKey? {
+private fun LegacyReadEntity.localKey(seriesOfManga: Map<LegacyMangaId, SeriesId>): ChapterKey? {
     val series = mangaId?.let { seriesOfManga[it.withoutHyphens()] } ?: return null
     return index?.let { ChapterKey(series, it, subIndex ?: NO_SUB_INDEX) }
 }

@@ -5,7 +5,7 @@ import com.spiderbiggen.manga.data.source.remote.model.user.FavoriteState
 import com.spiderbiggen.manga.data.source.remote.model.user.SeriesReadState
 import com.spiderbiggen.manga.data.source.remote.model.user.SourceState
 import com.spiderbiggen.manga.data.source.remote.model.user.UserEntity
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.compression.compress
@@ -43,7 +43,7 @@ class UserServiceImpl(private val client: HttpClient) : UserService {
         }
     }
 
-    override suspend fun getFavorites(since: Instant?): Map<MangaId, FavoriteState> =
+    override suspend fun getFavorites(since: Instant?): Map<SeriesId, FavoriteState> =
         client
             .get("api/v2/users/favorites") {
                 parameter("since", since)
@@ -51,8 +51,8 @@ class UserServiceImpl(private val client: HttpClient) : UserService {
             .body()
 
     override suspend fun updateFavorites(
-        updates: Map<MangaId, FavoriteState>
-    ): Map<MangaId, FavoriteState> =
+        updates: Map<SeriesId, FavoriteState>
+    ): Map<SeriesId, FavoriteState> =
         client
             .post("api/v2/users/favorites") {
                 compress("gzip")
@@ -75,7 +75,7 @@ class UserServiceImpl(private val client: HttpClient) : UserService {
             }
             .body()
 
-    override suspend fun getSources(since: Instant?): Map<MangaId, SourceState> =
+    override suspend fun getSources(since: Instant?): Map<SeriesId, SourceState> =
         client
             .get("api/v2/users/sources") {
                 parameter("since", since)
@@ -83,8 +83,8 @@ class UserServiceImpl(private val client: HttpClient) : UserService {
             .body()
 
     override suspend fun updateSources(
-        updates: Map<MangaId, SourceState>
-    ): Map<MangaId, SourceState> =
+        updates: Map<SeriesId, SourceState>
+    ): Map<SeriesId, SourceState> =
         client
             .post("api/v2/users/sources") {
                 compress("gzip")

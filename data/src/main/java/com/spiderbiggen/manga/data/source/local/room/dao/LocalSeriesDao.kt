@@ -7,7 +7,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.series.LocalSeriesEnt
 import com.spiderbiggen.manga.data.source.local.room.model.series.LocalSeriesForOverviewEntity
 import com.spiderbiggen.manga.data.source.local.room.model.series.LocalSeriesWithFavoriteStatus
 import com.spiderbiggen.manga.data.source.local.room.model.series.SeriesChapterSyncEntity
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 
@@ -23,7 +23,7 @@ interface LocalSeriesDao {
         WHERE s.id = :id
         """
     )
-    fun getWithFavorite(id: MangaId): Flow<LocalSeriesWithFavoriteStatus?>
+    fun getWithFavorite(id: SeriesId): Flow<LocalSeriesWithFavoriteStatus?>
 
     @Query(
         """
@@ -72,13 +72,13 @@ interface LocalSeriesDao {
             )
         """
     )
-    suspend fun getForUpdate(): List<MangaId>
+    suspend fun getForUpdate(): List<SeriesId>
 
     @Query("SELECT updated_at FROM series ORDER BY updated_at DESC LIMIT 1")
     suspend fun getLastUpdatedAt(): Instant?
 
     @Query("SELECT last_chapter_updated_at FROM series WHERE id = :id")
-    suspend fun getLastChapterUpdatedAt(id: MangaId): Instant?
+    suspend fun getLastChapterUpdatedAt(id: SeriesId): Instant?
 
     @Upsert suspend fun markChaptersSynced(sync: SeriesChapterSyncEntity)
 }

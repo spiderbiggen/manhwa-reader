@@ -5,7 +5,7 @@ import arrow.core.left
 import arrow.core.right
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.manga.Manga
 import com.spiderbiggen.manga.domain.model.manga.MangaFilter
 import com.spiderbiggen.manga.domain.model.manga.MangaForOverview
@@ -156,8 +156,8 @@ class MangaListViewModelTest {
     @Test
     fun `when favorite action is dispatched then favorite use case receives manga id`() {
         val completed = CountDownLatch(1)
-        val expectedId = MangaId("favorite")
-        var actualId: MangaId? = null
+        val expectedId = SeriesId("favorite")
+        var actualId: SeriesId? = null
         val viewModel =
             viewModel(
                 onFavoriteClicked = { id ->
@@ -175,7 +175,7 @@ class MangaListViewModelTest {
     private fun viewModel(
         filters: MangaFilterSettings = FakeFilterSettings(),
         manga: List<MangaForOverview> = emptyList(),
-        onFavoriteClicked: (MangaId) -> Unit = {},
+        onFavoriteClicked: (SeriesId) -> Unit = {},
         onRefresh: (Boolean) -> Unit = {},
     ) =
         MangaListViewModel(
@@ -204,7 +204,7 @@ class MangaListViewModelTest {
             manga =
                 Manga(
                     sources = persistentListOf("test"),
-                    id = MangaId(id),
+                    id = SeriesId(id),
                     title = id,
                     coverImage = "",
                     dominantColor = null,

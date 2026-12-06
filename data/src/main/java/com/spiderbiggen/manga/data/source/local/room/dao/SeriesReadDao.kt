@@ -6,7 +6,7 @@ import androidx.room3.Transaction
 import androidx.room3.Upsert
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesReadEntity
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -25,7 +25,7 @@ interface SeriesReadDao {
     @Query(
         "SELECT * FROM series_read WHERE series_id = :seriesId AND index_num = :index AND sub_index = :subIndex"
     )
-    suspend fun find(seriesId: MangaId, index: Int, subIndex: Int): SeriesReadEntity?
+    suspend fun find(seriesId: SeriesId, index: Int, subIndex: Int): SeriesReadEntity?
 
     @Query(
         """

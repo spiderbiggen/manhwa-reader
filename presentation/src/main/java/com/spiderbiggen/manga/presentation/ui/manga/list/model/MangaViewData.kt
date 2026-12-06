@@ -3,11 +3,11 @@ package com.spiderbiggen.manga.presentation.ui.manga.list.model
 import androidx.annotation.FloatRange
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.util.fastCoerceIn
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 
 @Immutable
 data class MangaViewData(
-    val id: MangaId,
+    val id: SeriesId,
     val source: String,
     val title: String,
     val status: String,

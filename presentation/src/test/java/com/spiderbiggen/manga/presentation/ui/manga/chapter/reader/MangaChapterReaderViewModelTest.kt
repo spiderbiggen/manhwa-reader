@@ -7,7 +7,7 @@ import com.spiderbiggen.manga.domain.model.chapter.Chapter
 import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview
 import com.spiderbiggen.manga.domain.model.chapter.SurroundingChapters
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.usecase.chapter.GetChapter
 import com.spiderbiggen.manga.domain.usecase.chapter.GetChapterImages
 import com.spiderbiggen.manga.domain.usecase.chapter.GetSurroundingChapters
@@ -35,7 +35,7 @@ class MangaChapterReaderViewModelTest {
         val imageRequestStarted = AtomicBoolean(false)
         val viewModel =
             MangaChapterReaderViewModel(
-                navKey = MangaChapterReaderRoute(MangaId("manga"), ChapterId("chapter")),
+                navKey = MangaChapterReaderRoute(SeriesId("manga"), ChapterId("chapter")),
                 getChapter = GetChapter { flowOf(chapterForOverview()) },
                 getSurroundingChapters = GetSurroundingChapters { SurroundingChapters().right() },
                 getChapterImages =

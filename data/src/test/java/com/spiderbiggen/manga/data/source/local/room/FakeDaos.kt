@@ -18,8 +18,9 @@ import com.spiderbiggen.manga.data.source.local.room.model.series.SeriesChapterS
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesFavoriteEntity
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesReadEntity
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesSourceEntity
+import com.spiderbiggen.manga.data.source.remote.model.LegacyMangaId
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -35,11 +36,11 @@ class FakeSeriesFavoriteDao(vararg initial: SeriesFavoriteEntity) : SeriesFavori
 
     override suspend fun getUnsynced() = rows.values.filter { it.needsSync }
 
-    override suspend fun find(seriesId: MangaId) = rows[seriesId]
+    override suspend fun find(seriesId: SeriesId) = rows[seriesId]
 
-    override suspend fun isFavorite(seriesId: MangaId) = rows[seriesId]?.isFavorite
+    override suspend fun isFavorite(seriesId: SeriesId) = rows[seriesId]?.isFavorite
 
-    override fun isFavoriteFlow(seriesId: MangaId): Flow<Boolean?> =
+    override fun isFavoriteFlow(seriesId: SeriesId): Flow<Boolean?> =
         flowOf(rows[seriesId]?.isFavorite)
 }
 
@@ -54,7 +55,7 @@ class FakeSeriesReadDao(vararg initial: SeriesReadEntity) : SeriesReadDao {
 
     override suspend fun getUnsynced() = rows.values.filter { it.needsSync }
 
-    override suspend fun find(seriesId: MangaId, index: Int, subIndex: Int) =
+    override suspend fun find(seriesId: SeriesId, index: Int, subIndex: Int) =
         rows[ChapterKey(seriesId, index, subIndex)]
 
     override fun isReadFlow(id: ChapterId): Flow<Boolean?> = flowOf(null)
@@ -71,7 +72,7 @@ class FakeSeriesSourceDao(vararg initial: SeriesSourceEntity) : SeriesSourceDao 
 
     override suspend fun getUnsynced() = rows.values.filter { it.needsSync }
 
-    override suspend fun find(seriesId: MangaId) = rows[seriesId]
+    override suspend fun find(seriesId: SeriesId) = rows[seriesId]
 }
 
 class FakeLegacyStateDao(
@@ -87,7 +88,7 @@ class FakeLegacyStateDao(
 
     override suspend fun getReads() = legacyReads.toList()
 
-    override suspend fun deleteFavorite(mangaId: MangaId) {
+    override suspend fun deleteFavorite(mangaId: LegacyMangaId) {
         val _ = legacyFavorites.removeAll { it.mangaId == mangaId }
     }
 
@@ -95,9 +96,9 @@ class FakeLegacyStateDao(
         val _ = legacyReads.removeAll { it.chapterId == chapterId }
     }
 
-    override suspend fun findSeriesFavorite(seriesId: MangaId) = seriesFavorites.find(seriesId)
+    override suspend fun findSeriesFavorite(seriesId: SeriesId) = seriesFavorites.find(seriesId)
 
-    override suspend fun findSeriesRead(seriesId: MangaId, index: Int, subIndex: Int) =
+    override suspend fun findSeriesRead(seriesId: SeriesId, index: Int, subIndex: Int) =
         seriesReads.find(seriesId, index, subIndex)
 
     override suspend fun insertSeriesFavorite(favorite: SeriesFavoriteEntity) =
@@ -107,15 +108,15 @@ class FakeLegacyStateDao(
 }
 
 class FakeLocalSeriesDao : LocalSeriesDao {
-    val rows = mutableMapOf<MangaId, LocalSeriesEntity>()
-    val synced = mutableMapOf<MangaId, Instant>()
-    var outOfDate = emptyList<MangaId>()
+    val rows = mutableMapOf<SeriesId, LocalSeriesEntity>()
+    val synced = mutableMapOf<SeriesId, Instant>()
+    var outOfDate = emptyList<SeriesId>()
 
     override suspend fun insert(series: List<LocalSeriesEntity>) {
         series.forEach { rows[it.id] = it }
     }
 
-    override fun getWithFavorite(id: MangaId) =
+    override fun getWithFavorite(id: SeriesId) =
         flowOf(rows[id]?.let { LocalSeriesWithFavoriteStatus(it, false) })
 
     override fun getAllNotDropped() =
@@ -125,7 +126,7 @@ class FakeLocalSeriesDao : LocalSeriesDao {
 
     override suspend fun getLastUpdatedAt() = rows.values.maxOfOrNull { it.updatedAt }
 
-    override suspend fun getLastChapterUpdatedAt(id: MangaId) = rows[id]?.lastChapterUpdatedAt
+    override suspend fun getLastChapterUpdatedAt(id: SeriesId) = rows[id]?.lastChapterUpdatedAt
 
     override suspend fun markChaptersSynced(sync: SeriesChapterSyncEntity) {
         synced[sync.seriesId] = sync.lastChapterUpdatedAt
@@ -140,16 +141,16 @@ class FakeLocalChapterDao : LocalChapterDao {
         chapters.forEach { rows[it.key] = it }
     }
 
-    override suspend fun deleteForSeries(seriesId: MangaId) {
+    override suspend fun deleteForSeries(seriesId: SeriesId) {
         rows.keys.filter { it.seriesId == seriesId }.forEach(rows::remove)
     }
 
     override suspend fun get(id: ChapterId) = rows.values.firstOrNull { it.id == id }
 
-    override suspend fun getLastUpdatedAtBySeriesId(seriesId: MangaId) =
+    override suspend fun getLastUpdatedAtBySeriesId(seriesId: SeriesId) =
         rows.values.filter { it.key.seriesId == seriesId }.maxOfOrNull { it.updatedAt }
 
-    override fun getFlowForSeriesOverview(seriesId: MangaId) =
+    override fun getFlowForSeriesOverview(seriesId: SeriesId) =
         flowOf(
             rows.values
                 .filter { it.key.seriesId == seriesId }

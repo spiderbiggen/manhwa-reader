@@ -17,6 +17,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.legacy.LegacyFavorite
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesFavoriteEntity
 import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesSourceEntity
 import com.spiderbiggen.manga.data.source.remote.impl.SeriesServiceImpl
+import com.spiderbiggen.manga.data.source.remote.model.LegacyMangaId
 import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteSeries
 import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteSeriesChapters
 import com.spiderbiggen.manga.data.usecase.chapter.GetChapterImagesImpl
@@ -40,7 +41,7 @@ import com.spiderbiggen.manga.data.usecase.read.ToggleReadImpl
 import com.spiderbiggen.manga.data.usecase.remote.MigrateLegacyState
 import com.spiderbiggen.manga.data.usecase.remote.UpdateStateFromRemoteImpl
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -74,7 +75,7 @@ private fun chapter(id: String, index: Int) =
 
 /** Fetches series and their chapters and reads them back through the use cases. */
 class SeriesUpdateTest {
-    private val series = MangaId("series")
+    private val series = SeriesId("series")
     private val requests = Collections.synchronizedList(mutableListOf<HttpRequestData>())
     private var chapters = "[${chapter("two", 2)},${chapter("one", 1)}]"
     private var legacyStatus = HttpStatusCode.OK
@@ -224,7 +225,7 @@ class SeriesUpdateTest {
     fun `given an out of date favorite when updating the state then its chapters are fetched`() =
         runBlocking {
             favoriteDao.insert(listOf(SeriesFavoriteEntity(series, true)))
-            seriesDao.outOfDate = listOf(series, MangaId("other"))
+            seriesDao.outOfDate = listOf(series, SeriesId("other"))
 
             assertEquals(Either.Right(Unit), updateState(FakeLegacyStateDao())(skipCache = false))
 
@@ -242,7 +243,13 @@ class SeriesUpdateTest {
             val legacy =
                 FakeLegacyStateDao(
                     favorites =
-                        listOf(LegacyFavoriteEntity(series, true, Instant.fromEpochSeconds(0)))
+                        listOf(
+                            LegacyFavoriteEntity(
+                                LegacyMangaId(series.value),
+                                true,
+                                Instant.fromEpochSeconds(0),
+                            )
+                        )
                 )
 
             assertTrue(updateState(legacy)(skipCache = false).isLeft())

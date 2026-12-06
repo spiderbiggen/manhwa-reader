@@ -8,7 +8,7 @@ import com.spiderbiggen.manga.data.source.local.repository.SeriesRepository
 import com.spiderbiggen.manga.data.source.remote.usecase.GetRemoteSeriesChapters
 import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToLocalChapter
 import com.spiderbiggen.manga.domain.model.AppError
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateChaptersFromRemote
 
 class UpdateChaptersFromRemoteImpl(
@@ -18,7 +18,7 @@ class UpdateChaptersFromRemoteImpl(
     private val toLocal: ToLocalChapter,
 ) : UpdateChaptersFromRemote {
     override suspend operator fun invoke(
-        mangaId: MangaId,
+        mangaId: SeriesId,
         skipCache: Boolean,
     ): Either<AppError, Unit> = either {
         // Read before asking, so that a change made in the meantime is fetched again.

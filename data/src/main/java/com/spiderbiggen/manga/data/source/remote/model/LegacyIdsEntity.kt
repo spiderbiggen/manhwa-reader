@@ -1,7 +1,7 @@
 package com.spiderbiggen.manga.data.source.remote.model
 
 import com.spiderbiggen.manga.domain.model.id.ChapterId
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -17,7 +17,7 @@ import kotlinx.serialization.json.jsonPrimitive
 @Serializable
 data class LegacyIdsEntity(
     /** The series of every manga id. */
-    val mangas: Map<MangaId, MangaId>,
+    val mangas: Map<LegacyMangaId, SeriesId>,
     val chapters: List<LegacyChapterEntity>,
 )
 
@@ -25,7 +25,7 @@ data class LegacyIdsEntity(
 @Serializable(with = LegacyChapterSerializer::class)
 data class LegacyChapterEntity(
     val id: ChapterId,
-    val seriesId: MangaId,
+    val seriesId: SeriesId,
     val index: UInt,
     val subIndex: UInt?,
 )
@@ -44,7 +44,7 @@ object LegacyChapterSerializer : KSerializer<LegacyChapterEntity> {
         val (id, seriesId, index, subIndex) = values
         return LegacyChapterEntity(
             id = ChapterId(id.jsonPrimitive.content),
-            seriesId = MangaId(seriesId.jsonPrimitive.content),
+            seriesId = SeriesId(seriesId.jsonPrimitive.content),
             index = index.jsonPrimitive.content.toUInt(),
             subIndex = if (subIndex is JsonNull) null else subIndex.jsonPrimitive.content.toUInt(),
         )

@@ -4,7 +4,7 @@ import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
-import com.spiderbiggen.manga.domain.model.id.MangaId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
 
 @Entity(
@@ -12,7 +12,7 @@ import kotlin.time.Instant
     indices = [Index("updated_at")],
 )
 data class LocalSeriesEntity(
-    @PrimaryKey val id: MangaId,
+    @PrimaryKey val id: SeriesId,
     val title: String,
     val cover: String,
     @ColumnInfo("dominant_color", defaultValue = "NULL") val dominantColor: Int?,
