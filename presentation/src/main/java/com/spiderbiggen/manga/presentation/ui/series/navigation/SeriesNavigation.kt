@@ -6,10 +6,14 @@ import androidx.compose.runtime.State
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import com.spiderbiggen.manga.presentation.navigation.popUpTo
 import com.spiderbiggen.manga.presentation.navigation.popUpToInclusive
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.ChangelogRoute
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.changelogDestination
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.navigateToChangelog
+import com.spiderbiggen.manga.presentation.ui.home.navigation.HomeRoute
+import com.spiderbiggen.manga.presentation.ui.home.navigation.homeDestination
+import com.spiderbiggen.manga.presentation.ui.library.navigation.navigateToLibrary
 import com.spiderbiggen.manga.presentation.ui.library.navigation.seriesListDestination
 import com.spiderbiggen.manga.presentation.ui.profile.navigation.navigateToProfile
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
@@ -26,12 +30,20 @@ fun EntryProviderScope<NavKey>.series(
     snackbarHostState: SnackbarHostState,
     floatAnimationSpec: FiniteAnimationSpec<Float>,
 ) {
+    homeDestination(
+        snackbarHostState = snackbarHostState,
+        profileState = profileState,
+        onProfileClick = { backStack.navigateToProfile(profileState.value) },
+        onSeriesClick = backStack::navigateToSeriesChapterList,
+        onLibraryClick = backStack::navigateToLibrary,
+    )
     seriesListDestination(
         snackbarHostState = snackbarHostState,
         profileState = profileState,
         onProfileClick = { backStack.navigateToProfile(profileState.value) },
         onSeriesClick = backStack::navigateToSeriesChapterList,
         onChangelogClick = backStack::navigateToChangelog,
+        onHomeClick = { backStack.popUpTo<HomeRoute>() },
     )
     changelogDestination(onBackClick = { backStack.popUpToInclusive<ChangelogRoute>() })
     seriesChapterListDestination(
