@@ -53,6 +53,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
+import java.util.Collections
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -74,7 +75,7 @@ private fun chapter(id: String, index: Int) =
 /** Fetches series and their chapters and reads them back through the use cases. */
 class SeriesUpdateTest {
     private val series = MangaId("series")
-    private val requests = mutableListOf<HttpRequestData>()
+    private val requests = Collections.synchronizedList(mutableListOf<HttpRequestData>())
     private var chapters = "[${chapter("two", 2)},${chapter("one", 1)}]"
     private var legacyStatus = HttpStatusCode.OK
 

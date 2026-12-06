@@ -31,6 +31,8 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
+import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -47,9 +49,9 @@ private val NEW = Instant.parse("2026-02-01T00:00:00Z")
 class SeriesSyncTest {
     private val series = MangaId(SERIES)
     private val key = ChapterKey(series, 3, NO_SUB_INDEX)
-    private val requests = mutableListOf<HttpRequestData>()
-    private val bodies = mutableMapOf<String, String>()
-    private val responses = mutableMapOf<String, String>()
+    private val requests = Collections.synchronizedList(mutableListOf<HttpRequestData>())
+    private val bodies = ConcurrentHashMap<String, String>()
+    private val responses = ConcurrentHashMap<String, String>()
     private var status = HttpStatusCode.OK
 
     private val client =
