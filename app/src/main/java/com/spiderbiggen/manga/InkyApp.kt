@@ -26,6 +26,6 @@ class InkyApp : Application() {
 }
 
 /** What only the application knows, since the build configuration lives in this module. */
-private val appModule = module {
+internal val appModule = module {
     single(named<InstalledVersion>()) { BuildConfig.VERSION_NAME.removeSuffix("-debug") }
 }
