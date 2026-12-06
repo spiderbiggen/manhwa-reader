@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list.model
+package com.spiderbiggen.manga.presentation.ui.library.model
 
 import androidx.compose.runtime.Immutable
 import com.spiderbiggen.manga.domain.model.series.SeriesFilter

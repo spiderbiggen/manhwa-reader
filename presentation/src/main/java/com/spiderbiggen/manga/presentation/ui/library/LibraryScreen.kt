@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list
+package com.spiderbiggen.manga.presentation.ui.library
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -83,11 +83,11 @@ import com.spiderbiggen.manga.presentation.BuildConfig
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.PreloadImages
 import com.spiderbiggen.manga.presentation.components.ProfileIcon
+import com.spiderbiggen.manga.presentation.ui.library.components.SeriesCoverCard
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenData
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenState
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
-import com.spiderbiggen.manga.presentation.ui.series.list.components.SeriesCoverCard
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesScreenData
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesScreenState
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesViewData
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
 import kotlinx.collections.immutable.ImmutableList
@@ -102,7 +102,7 @@ private val SeriesGridTabletBreakpoint = 600.dp
 private val SeriesFilterSheetHorizontalPadding = 16.dp
 
 // The drop is narrower than its square icon. This keeps its edge close to the start of the bar.
-private val SeriesListLogoOffset = (-4).dp
+private val LibraryLogoOffset = (-4).dp
 
 private data class SeriesFilterDefinition(
     val filter: SeriesFilter,
@@ -125,8 +125,8 @@ internal fun seriesGridMinCardWidth(maxWidth: Dp) =
     }
 
 @Composable
-fun SeriesListScreen(
-    viewModel: SeriesListViewModel,
+fun LibraryScreen(
+    viewModel: LibraryViewModel,
     snackbarHostState: SnackbarHostState,
     profileState: ProfileState,
     onProfileClick: () -> Unit,
@@ -143,7 +143,7 @@ fun SeriesListScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
 
-    SeriesListScreen(
+    LibraryScreen(
         state = state,
         snackbarHostState = snackbarHostState,
         profileState = profileState,
@@ -159,12 +159,12 @@ fun SeriesListScreen(
 
 @Suppress("ModifierMissing")
 @Composable
-fun SeriesListScreen(
+fun LibraryScreen(
     state: SeriesScreenData,
     snackbarHostState: SnackbarHostState,
     profileState: ProfileState,
     isRefreshing: Boolean = false,
-    onAction: (SeriesListAction) -> Unit = {},
+    onAction: (LibraryAction) -> Unit = {},
     onProfileClick: () -> Unit = {},
     onSeriesClick: (SeriesId) -> Unit = {},
     updateNotice: UpdateNoticeViewData? = null,
@@ -195,7 +195,7 @@ private fun SeriesOverviewContent(
     series: ImmutableList<SeriesViewData>,
     activeFilters: ImmutableSet<SeriesFilter>,
     isRefreshing: Boolean,
-    onAction: (SeriesListAction) -> Unit = {},
+    onAction: (LibraryAction) -> Unit = {},
     onProfileClick: () -> Unit = {},
     onSeriesClick: (SeriesId) -> Unit = {},
     updateNotice: UpdateNoticeViewData? = null,
@@ -214,7 +214,7 @@ private fun SeriesOverviewContent(
     Box {
         Scaffold(
             topBar = {
-                SeriesListTopAppBar(
+                LibraryTopAppBar(
                     profileState = profileState,
                     activeFilterCount = activeFilterCount,
                     topAppBarScrollBehavior = topAppBarScrollBehavior,
@@ -226,7 +226,7 @@ private fun SeriesOverviewContent(
         ) { contentPadding ->
             PullToRefreshBox(
                 isRefreshing = isRefreshing,
-                onRefresh = { onAction(SeriesListAction.Refresh) },
+                onRefresh = { onAction(LibraryAction.Refresh) },
                 topOffSet = {
                     (topAppBarScrollBehavior.state.heightOffset -
                             topAppBarScrollBehavior.state.heightOffsetLimit)
@@ -244,7 +244,7 @@ private fun SeriesOverviewContent(
                     contentPadding = contentPadding,
                     lazyGridState = lazyGridState,
                     onSeriesClick = onSeriesClick,
-                    onFavoriteClick = { onAction(SeriesListAction.FavoriteClicked(it)) },
+                    onFavoriteClick = { onAction(LibraryAction.FavoriteClicked(it)) },
                 )
             }
         }
@@ -265,7 +265,7 @@ private fun SeriesOverviewContent(
 private fun FilterSheet(
     activeFilters: ImmutableSet<SeriesFilter>,
     activeFilterCount: Int,
-    onAction: (SeriesListAction) -> Unit,
+    onAction: (LibraryAction) -> Unit,
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(
@@ -285,7 +285,7 @@ private fun FilterSheet(
 }
 
 @Composable
-private fun SeriesListTopAppBar(
+private fun LibraryTopAppBar(
     topAppBarScrollBehavior: TopAppBarScrollBehavior,
     profileState: ProfileState,
     activeFilterCount: Int,
@@ -293,7 +293,7 @@ private fun SeriesListTopAppBar(
     onFilterClick: () -> Unit,
 ) {
     InkyTopAppBar(
-        title = { InkyLogo(Modifier.offset(x = SeriesListLogoOffset)) },
+        title = { InkyLogo(Modifier.offset(x = LibraryLogoOffset)) },
         actions = {
             if (BuildConfig.DEBUG) {
                 IconButton(onClick = { error("crash report") }) {
@@ -407,7 +407,7 @@ private fun SeriesGrid(
 private fun FilterBottomSheetContent(
     activeFilters: ImmutableSet<SeriesFilter>,
     activeFilterCount: Int,
-    onAction: (SeriesListAction) -> Unit,
+    onAction: (LibraryAction) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
         Row(
@@ -423,7 +423,7 @@ private fun FilterBottomSheetContent(
                 style = MaterialTheme.typography.headlineSmall,
             )
             if (activeFilterCount > 0) {
-                TextButton(onClick = { onAction(SeriesListAction.ClearFilters) }) {
+                TextButton(onClick = { onAction(LibraryAction.ClearFilters) }) {
                     Text(stringResource(R.string.manga_filter_clear))
                 }
             }
@@ -435,7 +435,7 @@ private fun FilterBottomSheetContent(
                 selected = selected,
                 onToggle = {
                     onAction(
-                        SeriesListAction.SetFilter(
+                        LibraryAction.SetFilter(
                             filter = definition.filter,
                             enabled = !selected,
                         )
@@ -476,7 +476,7 @@ private fun PreviewSeries(
     val snackbarHostState = remember { SnackbarHostState() }
     CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
         InkyTheme {
-            SeriesListScreen(
+            LibraryScreen(
                 state = state,
                 snackbarHostState = snackbarHostState,
                 profileState = ProfileState.Unauthenticated,

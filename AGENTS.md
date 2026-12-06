@@ -78,12 +78,12 @@ src/androidTest/java/com/spiderbiggen/manga/[module]/[package]/  # For Android t
 ./gradlew :app:connectedAndroidTest
 
 # Run a specific test class
-./gradlew :presentation:test --tests "com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesViewDataTest"
+./gradlew :presentation:test --tests "com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewDataTest"
 ```
 
 ### Test Example
 The project includes a representative unit test in the presentation module:
-- Location: `presentation/src/test/java/com/spiderbiggen/manga/presentation/ui/series/list/model/SeriesViewDataTest.kt`
+- Location: `presentation/src/test/java/com/spiderbiggen/manga/presentation/ui/library/model/SeriesViewDataTest.kt`
 - Uses JUnit 4 and tests manga view-data mapping behavior
 - Follow the module build files for the test dependencies available in each source set
 

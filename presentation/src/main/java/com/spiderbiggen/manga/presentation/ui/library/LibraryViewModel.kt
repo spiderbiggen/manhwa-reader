@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list
+package com.spiderbiggen.manga.presentation.ui.library
 
 import androidx.lifecycle.ViewModel
 import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
@@ -12,8 +12,8 @@ import com.spiderbiggen.manga.domain.usecase.series.SeriesFilterSettings
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
 import com.spiderbiggen.manga.presentation.extensions.launchDefault
 import com.spiderbiggen.manga.presentation.extensions.suspended
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesScreenData
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesScreenState
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenData
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenState
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentSet
@@ -30,9 +30,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.yield
 import kotlinx.datetime.TimeZone
 
-class SeriesListViewModel(
+class LibraryViewModel(
     private val getOverviewSeries: GetOverviewSeries,
-    private val mapSeriesListViewData: MapSeriesListViewData,
+    private val mapLibraryViewData: MapLibraryViewData,
     private val toggleFavorite: ToggleFavorite,
     private val updateStateFromRemote: UpdateStateFromRemote,
     private val formatAppError: FormatAppError,
@@ -69,7 +69,7 @@ class SeriesListViewModel(
                 series
                     .asSequence()
                     .filter { series -> activeFilters.all { it.matches(series) } }
-                    .map { mapSeriesListViewData(it, timeZone) }
+                    .map { mapLibraryViewData(it, timeZone) }
                     .toImmutableList()
 
             SeriesScreenData(
@@ -78,12 +78,12 @@ class SeriesListViewModel(
             )
         }
 
-    fun onAction(action: SeriesListAction) {
+    fun onAction(action: LibraryAction) {
         when (action) {
-            SeriesListAction.Refresh -> onRefresh()
-            is SeriesListAction.SetFilter -> setFilter(action.filter, action.enabled)
-            SeriesListAction.ClearFilters -> clearFilters()
-            is SeriesListAction.FavoriteClicked -> onFavoriteClick(action.id)
+            LibraryAction.Refresh -> onRefresh()
+            is LibraryAction.SetFilter -> setFilter(action.filter, action.enabled)
+            LibraryAction.ClearFilters -> clearFilters()
+            is LibraryAction.FavoriteClicked -> onFavoriteClick(action.id)
         }
     }
 

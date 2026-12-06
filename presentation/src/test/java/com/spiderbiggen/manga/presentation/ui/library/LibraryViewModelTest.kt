@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list
+package com.spiderbiggen.manga.presentation.ui.library
 
 import arrow.core.Either
 import arrow.core.left
@@ -13,7 +13,7 @@ import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
 import com.spiderbiggen.manga.domain.usecase.series.GetOverviewSeries
 import com.spiderbiggen.manga.domain.usecase.series.SeriesFilterSettings
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesScreenState
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenState
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -30,7 +30,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class SeriesListViewModelTest {
+class LibraryViewModelTest {
     @Test
     fun `given no chosen filters when state is collected then all series remain in source order`() =
         runBlocking {
@@ -98,7 +98,7 @@ class SeriesListViewModelTest {
     fun `given a filter when it is enabled then it is remembered`() = runBlocking {
         val filters = FakeFilterSettings()
 
-        viewModel(filters).onAction(SeriesListAction.SetFilter(SeriesFilter.Unread, enabled = true))
+        viewModel(filters).onAction(LibraryAction.SetFilter(SeriesFilter.Unread, enabled = true))
 
         val _ = withTimeout(5_000) { filters.active.first { it == setOf(SeriesFilter.Unread) } }
     }
@@ -107,8 +107,7 @@ class SeriesListViewModelTest {
     fun `given active filters when one is disabled then the other stays`() = runBlocking {
         val filters = FakeFilterSettings(SeriesFilter.Unread, SeriesFilter.Favorites)
 
-        viewModel(filters)
-            .onAction(SeriesListAction.SetFilter(SeriesFilter.Unread, enabled = false))
+        viewModel(filters).onAction(LibraryAction.SetFilter(SeriesFilter.Unread, enabled = false))
 
         val _ = withTimeout(5_000) { filters.active.first { it == setOf(SeriesFilter.Favorites) } }
     }
@@ -117,7 +116,7 @@ class SeriesListViewModelTest {
     fun `given active filters when cleared then none is active`() = runBlocking {
         val filters = FakeFilterSettings(SeriesFilter.Unread, SeriesFilter.Favorites)
 
-        viewModel(filters).onAction(SeriesListAction.ClearFilters)
+        viewModel(filters).onAction(LibraryAction.ClearFilters)
 
         val _ = withTimeout(5_000) { filters.active.first { it.isEmpty() } }
     }
@@ -129,7 +128,7 @@ class SeriesListViewModelTest {
             val notice =
                 async(start = CoroutineStart.UNDISPATCHED) { viewModel.snackbarFlow.first() }
 
-            viewModel.onAction(SeriesListAction.SetFilter(SeriesFilter.Unread, enabled = true))
+            viewModel.onAction(LibraryAction.SetFilter(SeriesFilter.Unread, enabled = true))
 
             assertEquals(
                 FormatAppError()(AppError.Remote.NoConnection()),
@@ -149,7 +148,7 @@ class SeriesListViewModelTest {
                 }
             )
 
-        viewModel.onAction(SeriesListAction.Refresh)
+        viewModel.onAction(LibraryAction.Refresh)
 
         assertTrue(completed.await(5, TimeUnit.SECONDS))
         assertTrue(skipCache)
@@ -168,7 +167,7 @@ class SeriesListViewModelTest {
                 }
             )
 
-        viewModel.onAction(SeriesListAction.FavoriteClicked(expectedId))
+        viewModel.onAction(LibraryAction.FavoriteClicked(expectedId))
 
         assertTrue(completed.await(5, TimeUnit.SECONDS))
         assertEquals(expectedId, actualId)
@@ -180,9 +179,9 @@ class SeriesListViewModelTest {
         onFavoriteClicked: (SeriesId) -> Unit = {},
         onRefresh: (Boolean) -> Unit = {},
     ) =
-        SeriesListViewModel(
+        LibraryViewModel(
             getOverviewSeries = GetOverviewSeries { flowOf(series) },
-            mapSeriesListViewData = MapSeriesListViewData(),
+            mapLibraryViewData = MapLibraryViewData(),
             toggleFavorite =
                 ToggleFavorite { id ->
                     onFavoriteClicked(id)

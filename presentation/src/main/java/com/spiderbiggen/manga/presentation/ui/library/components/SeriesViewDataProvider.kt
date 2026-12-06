@@ -1,8 +1,8 @@
-package com.spiderbiggen.manga.presentation.ui.series.list.components
+package com.spiderbiggen.manga.presentation.ui.library.components
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.spiderbiggen.manga.domain.model.id.SeriesId
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesViewData
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
 
 internal open class SeriesViewDataProvider : PreviewParameterProvider<SeriesViewData> {
 

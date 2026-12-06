@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list.model
+package com.spiderbiggen.manga.presentation.ui.library.model
 
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import org.junit.Assert.assertEquals

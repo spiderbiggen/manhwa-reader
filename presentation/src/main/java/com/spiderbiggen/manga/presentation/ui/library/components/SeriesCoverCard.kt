@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list.components
+package com.spiderbiggen.manga.presentation.ui.library.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -50,7 +50,7 @@ import com.spiderbiggen.manga.design.components.GappedLinearProgressIndicator
 import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.R
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesViewData
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
 
 @Composable
 fun SeriesCoverCard(

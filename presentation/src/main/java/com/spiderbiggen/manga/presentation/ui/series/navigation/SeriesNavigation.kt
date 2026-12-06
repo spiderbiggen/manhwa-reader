@@ -10,6 +10,7 @@ import com.spiderbiggen.manga.presentation.navigation.popUpToInclusive
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.ChangelogRoute
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.changelogDestination
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.navigateToChangelog
+import com.spiderbiggen.manga.presentation.ui.library.navigation.seriesListDestination
 import com.spiderbiggen.manga.presentation.ui.profile.navigation.navigateToProfile
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.series.chapter.list.navigation.SeriesChapterListRoute
@@ -18,7 +19,6 @@ import com.spiderbiggen.manga.presentation.ui.series.chapter.list.navigation.ser
 import com.spiderbiggen.manga.presentation.ui.series.chapter.reader.navigation.SeriesChapterReaderRoute
 import com.spiderbiggen.manga.presentation.ui.series.chapter.reader.navigation.navigateToSeriesChapterReader
 import com.spiderbiggen.manga.presentation.ui.series.chapter.reader.navigation.seriesChapterReaderDestination
-import com.spiderbiggen.manga.presentation.ui.series.list.navigation.seriesListDestination
 
 fun EntryProviderScope<NavKey>.series(
     backStack: NavBackStack<NavKey>,

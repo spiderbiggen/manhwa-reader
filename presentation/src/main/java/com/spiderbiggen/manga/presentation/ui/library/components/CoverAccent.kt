@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list.components
+package com.spiderbiggen.manga.presentation.ui.library.components
 
 import androidx.compose.ui.graphics.Color
 import com.spiderbiggen.manga.design.theme.coerceLightnessAtMost

@@ -1,11 +1,11 @@
-package com.spiderbiggen.manga.presentation.ui.series.list
+package com.spiderbiggen.manga.presentation.ui.library
 
 import com.spiderbiggen.manga.domain.model.series.SeriesForOverview
-import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesViewData
+import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
-class MapSeriesListViewData {
+class MapLibraryViewData {
     operator fun invoke(state: SeriesForOverview, timeZone: TimeZone) =
         SeriesViewData(
             id = state.series.id,
