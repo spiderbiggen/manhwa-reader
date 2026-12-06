@@ -43,7 +43,7 @@ import com.spiderbiggen.manga.data.source.local.room.model.state.SeriesSourceEnt
             LegacyFavoriteEntity::class,
             LegacyReadEntity::class,
         ],
-    version = 10,
+    version = 11,
     autoMigrations =
         [
             AutoMigration(from = 6, to = 7),
