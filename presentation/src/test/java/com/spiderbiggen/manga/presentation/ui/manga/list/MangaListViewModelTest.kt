@@ -18,6 +18,7 @@ import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.time.Instant
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -202,7 +203,7 @@ class MangaListViewModelTest {
         MangaForOverview(
             manga =
                 Manga(
-                    source = "test",
+                    sources = persistentListOf("test"),
                     id = MangaId(id),
                     title = id,
                     coverImage = "",

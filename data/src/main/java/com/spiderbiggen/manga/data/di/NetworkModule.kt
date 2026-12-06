@@ -4,11 +4,11 @@ import com.spiderbiggen.manga.data.source.remote.AppReleaseService
 import com.spiderbiggen.manga.data.source.remote.AuthService
 import com.spiderbiggen.manga.data.source.remote.HttpClientFactory
 import com.spiderbiggen.manga.data.source.remote.HttpLogger
-import com.spiderbiggen.manga.data.source.remote.MangaService
+import com.spiderbiggen.manga.data.source.remote.SeriesService
 import com.spiderbiggen.manga.data.source.remote.UserService
 import com.spiderbiggen.manga.data.source.remote.impl.AppReleaseServiceImpl
 import com.spiderbiggen.manga.data.source.remote.impl.AuthServiceImpl
-import com.spiderbiggen.manga.data.source.remote.impl.MangaServiceImpl
+import com.spiderbiggen.manga.data.source.remote.impl.SeriesServiceImpl
 import com.spiderbiggen.manga.data.source.remote.impl.UserServiceImpl
 import io.ktor.client.plugins.logging.Logger
 import kotlinx.serialization.json.Json
@@ -36,7 +36,7 @@ val networkModule = module {
         get<HttpClientFactory>().create(baseUrl = get(named<BaseUrl>()))
     }
 
-    singleOf(::MangaServiceImpl) bind MangaService::class
+    singleOf(::SeriesServiceImpl) bind SeriesService::class
     singleOf(::AppReleaseServiceImpl) bind AppReleaseService::class
     singleOf(::AuthServiceImpl) bind AuthService::class
     singleOf(::UserServiceImpl) bind UserService::class

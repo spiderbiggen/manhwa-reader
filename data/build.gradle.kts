@@ -88,4 +88,5 @@ dependencies {
     androidTestImplementation(libs.androidX.test.ext.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.kotlinX.coroutines.test)
+    androidTestImplementation(libs.androidX.room3.test)
 }

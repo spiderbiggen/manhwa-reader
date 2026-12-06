@@ -23,8 +23,19 @@ sealed interface AuthenticationPreferences {
         val refreshToken: TokenEntity,
         val user: UserEntity? = null,
         val lastSynchronizationTime: Instant? = null,
-    ) : AuthenticationPreferences
+        /** The version of the API that [lastSynchronizationTime] was reached with. */
+        val synchronizedApiVersion: Int = 1,
+    ) : AuthenticationPreferences {
+        /**
+         * Since when changes have to be synchronized. `null` for everything, which includes the
+         * first synchronization after the move to series.
+         */
+        val synchronizationCursor: Instant?
+            get() = lastSynchronizationTime.takeIf { synchronizedApiVersion >= SERIES_API_VERSION }
+    }
 }
+
+const val SERIES_API_VERSION = 2
 
 object AuthenticationPreferencesSerializer : Serializer<AuthenticationPreferences> {
     override val defaultValue: AuthenticationPreferences = AuthenticationPreferences.Unauthenticated

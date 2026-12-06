@@ -3,7 +3,11 @@ package com.spiderbiggen.manga.data.source.local.repository
 import arrow.core.Either
 import arrow.core.raise.either
 import com.spiderbiggen.manga.data.source.local.room.dao.LocalChapterDao
+import com.spiderbiggen.manga.data.source.local.room.dao.SeriesSourceDao
+import com.spiderbiggen.manga.data.source.local.room.model.chapter.ChapterKey
 import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterEntity
+import com.spiderbiggen.manga.data.source.local.room.model.chapter.LocalChapterSource
+import com.spiderbiggen.manga.data.source.local.room.model.chapter.sourceFor
 import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.data.usecase.chapter.mapper.ToDomainChapter
 import com.spiderbiggen.manga.domain.model.AppError
@@ -16,21 +20,29 @@ import kotlinx.coroutines.flow.map
 
 class ChapterRepository(
     private val chapterDao: LocalChapterDao,
+    private val sourceDao: SeriesSourceDao,
     private val toDomain: ToDomainChapter,
 ) {
     suspend fun insert(chapters: List<LocalChapterEntity>): Either<AppError, Unit> = either {
         appError { chapterDao.insert(chapters) }
     }
 
-    suspend fun getLastUpdatedAtByMangaId(mangaId: MangaId): Either<AppError, Instant?> = either {
-        appError { chapterDao.getLastUpdatedAtByMangaId(mangaId) }
+    suspend fun replace(
+        seriesId: MangaId,
+        chapters: List<LocalChapterEntity>,
+    ): Either<AppError, Unit> = either {
+        appError { chapterDao.replace(seriesId, chapters) }
     }
 
-    fun getChaptersAsFlow(mangaId: MangaId): Flow<List<ChapterForOverview>> =
-        chapterDao.getFlowForMangaOverview(mangaId).map { entities ->
+    suspend fun getLastUpdatedAtBySeriesId(seriesId: MangaId): Either<AppError, Instant?> = either {
+        appError { chapterDao.getLastUpdatedAtBySeriesId(seriesId) }
+    }
+
+    fun getChaptersAsFlow(seriesId: MangaId): Flow<List<ChapterForOverview>> =
+        chapterDao.getFlowForSeriesOverview(seriesId).map { entities ->
             entities.map {
                 ChapterForOverview(
-                    chapter = toDomain.invoke(it.chapter),
+                    chapter = toDomain(it.chapter),
                     isRead = it.isRead,
                 )
             }
@@ -40,18 +52,26 @@ class ChapterRepository(
         chapterDao.getFlowForChapterOverview(id).map { entity ->
             entity?.let {
                 ChapterForOverview(
-                    chapter = toDomain.invoke(it.chapter),
+                    chapter = toDomain(it.chapter),
                     isRead = it.isRead,
                 )
             }
         }
 
-    suspend fun getChapterImages(id: ChapterId): Either<AppError, Int> = either {
-        appError { checkNotNull(chapterDao.get(id)).imageChunks }
+    suspend fun getKey(id: ChapterId): Either<AppError, ChapterKey> = either {
+        appError { checkNotNull(chapterDao.get(id)).key }
     }
 
-    suspend fun getPreviousChapters(id: ChapterId): Either<AppError, Set<ChapterId>> = either {
-        appError { chapterDao.getPreviousChapterIds(id).toSet() }
+    /** The source to read a chapter from, following the preference for its series. */
+    suspend fun getPreferredSource(id: ChapterId): Either<AppError, LocalChapterSource> = either {
+        appError {
+            val chapter = checkNotNull(chapterDao.get(id))
+            chapter.sourceFor(sourceDao.find(chapter.key.seriesId)?.source)
+        }
+    }
+
+    suspend fun getPreviousChapterKeys(id: ChapterId): Either<AppError, Set<ChapterKey>> = either {
+        appError { chapterDao.getPreviousChapterKeys(id).toSet() }
     }
 
     suspend fun getPreviousChapterId(id: ChapterId): Either<AppError, ChapterId?> = either {

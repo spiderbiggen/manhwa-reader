@@ -9,7 +9,7 @@ class MapMangaListViewData {
     operator fun invoke(state: MangaForOverview, timeZone: TimeZone) =
         MangaViewData(
             id = state.manga.id,
-            source = state.manga.source,
+            source = state.manga.sources.joinToString(),
             title = state.manga.title,
             status = state.manga.status,
             coverImage = state.manga.coverImage,

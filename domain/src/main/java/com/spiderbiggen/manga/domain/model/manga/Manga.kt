@@ -2,9 +2,11 @@ package com.spiderbiggen.manga.domain.model.manga
 
 import com.spiderbiggen.manga.domain.model.id.MangaId
 import kotlin.time.Instant
+import kotlinx.collections.immutable.ImmutableList
 
 data class Manga(
-    val source: String,
+    /** The sources the series can be read from. */
+    val sources: ImmutableList<String>,
     val id: MangaId,
     val title: String,
     val coverImage: String,
