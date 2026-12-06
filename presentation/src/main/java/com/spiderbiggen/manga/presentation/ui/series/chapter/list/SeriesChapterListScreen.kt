@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
@@ -66,6 +67,7 @@ import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.StickyTopEffect
 import com.spiderbiggen.manga.presentation.ui.series.chapter.list.model.ChapterRowData
+import com.spiderbiggen.manga.presentation.ui.series.chapter.list.model.NextChapter
 import kotlin.time.Clock.System.now
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
@@ -128,6 +130,15 @@ fun ChapterListScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            readyState?.nextChapter?.let { next ->
+                ReadNextFab(
+                    next = next,
+                    expanded = !lazyListState.canScrollBackward,
+                    onClick = onChapterClick,
+                )
+            }
+        },
     ) { scaffoldPadding ->
         when (state) {
             is SeriesChapterScreenState.Loading -> LoadingState(scaffoldPadding)
@@ -148,7 +159,11 @@ fun ChapterListScreen(
                         modifier =
                             Modifier.fillMaxSize()
                                 .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
-                        contentPadding = scaffoldPadding,
+                        contentPadding =
+                            scaffoldPadding +
+                                PaddingValues(
+                                    bottom = if (state.nextChapter != null) FabListPadding else 0.dp
+                                ),
                         onChapterClick = onChapterClick,
                     )
                 }
@@ -183,6 +198,34 @@ private fun ChapterListTopAppBar(
             }
         },
         scrollBehavior = topAppBarScrollBehavior,
+    )
+}
+
+private val FabListPadding = 80.dp
+
+@Composable
+private fun ReadNextFab(
+    next: NextChapter,
+    expanded: Boolean,
+    onClick: (ChapterId) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val chapter = next.chapter
+    val number = chapter.subIndex?.let { "${chapter.index}.$it" } ?: chapter.index.toString()
+    ExtendedFloatingActionButton(
+        onClick = dropUnlessStarted { onClick(chapter.id) },
+        expanded = expanded,
+        icon = { Icon(painterResource(R.drawable.arrow_forward), contentDescription = null) },
+        text = {
+            Text(
+                stringResource(
+                    if (next.hasStarted) R.string.action_read_next_chapter
+                    else R.string.action_start_reading,
+                    number,
+                )
+            )
+        },
+        modifier = modifier,
     )
 }
 
