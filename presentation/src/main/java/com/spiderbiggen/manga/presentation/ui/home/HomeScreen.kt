@@ -35,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.spiderbiggen.manga.design.components.InkyLogo
+import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.shelf.CoverCard
 import com.spiderbiggen.manga.design.components.shelf.GenreChips
 import com.spiderbiggen.manga.design.components.shelf.HeroCard
@@ -133,7 +134,7 @@ private fun HomeShelves(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = contentPadding,
+        contentPadding = contentPadding + PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         state.hero?.let { hero ->
