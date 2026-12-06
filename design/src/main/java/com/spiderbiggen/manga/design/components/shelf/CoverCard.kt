@@ -56,7 +56,8 @@ fun CoverCard(
         modifier =
             modifier
                 .then(if (width != null) Modifier.width(width) else Modifier.fillMaxWidth())
-                .clip(MaterialTheme.shapes.medium)
+                // The card is not clipped, only the cover is: clipping the text below it cuts off
+                // the start of the last line at the rounded corner.
                 .clickable(onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
