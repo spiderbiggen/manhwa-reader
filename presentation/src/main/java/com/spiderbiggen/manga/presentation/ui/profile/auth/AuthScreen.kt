@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.extensions.asString
 import com.spiderbiggen.manga.presentation.framework.adapter.InterruptBackHandler
@@ -198,7 +198,7 @@ private fun ModeSwitch(
 @PreviewFontScale
 @Composable
 private fun AuthScreenPreview(@PreviewParameter(AuthPreviewProvider::class) case: AuthPreviewCase) =
-    MangaReaderTheme {
+    InkyTheme {
         CompositionLocalProvider(LocalAppVersion provides "1.23.0 (66)") {
             AuthScreenContent(
                 state = case.state,

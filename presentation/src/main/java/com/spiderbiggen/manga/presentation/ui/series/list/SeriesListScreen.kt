@@ -75,8 +75,8 @@ import coil3.compose.rememberConstraintsSizeResolver
 import com.spiderbiggen.manga.design.components.InkyLogo
 import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox
-import com.spiderbiggen.manga.design.components.topappbar.MangaTopAppBar
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.series.SeriesFilter
 import com.spiderbiggen.manga.presentation.BuildConfig
@@ -292,7 +292,7 @@ private fun SeriesListTopAppBar(
     onProfileClick: () -> Unit,
     onFilterClick: () -> Unit,
 ) {
-    MangaTopAppBar(
+    InkyTopAppBar(
         title = { InkyLogo(Modifier.offset(x = SeriesListLogoOffset)) },
         actions = {
             if (BuildConfig.DEBUG) {
@@ -475,7 +475,7 @@ private fun PreviewSeries(
     }
     val snackbarHostState = remember { SnackbarHostState() }
     CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
-        MangaReaderTheme {
+        InkyTheme {
             SeriesListScreen(
                 state = state,
                 snackbarHostState = snackbarHostState,

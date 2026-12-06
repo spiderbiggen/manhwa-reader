@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.Dp
 import com.spiderbiggen.manga.design.components.plus
 
 @Composable
-fun MangaTopAppBar(
+fun InkyTopAppBar(
     title: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     navigationIcon: @Composable () -> Unit = {},

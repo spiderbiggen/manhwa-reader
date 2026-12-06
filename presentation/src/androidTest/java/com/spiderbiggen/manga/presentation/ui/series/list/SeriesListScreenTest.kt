@@ -8,7 +8,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.series.SeriesFilter
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.series.list.model.SeriesScreenData
@@ -58,7 +58,7 @@ class SeriesListScreenTest {
     ) {
         composeTestRule.setContent {
             val snackbarHostState = remember { SnackbarHostState() }
-            MangaReaderTheme {
+            InkyTheme {
                 SeriesListScreen(
                     state = state,
                     snackbarHostState = snackbarHostState,

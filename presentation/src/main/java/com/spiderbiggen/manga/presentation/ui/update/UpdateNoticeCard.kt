@@ -17,7 +17,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.design.components.card.ContentCard
 import com.spiderbiggen.manga.design.components.card.ContentCardDefaults
-import com.spiderbiggen.manga.design.theme.MangaReaderTheme
+import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.presentation.R
 
 /** A tonal card that tells the user a new version exists, or that the app was just updated. */
@@ -57,7 +57,7 @@ fun UpdateNoticeCard(
 
 @PreviewLightDark
 @Composable
-private fun UpdateNoticeCardPreview() = MangaReaderTheme {
+private fun UpdateNoticeCardPreview() = InkyTheme {
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         UpdateNoticeCard(
             notice = UpdateNoticeViewData.Available("1.34.0", "https://example.com/app.apk"),

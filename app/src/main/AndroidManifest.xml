@@ -3,7 +3,7 @@
   xmlns:tools="http://schemas.android.com/tools">
 
   <application
-    android:name=".MangaApp"
+    android:name=".InkyApp"
     android:allowBackup="true"
     android:dataExtractionRules="@xml/data_extraction_rules"
     android:enableOnBackInvokedCallback="true"
@@ -11,7 +11,7 @@
     android:icon="@mipmap/ic_launcher"
     android:label="@string/app_name"
     android:supportsRtl="true"
-    android:theme="@style/Theme.MangaReader"
+    android:theme="@style/Theme.Inky"
     tools:replace="android:theme"
     tools:targetApi="tiramisu">
     <activity

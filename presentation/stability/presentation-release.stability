@@ -177,18 +177,18 @@ private fun com.spiderbiggen.manga.presentation.ui.changelog.ReleaseList(state: 
     - contentPadding: STABLE (marked @Stable or @Immutable)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.main.MainContent(): kotlin.Unit
-  skippable: true
-  restartable: true
-  params:
-
-@Composable
-private fun com.spiderbiggen.manga.presentation.ui.main.MangaNavHost(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: androidx.compose.runtime.State<com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.main.AppNavHost(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: androidx.compose.runtime.State<com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState>): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - snackbarHostState: STABLE (marked @Stable or @Immutable)
     - profileState: STABLE (marked @Stable or @Immutable)
+
+@Composable
+public fun com.spiderbiggen.manga.presentation.ui.main.MainContent(): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
 
 @Composable
 internal fun com.spiderbiggen.manga.presentation.ui.main.SessionEndEffect(ended: kotlinx.coroutines.flow.Flow<kotlin.Unit>, backStack: androidx.navigation3.runtime.NavBackStack<androidx.navigation3.runtime.NavKey>, snackbarHostState: androidx.compose.material3.SnackbarHostState): kotlin.Unit

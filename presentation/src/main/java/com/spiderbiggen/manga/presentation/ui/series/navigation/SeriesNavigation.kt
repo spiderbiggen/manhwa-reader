@@ -20,7 +20,7 @@ import com.spiderbiggen.manga.presentation.ui.series.chapter.reader.navigation.n
 import com.spiderbiggen.manga.presentation.ui.series.chapter.reader.navigation.seriesChapterReaderDestination
 import com.spiderbiggen.manga.presentation.ui.series.list.navigation.seriesListDestination
 
-fun EntryProviderScope<NavKey>.manga(
+fun EntryProviderScope<NavKey>.series(
     backStack: NavBackStack<NavKey>,
     profileState: State<ProfileState>,
     snackbarHostState: SnackbarHostState,
