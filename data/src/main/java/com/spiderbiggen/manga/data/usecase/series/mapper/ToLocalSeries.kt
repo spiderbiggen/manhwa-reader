@@ -15,5 +15,14 @@ class ToLocalSeries {
             sources = entity.sources,
             updatedAt = entity.updatedAt,
             lastChapterUpdatedAt = entity.lastChapterUpdatedAt,
+            genres = entity.genres,
+            rating = entity.rating,
+            recommendations = entity.recommendations.map { it.value },
+            latestChapterIndex = entity.latestChapter?.index?.toInt(),
+            latestChapterSubIndex = entity.latestChapter?.subIndex?.toInt(),
+            firstReleaseDate = entity.firstReleaseDate,
+            latestReleaseDate = entity.latestReleaseDate,
+            hiatusFrom = entity.hiatusFrom,
+            returnedAt = entity.returnedAt,
         )
 }

@@ -19,6 +19,7 @@ import com.spiderbiggen.manga.data.usecase.series.mapper.ToLocalSeries
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import kotlin.time.Instant
+import kotlinx.datetime.LocalDate
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -53,6 +54,38 @@ class SeriesMappingTest {
         assertEquals(listOf("Asura", "Flame"), result.sources)
         assertEquals(Instant.parse("2026-01-02T00:00:00Z"), result.updatedAt)
         assertNull(result.dominantColor)
+    }
+
+    @Test
+    fun `given a remote series with home signals when mapped then the local series keeps them`() {
+        val remote =
+            json.decodeFromString<SeriesEntity>(
+                SERIES_JSON.dropLast(1) +
+                    ""","genres":["Action"],"rating":8.5,"recommendations":["other"],""" +
+                    """"latest_chapter":{"index":12,"sub_index":5},"first_release_date":"2026-01-01",""" +
+                    """"returned_at":"2026-12-01"}"""
+            )
+
+        val local = ToLocalSeries()(remote)
+
+        assertEquals(listOf("Action"), local.genres)
+        assertEquals(8.5f, local.rating)
+        assertEquals(listOf("other"), local.recommendations)
+        assertEquals(12, local.latestChapterIndex)
+        assertEquals(5, local.latestChapterSubIndex)
+        assertEquals(LocalDate(2026, 1, 1), local.firstReleaseDate)
+        assertNull(local.latestReleaseDate)
+        assertEquals(LocalDate(2026, 12, 1), local.returnedAt)
+    }
+
+    @Test
+    fun `given a remote series without home signals when mapped then they are empty`() {
+        val local = ToLocalSeries()(json.decodeFromString<SeriesEntity>(SERIES_JSON))
+
+        assertEquals(emptyList<String>(), local.genres)
+        assertNull(local.rating)
+        assertEquals(emptyList<String>(), local.recommendations)
+        assertNull(local.latestChapterIndex)
     }
 
     @Test
