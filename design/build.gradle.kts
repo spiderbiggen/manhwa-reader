@@ -28,6 +28,7 @@ tasks.withType<StabilityCheckTask>().configureEach {
 
 dependencies {
     implementation(libs.kotlin.stdlib)
+    implementation(libs.kotlinX.collections.immutable)
 
     // Compose
     implementation(platform(libs.androidX.compose.bom))
