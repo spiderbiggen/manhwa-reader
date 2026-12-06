@@ -44,7 +44,7 @@ private const val SESSION =
 
 /** Runs the authentication use cases against responses shaped like the server's. */
 class AuthApiTest {
-    private val store = FakeAuthenticationStore()
+    private val store = FakeSessionStore()
     private val resetter = FakeBearerTokenResetter()
     private val sessionEnd = SessionEndFlag()
     private val requests = mutableListOf<HttpRequestData>()

@@ -53,23 +53,23 @@ class RegisterImplTest {
     fun `given the session cannot be saved when registering then signing in is asked for`() =
         runBlocking {
             val error = AppError.Database.Io(IOException("disk full"))
-            val store = FakeAuthenticationStore(saveError = error).apply { refreshToken = null }
+            val store = FakeSessionStore(saveError = error).apply { refreshToken = null }
 
             val result = register(store).invoke("reader", null, "password")
 
             assertEquals(AppError.Auth.SignInRequired(error).left(), result)
         }
 
-    private fun emptyStore() = FakeAuthenticationStore().apply { refreshToken = null }
+    private fun emptyStore() = FakeSessionStore().apply { refreshToken = null }
 
     private fun register(
-        store: FakeAuthenticationStore,
+        store: FakeSessionStore,
         authService: FakeAuthService = FakeAuthService(),
         fetcher: FakeCurrentUserFetcher = FakeCurrentUserFetcher(),
     ) =
         RegisterImpl(
             authService = authService,
-            authenticationRepository = store,
+            sessionRepository = store,
             fetchCurrentUser = fetcher,
             resetBearerToken = resetter,
         )

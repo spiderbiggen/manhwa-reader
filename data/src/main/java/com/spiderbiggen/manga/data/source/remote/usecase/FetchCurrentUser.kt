@@ -2,7 +2,7 @@ package com.spiderbiggen.manga.data.source.remote.usecase
 
 import arrow.core.Either
 import arrow.core.raise.either
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
+import com.spiderbiggen.manga.data.source.local.repository.SessionRepository
 import com.spiderbiggen.manga.data.source.remote.UserService
 import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.data.usecase.user.MapUserEntity
@@ -16,13 +16,13 @@ fun interface CurrentUserFetcher {
 
 class FetchCurrentUser(
     private val userService: UserService,
-    private val authenticationRepository: AuthenticationRepository,
+    private val sessionRepository: SessionRepository,
     private val mapUserEntity: MapUserEntity,
 ) : CurrentUserFetcher {
     override suspend operator fun invoke(): Either<AppError, User> = either {
         val userEntity = appError { userService.getSelf() }
         val user = mapUserEntity(userEntity)
-        val _ = authenticationRepository.saveUser(userEntity).bind()
+        val _ = sessionRepository.saveUser(userEntity).bind()
         user
     }
 }

@@ -2,7 +2,7 @@ package com.spiderbiggen.manga.data.usecase.auth
 
 import arrow.core.Either
 import arrow.core.raise.either
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.AuthService
 import com.spiderbiggen.manga.data.source.remote.model.auth.RegisterBody
 import com.spiderbiggen.manga.data.source.remote.model.auth.SessionResponse
@@ -14,7 +14,7 @@ import com.spiderbiggen.manga.domain.usecase.auth.Register
 
 class RegisterImpl(
     private val authService: AuthService,
-    private val authenticationRepository: AuthenticationStore,
+    private val sessionRepository: SessionStore,
     private val fetchCurrentUser: CurrentUserFetcher,
     private val resetBearerToken: BearerTokenResetter,
 ) : Register {
@@ -34,13 +34,13 @@ class RegisterImpl(
         }
         // The account exists from here on, so registering again would only report it as taken.
         signIn(session)
-            .onLeft { discardSession(authenticationRepository, resetBearerToken) }
+            .onLeft { discardSession(sessionRepository, resetBearerToken) }
             .mapLeft { AppError.Auth.SignInRequired(it) }
             .bind()
     }
 
     private suspend fun signIn(session: SessionResponse): Either<AppError, User> = either {
-        authenticationRepository.saveTokens(session.accessToken, session.refreshToken).bind()
+        sessionRepository.saveTokens(session.accessToken, session.refreshToken).bind()
         resetBearerToken()
         fetchCurrentUser().bind()
     }

@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.data.usecase.auth
 
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
@@ -13,23 +13,23 @@ class LogoutImplTest {
     @Test
     fun `given logout succeeds when invoked then bearer token and authentication are cleared`() =
         runBlocking {
-            val authenticationStore = FakeAuthenticationStore()
+            val sessionStore = FakeSessionStore()
             val bearerTokenResetter = FakeBearerTokenResetter()
-            val result = logout(authenticationStore, bearerTokenResetter).invoke()
+            val result = logout(sessionStore, bearerTokenResetter).invoke()
 
             assertTrue(result.isRight())
             assertEquals(1, bearerTokenResetter.resetCount)
-            assertEquals(1, authenticationStore.clearCount)
+            assertEquals(1, sessionStore.clearCount)
         }
 
     @Test
     fun `given logout fails when invoked then bearer token and authentication are cleared`() =
         runBlocking {
-            val authenticationStore = FakeAuthenticationStore()
+            val sessionStore = FakeSessionStore()
             val bearerTokenResetter = FakeBearerTokenResetter()
             val result =
                 logout(
-                        authenticationStore,
+                        sessionStore,
                         bearerTokenResetter,
                         IOException("network unavailable"),
                     )
@@ -37,18 +37,18 @@ class LogoutImplTest {
 
             assertTrue(result.isRight())
             assertEquals(1, bearerTokenResetter.resetCount)
-            assertEquals(1, authenticationStore.clearCount)
+            assertEquals(1, sessionStore.clearCount)
         }
 
     @Test
     fun `given logout is cancelled when invoked then cancellation is rethrown and bearer token is cleared`() =
         runBlocking {
-            val authenticationStore = FakeAuthenticationStore()
+            val sessionStore = FakeSessionStore()
             val bearerTokenResetter = FakeBearerTokenResetter()
 
             try {
                 logout(
-                        authenticationStore,
+                        sessionStore,
                         bearerTokenResetter,
                         CancellationException("cancelled"),
                     )
@@ -56,18 +56,18 @@ class LogoutImplTest {
                 throw AssertionError("Expected cancellation")
             } catch (_: CancellationException) {
                 assertEquals(1, bearerTokenResetter.resetCount)
-                assertEquals(0, authenticationStore.clearCount)
+                assertEquals(0, sessionStore.clearCount)
             }
         }
 
     private fun logout(
-        authenticationStore: AuthenticationStore,
+        sessionStore: SessionStore,
         bearerTokenResetter: BearerTokenResetter,
         logoutException: Throwable? = null,
     ) =
         LogoutImpl(
             authService = FakeAuthService(logoutException = logoutException),
-            authenticationRepository = authenticationStore,
+            sessionRepository = sessionStore,
             resetBearerToken = bearerTokenResetter,
         )
 }

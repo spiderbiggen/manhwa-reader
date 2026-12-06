@@ -3,7 +3,7 @@ package com.spiderbiggen.manga.data.source.remote
 import android.content.Context
 import arrow.core.getOrElse
 import com.spiderbiggen.manga.data.BuildConfig
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationRepository
+import com.spiderbiggen.manga.data.source.local.repository.SessionRepository
 import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -30,7 +30,7 @@ import kotlinx.serialization.json.Json
 class HttpClientFactory(
     private val context: Context,
     private val json: Json,
-    private val authRepository: AuthenticationRepository,
+    private val authRepository: SessionRepository,
     private val sessionEnd: SessionEndFlag,
     private val logger: Logger = Logger.DEFAULT,
 ) {

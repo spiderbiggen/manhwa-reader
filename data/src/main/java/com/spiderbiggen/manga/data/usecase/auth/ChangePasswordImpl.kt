@@ -3,7 +3,7 @@ package com.spiderbiggen.manga.data.usecase.auth
 import arrow.core.Either
 import arrow.core.raise.catch
 import arrow.core.raise.either
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.AuthService
 import com.spiderbiggen.manga.data.source.remote.model.auth.ChangePasswordBody
 import com.spiderbiggen.manga.domain.model.AppError
@@ -11,7 +11,7 @@ import com.spiderbiggen.manga.domain.usecase.auth.ChangePassword
 
 class ChangePasswordImpl(
     private val authService: AuthService,
-    private val authenticationRepository: AuthenticationStore,
+    private val sessionRepository: SessionStore,
     private val refreshAccessToken: RefreshAccessToken,
 ) : ChangePassword {
     override suspend fun invoke(
@@ -26,8 +26,7 @@ class ChangePasswordImpl(
                 }
                 .bind()
         val refreshToken =
-            authenticationRepository.getRefreshToken().bind()
-                ?: raise(AppError.Auth.SessionExpired())
+            sessionRepository.getRefreshToken().bind() ?: raise(AppError.Auth.SessionExpired())
 
         val body = ChangePasswordBody(currentPassword, newPassword, refreshToken.token)
         catch({ authService.changePassword(body, accessToken) }) {

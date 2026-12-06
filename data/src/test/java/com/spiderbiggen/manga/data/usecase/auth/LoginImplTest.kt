@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LoginImplTest {
-    private val store = FakeAuthenticationStore().apply { refreshToken = null }
+    private val store = FakeSessionStore().apply { refreshToken = null }
     private val resetter = FakeBearerTokenResetter()
 
     @Test
@@ -52,7 +52,7 @@ class LoginImplTest {
     ) =
         LoginImpl(
             authService = authService,
-            authenticationRepository = store,
+            sessionRepository = store,
             fetchCurrentUser = fetcher,
             resetBearerToken = resetter,
         )

@@ -3,7 +3,7 @@ package com.spiderbiggen.manga.data.usecase.auth
 import android.util.Log
 import arrow.core.Either
 import arrow.core.raise.either
-import com.spiderbiggen.manga.data.source.local.repository.AuthenticationStore
+import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.AuthService
 import com.spiderbiggen.manga.data.source.remote.model.auth.RefreshTokenBody
 import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
@@ -13,11 +13,11 @@ import kotlin.coroutines.cancellation.CancellationException
 
 class LogoutImpl(
     private val authService: AuthService,
-    private val authenticationRepository: AuthenticationStore,
+    private val sessionRepository: SessionStore,
     private val resetBearerToken: BearerTokenResetter,
 ) : Logout {
     override suspend fun invoke(): Either<AppError, Unit> = either {
-        val token = authenticationRepository.getRefreshToken().bind() ?: return@either
+        val token = sessionRepository.getRefreshToken().bind() ?: return@either
 
         val body = RefreshTokenBody(token.token)
 
@@ -31,6 +31,6 @@ class LogoutImpl(
             resetBearerToken()
         }
 
-        authenticationRepository.clear().bind()
+        sessionRepository.clear().bind()
     }
 }
