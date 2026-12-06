@@ -69,4 +69,22 @@
     <string name="registration_action">Create account</string>
     <string name="registration_login_prompt">Already have an account?</string>
     <string name="registration_login_action">Sign in</string>
+    <string name="home_title">Home</string>
+    <string name="home_nav_home">Home</string>
+    <string name="home_nav_library">Library</string>
+    <string name="home_hero_label">Pick for you</string>
+    <string name="home_top_picks">Top picks for you</string>
+    <string name="home_continue_reading">Continue reading</string>
+    <string name="home_because_you_read">Because you read %1$s</string>
+    <string name="home_top_rated_by_genre">Top rated by genre</string>
+    <string name="home_back_from_hiatus">Back from hiatus</string>
+    <string name="home_badge_new_chapter">New chapter</string>
+    <string name="home_badge_returned">Returned</string>
+    <string name="home_badge_new">New</string>
+    <string name="home_rating">★ %1$.1f</string>
+    <string name="home_hero_reason_similar">Because you like %1$s</string>
+    <string name="home_reason_more_like">More like %1$s</string>
+    <string name="home_chapter">Chapter %1$d</string>
+    <string name="home_latest_chapter">Chapter %1$s out</string>
+    <string name="home_empty">Nothing here yet. Browse the library to find something to read.</string>
 </resources>

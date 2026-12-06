@@ -13,4 +13,5 @@ data class LocalSeriesForOverviewEntity(
     @ColumnInfo("read_chapter_count") val readChapterCount: Int,
     @ColumnInfo("total_chapter_count") val totalChapterCount: Int,
     @ColumnInfo("last_read_at") val lastReadAt: Instant? = null,
+    @ColumnInfo("last_read_chapter") val lastReadChapter: Int? = null,
 )
