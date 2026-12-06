@@ -10,9 +10,9 @@
     <ID>LongParameterList:SeriesChapterListViewModel.kt:SeriesChapterListViewModel</ID>
     <ID>LongParameterList:SeriesChapterReaderScreen.kt:@OptIn( ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class, ) @Suppress("ModifierMissing") @Composable fun SeriesChapterReaderScreen</ID>
     <ID>LongParameterList:SeriesChapterReaderViewModel.kt:SeriesChapterReaderViewModel</ID>
-    <ID>LongParameterList:SeriesListScreen.kt:@Composable private fun SeriesGrid</ID>
-    <ID>LongParameterList:SeriesListScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun SeriesOverviewContent</ID>
-    <ID>LongParameterList:SeriesListScreen.kt:@Suppress("ModifierMissing") @Composable fun SeriesListScreen</ID>
+    <ID>LongParameterList:LibraryScreen.kt:@Composable private fun SeriesGrid</ID>
+    <ID>LongParameterList:LibraryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun SeriesOverviewContent</ID>
+    <ID>LongParameterList:LibraryScreen.kt:@Suppress("ModifierMissing") @Composable fun LibraryScreen</ID>
     <ID>LongParameterList:InkyTopAppBar.kt:@Composable fun InkyTopAppBar</ID>
     <ID>LongParameterList:PreloadImages.kt:@Composable private fun PreloadImagesInternal</ID>
     <ID>LongParameterList:ProfileOverview.kt:@Suppress("ModifierMissing") @Composable fun ProfileOverviewContent</ID>
@@ -22,12 +22,12 @@
     <ID>StateParam:MainContent.kt:profileState: State&lt;ProfileState&gt;</ID>
     <ID>UnsafeCallOnNullableType:SeriesChapterReaderScreen.kt:ResourcesCompat.getDrawable( context.resources, R.mipmap.preview_cover_placeholder, null, )!!</ID>
     <ID>UnsafeCallOnNullableType:SeriesCoverCard.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
-    <ID>UnsafeCallOnNullableType:SeriesListScreen.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
+    <ID>UnsafeCallOnNullableType:LibraryScreen.kt:ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!</ID>
     <ID>UnusedPrivateFunction:LoginScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun LoginScreenPreview</ID>
     <ID>UnusedPrivateFunction:SeriesChapterListScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewSeries</ID>
     <ID>UnusedPrivateFunction:SeriesChapterReaderScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewDynamicColors @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewReadChapterScreen</ID>
     <ID>UnusedPrivateFunction:SeriesCoverCard.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @Composable private fun PreviewSeriesCoverCard</ID>
-    <ID>UnusedPrivateFunction:SeriesListScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewSeries</ID>
+    <ID>UnusedPrivateFunction:LibraryScreen.kt:@OptIn(ExperimentalCoilApi::class) @PreviewLightDark @PreviewFontScale @PreviewScreenSizes @Composable private fun PreviewSeries</ID>
     <ID>UnusedPrivateFunction:ProfileOverview.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun ProfileOverviewPreview</ID>
     <ID>UnusedPrivateFunction:RegistrationScreen.kt:@PreviewLightDark @PreviewDynamicColors @PreviewFontScale @Composable private fun RegistrationScreenPreview</ID>
   </CurrentIssues>

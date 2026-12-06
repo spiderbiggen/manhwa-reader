@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list
+package com.spiderbiggen.manga.presentation.ui.library
 
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals

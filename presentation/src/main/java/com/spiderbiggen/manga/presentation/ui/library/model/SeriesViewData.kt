@@ -1,4 +1,4 @@
-package com.spiderbiggen.manga.presentation.ui.series.list.model
+package com.spiderbiggen.manga.presentation.ui.library.model
 
 import androidx.annotation.FloatRange
 import androidx.compose.runtime.Immutable
@@ -24,4 +24,21 @@ data class SeriesViewData(
         get() =
             if (totalChapterCount == 0) 0f
             else (readChapterCount.toFloat() / totalChapterCount).fastCoerceIn(0f, 1f)
+
+    val unreadChapterCount: Int
+        get() = (totalChapterCount - readChapterCount).coerceAtLeast(0)
+
+    /** The unread count shown at the end of the progress bar, or null while the dot is enough. */
+    val unreadBadge: String?
+        get() =
+            when {
+                unreadChapterCount < MIN_BADGE_UNREAD -> null
+                unreadChapterCount > MAX_BADGE_UNREAD -> "$MAX_BADGE_UNREAD+"
+                else -> "+$unreadChapterCount"
+            }
+
+    private companion object {
+        const val MIN_BADGE_UNREAD = 2
+        const val MAX_BADGE_UNREAD = 99
+    }
 }
