@@ -1,1 +1,3 @@
 .junie/extensions.json text eol=lf
+
+.githooks/* text eol=lf
