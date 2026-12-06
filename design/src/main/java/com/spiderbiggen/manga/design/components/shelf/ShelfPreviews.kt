@@ -2,6 +2,7 @@ package com.spiderbiggen.manga.design.components.shelf
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +19,7 @@ import kotlinx.collections.immutable.persistentListOf
 @PreviewLightDark
 @Composable
 private fun ShelfPreview() {
-    val cover: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {
+    val cover: @Composable BoxScope.() -> Unit = {
         Column(Modifier.fillMaxSize().background(Color(0xFF3D2C5E))) {}
     }
     InkyTheme {
