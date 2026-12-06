@@ -1077,6 +1077,16 @@ private fun com.spiderbiggen.manga.presentation.ui.series.chapter.list.NumberDis
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
+private fun com.spiderbiggen.manga.presentation.ui.series.chapter.list.ReadNextFab(next: com.spiderbiggen.manga.presentation.ui.series.chapter.list.model.NextChapter, expanded: kotlin.Boolean, onClick: kotlin.Function1<com.spiderbiggen.manga.domain.model.id.ChapterId, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - next: STABLE (marked @Stable or @Immutable)
+    - expanded: STABLE (primitive type)
+    - onClick: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
 private fun com.spiderbiggen.manga.presentation.ui.series.chapter.list.rememberMaxTextWidth(style: androidx.compose.ui.text.TextStyle): androidx.compose.ui.unit.Dp
   skippable: false
   restartable: false
