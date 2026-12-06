@@ -43,7 +43,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.PreviewDynamicColors
 import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -331,11 +330,10 @@ private fun rememberMaxTextWidth(style: TextStyle): Dp {
 }
 
 @PreviewLightDark
-@PreviewDynamicColors
 @PreviewFontScale
 @PreviewScreenSizes
 @Composable
-private fun PreviewSeries(
+private fun PreviewChapters(
     @PreviewParameter(ChapterOverviewScreenStateProvider::class) state: SeriesChapterScreenState
 ) {
     val isRefreshing = remember { mutableStateOf(false) }
