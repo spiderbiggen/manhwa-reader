@@ -26,7 +26,7 @@
       </intent-filter>
     </activity>
 
-    <!-- WorkManager is started on demand, with the worker factory from the application. -->
+    <!-- WorkManager is initialized by Koin (workManagerFactory), so the default initializer must not run. -->
     <provider
       android:name="androidx.startup.InitializationProvider"
       android:authorities="${applicationId}.androidx-startup"

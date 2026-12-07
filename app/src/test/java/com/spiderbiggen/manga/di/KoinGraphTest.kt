@@ -2,6 +2,7 @@ package com.spiderbiggen.manga.di
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
+import androidx.work.WorkerParameters
 import com.spiderbiggen.manga.appModule
 import com.spiderbiggen.manga.data.di.dataModule
 import com.spiderbiggen.manga.presentation.di.presentationModule
@@ -24,7 +25,8 @@ class KoinGraphTest {
         module { includes(appModule, dataModule, presentationModule) }
             .verify(
                 // Provided by the framework at runtime rather than by a module definition.
-                extraTypes = listOf(Context::class, SavedStateHandle::class),
+                extraTypes =
+                    listOf(Context::class, SavedStateHandle::class, WorkerParameters::class),
                 injections =
                     injectedParameters(
                         // The navigation key is passed as a parameter when the screen is created.
