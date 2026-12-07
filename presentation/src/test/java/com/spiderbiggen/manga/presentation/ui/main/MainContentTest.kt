@@ -1,0 +1,319 @@
+package com.spiderbiggen.manga.presentation.ui.main
+
+import android.graphics.Color
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import arrow.core.left
+import arrow.core.right
+import coil3.ColorImage
+import coil3.ImageLoader
+import coil3.annotation.ExperimentalCoilApi
+import coil3.test.FakeImageLoaderEngine
+import com.spiderbiggen.manga.domain.model.AppError
+import com.spiderbiggen.manga.domain.model.auth.User
+import com.spiderbiggen.manga.domain.model.chapter.Chapter
+import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview
+import com.spiderbiggen.manga.domain.model.chapter.SurroundingChapters
+import com.spiderbiggen.manga.domain.model.home.HomeShelves
+import com.spiderbiggen.manga.domain.model.id.ChapterId
+import com.spiderbiggen.manga.domain.model.id.SeriesId
+import com.spiderbiggen.manga.domain.model.release.AppReleases
+import com.spiderbiggen.manga.domain.model.release.UpdateNotice
+import com.spiderbiggen.manga.domain.model.series.Series
+import com.spiderbiggen.manga.domain.model.series.SeriesForOverview
+import com.spiderbiggen.manga.domain.model.series.SeriesWithFavorite
+import com.spiderbiggen.manga.domain.usecase.auth.ChangePassword
+import com.spiderbiggen.manga.domain.usecase.auth.Login
+import com.spiderbiggen.manga.domain.usecase.auth.Logout
+import com.spiderbiggen.manga.domain.usecase.auth.Register
+import com.spiderbiggen.manga.domain.usecase.auth.SessionEndNotice
+import com.spiderbiggen.manga.domain.usecase.chapter.GetChapter
+import com.spiderbiggen.manga.domain.usecase.chapter.GetChapterImages
+import com.spiderbiggen.manga.domain.usecase.chapter.GetOverviewChapters
+import com.spiderbiggen.manga.domain.usecase.chapter.GetSurroundingChapters
+import com.spiderbiggen.manga.domain.usecase.favorite.IsFavoriteFlow
+import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
+import com.spiderbiggen.manga.domain.usecase.home.GetHomeShelves
+import com.spiderbiggen.manga.domain.usecase.read.SetRead
+import com.spiderbiggen.manga.domain.usecase.read.SetReadUpToChapter
+import com.spiderbiggen.manga.domain.usecase.release.AppUpdates
+import com.spiderbiggen.manga.domain.usecase.release.GetChangelog
+import com.spiderbiggen.manga.domain.usecase.remote.RemoteSync
+import com.spiderbiggen.manga.domain.usecase.remote.SyncStatus
+import com.spiderbiggen.manga.domain.usecase.remote.UpdateChaptersFromRemote
+import com.spiderbiggen.manga.domain.usecase.series.GetOverviewSeries
+import com.spiderbiggen.manga.domain.usecase.series.GetSeries
+import com.spiderbiggen.manga.domain.usecase.series.SeriesFilterSettings
+import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
+import com.spiderbiggen.manga.domain.usecase.user.GetUser
+import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
+import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
+import com.spiderbiggen.manga.presentation.di.presentationModule
+import com.spiderbiggen.manga.presentation.image.ChapterImageLoaderQualifier
+import com.spiderbiggen.manga.presentation.testing.FakeImagesRule
+import com.spiderbiggen.manga.presentation.ui.library.FakeFilterSettings
+import com.spiderbiggen.manga.presentation.ui.update.FakeAppUpdates
+import kotlin.time.Instant
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
+import org.junit.After
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
+import org.robolectric.annotation.Config
+
+private const val TIMEOUT = 5_000L
+private val time = Instant.fromEpochSeconds(0)
+
+/** Drives the whole app on fake data, to check that the destinations lead to each other. */
+@Config(qualifiers = "w411dp-h891dp")
+@RunWith(AndroidJUnit4::class)
+class MainContentTest {
+    @get:Rule val images = FakeImagesRule()
+    @get:Rule val composeTestRule = createAndroidComposeRule<ComponentActivity>()
+
+    private val user = MutableStateFlow<User?>(null)
+    private val updates = FakeAppUpdates()
+    private val sessionEnd = FakeSessionEndNotice()
+
+    @After
+    fun stopDependencyInjection() {
+        stopKoin()
+    }
+
+    @Test
+    fun `given the library when reading a series then back returns step by step`() {
+        start()
+
+        click("Library")
+        waitFor("Tower of God")
+        click("Tower of God")
+        waitFor("Start with chapter 1", useUnmergedTree = true)
+        composeTestRule
+            .onNodeWithText("Start with chapter 1", useUnmergedTree = true)
+            .performClick()
+        waitFor("Chapter Finished")
+
+        back("Chapter Finished")
+        back("Start with chapter 1")
+        composeTestRule.onNodeWithText("Tower of God").assertExists()
+        composeTestRule.onNode(hasText("Library") and hasClickAction()).assertIsSelected()
+    }
+
+    @Test
+    fun `given an update notice when the changelog is opened then back returns to the tab`() {
+        updates.state.value = UpdateNotice.Updated("1.2.0")
+        start()
+
+        click("Library")
+        waitFor("See what's new")
+        click("See what's new")
+        waitFor("Nothing to tell yet.")
+        composeTestRule.onNodeWithContentDescription("Back").performClick()
+
+        waitFor("See what's new")
+    }
+
+    @Test
+    fun `given nobody is signed in when the profile is opened then signing in is shown`() {
+        start()
+
+        composeTestRule.onNodeWithContentDescription("Profile").performClick()
+        waitFor("Welcome back")
+        composeTestRule.onNodeWithContentDescription("Back").performClick()
+
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText("Welcome back").assertDoesNotExist()
+        composeTestRule.onNode(hasText("Home") and hasClickAction()).assertIsSelected()
+    }
+
+    @Test
+    fun `given a signed in user when leaving the profile pages then they lead back to it`() {
+        user.value = User("id", "reader", "https://example.com/a.jpg", null, time, time)
+        start()
+
+        composeTestRule.onNodeWithContentDescription("Profile").performClick()
+        waitFor("Change password")
+        composeTestRule.onNodeWithText("Change password").performScrollTo().performClick()
+        waitFor("Current password")
+        composeTestRule.onNodeWithContentDescription("Back").performClick()
+        waitFor("Sign out")
+
+        composeTestRule.onNodeWithText("What's new").performScrollTo().performClick()
+        waitFor("Nothing to tell yet.")
+        composeTestRule.onNodeWithContentDescription("Back").performClick()
+        waitFor("Sign out")
+
+        composeTestRule.onNodeWithText("Sign out").performScrollTo().performClick()
+        waitFor("Welcome back")
+    }
+
+    @Test
+    fun `given the server ends the session when on home then signing in is offered`() {
+        start()
+
+        sessionEnd.isPending.value = true
+
+        waitFor("You've been signed out. Sign in again to keep syncing.")
+        click("Sign in")
+        waitFor("Your session ended. Please sign in again.")
+    }
+
+    private fun click(text: String) {
+        composeTestRule.onNodeWithText(text).performClick()
+        composeTestRule.waitForIdle()
+    }
+
+    private fun back(leaving: String) {
+        composeTestRule.runOnUiThread {
+            composeTestRule.activity.onBackPressedDispatcher.onBackPressed()
+        }
+        composeTestRule.waitUntil(TIMEOUT) {
+            composeTestRule
+                .onAllNodes(hasText(leaving), useUnmergedTree = true)
+                .fetchSemanticsNodes()
+                .isEmpty()
+        }
+    }
+
+    private fun waitFor(text: String, useUnmergedTree: Boolean = false) {
+        composeTestRule.waitUntil(TIMEOUT) {
+            composeTestRule
+                .onAllNodes(hasText(text), useUnmergedTree)
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+    }
+
+    @OptIn(ExperimentalCoilApi::class)
+    private fun start() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val loader =
+            ImageLoader.Builder(context)
+                .components {
+                    add(
+                        FakeImageLoaderEngine.Builder()
+                            .default(ColorImage(Color.GRAY, width = 100, height = 100))
+                            .build()
+                    )
+                }
+                .build()
+        val _ = startKoin {
+            androidContext(context)
+            modules(
+                presentationModule,
+                accountUseCases(),
+                appUseCases(),
+                seriesUseCases(),
+                chapterUseCases(),
+                module { single<ImageLoader>(ChapterImageLoaderQualifier) { loader } },
+            )
+        }
+        composeTestRule.setContent { MainContent() }
+        composeTestRule.waitForIdle()
+    }
+
+    private fun accountUseCases() = module {
+        single<GetUser> { GetUser { user } }
+        single<SynchronizeWithRemote> { SynchronizeWithRemote { Unit.right() } }
+        single<GetLastSynchronizationTime> { GetLastSynchronizationTime { flowOf(null) } }
+        single<Login> { Login { _, _, _ -> AppError.Auth.Unauthorized().left() } }
+        single<Register> { Register { _, _, _ -> AppError.Auth.Unauthorized().left() } }
+        single<Logout> { Logout { Unit.right().also { user.value = null } } }
+        single<UpdateAvatar> { UpdateAvatar { Unit.right() } }
+        single<ChangePassword> { ChangePassword { _, _ -> Unit.right() } }
+        single<SessionEndNotice> { sessionEnd }
+    }
+
+    private fun appUseCases() = module {
+        single<RemoteSync> { IdleRemoteSync() }
+        single<AppUpdates> { updates }
+        single<GetChangelog> {
+            GetChangelog {
+                AppReleases(latest = null, updateAvailable = false, releases = persistentListOf())
+                    .right()
+            }
+        }
+    }
+
+    private fun seriesUseCases() = module {
+        single<GetHomeShelves> { GetHomeShelves { flowOf(emptyShelves) } }
+        single<SeriesFilterSettings> { FakeFilterSettings() }
+        single<GetOverviewSeries> { GetOverviewSeries { flowOf(listOf(overview)) } }
+        single<GetSeries> { GetSeries { flowOf(SeriesWithFavorite(series, isFavorite = false)) } }
+        single<IsFavoriteFlow> { IsFavoriteFlow { flowOf(false) } }
+        single<ToggleFavorite> { ToggleFavorite { true.right() } }
+    }
+
+    private fun chapterUseCases() = module {
+        single<GetOverviewChapters> { GetOverviewChapters { flowOf(listOf(chapter)) } }
+        single<UpdateChaptersFromRemote> { UpdateChaptersFromRemote { _, _ -> Unit.right() } }
+        single<GetChapter> { GetChapter { flowOf(chapter) } }
+        single<GetChapterImages> { GetChapterImages { persistentListOf("page").right() } }
+        single<GetSurroundingChapters> { GetSurroundingChapters { SurroundingChapters().right() } }
+        single<SetRead> { SetRead { _, _ -> Unit.right() } }
+        single<SetReadUpToChapter> { SetReadUpToChapter { Unit.right() } }
+    }
+}
+
+private val series =
+    Series(
+        sources = persistentListOf("Asura"),
+        id = SeriesId("series"),
+        title = "Tower of God",
+        coverImage = "https://example.com/cover.jpg",
+        dominantColor = null,
+        description = null,
+        status = "Ongoing",
+        updatedAt = time,
+    )
+
+private val chapter =
+    ChapterForOverview(
+        Chapter(id = ChapterId("chapter"), index = 1u, title = null, updatedAt = time),
+        isRead = false,
+    )
+
+private val overview =
+    SeriesForOverview(
+        series = series,
+        isFavorite = false,
+        isRead = false,
+        lastChapterId = chapter.chapter.id,
+        readChapterCount = 0,
+        totalChapterCount = 1,
+    )
+
+private val emptyShelves =
+    HomeShelves(
+        hero = null,
+        topPicks = persistentListOf(),
+        continueReading = persistentListOf(),
+        becauseYouRead = null,
+        topRatedByGenre = persistentListOf(),
+        backFromHiatus = persistentListOf(),
+    )
+
+private class IdleRemoteSync : RemoteSync {
+    override val status: Flow<SyncStatus>
+        get() = flowOf(SyncStatus.Idle)
+
+    override fun sync() = Unit
+
+    override fun refresh() = Unit
+}
