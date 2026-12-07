@@ -35,8 +35,11 @@ import com.spiderbiggen.manga.design.components.shelf.WideCard
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.CoverImage
+import com.spiderbiggen.manga.presentation.ui.home.model.BecauseYouReadViewData
 import com.spiderbiggen.manga.presentation.ui.home.model.HomeViewData
 import com.spiderbiggen.manga.presentation.ui.home.model.PickViewData
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -67,6 +70,9 @@ private fun LazyItemScope.animated(motion: ItemMotion): Modifier =
 @Composable
 internal fun HomeShelves(
     state: HomeViewData,
+    updateNotice: UpdateNoticeViewData?,
+    onDismissUpdate: () -> Unit,
+    onChangelogClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
     contentPadding: PaddingValues,
 ) {
@@ -76,6 +82,16 @@ internal fun HomeShelves(
         contentPadding = contentPadding + PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
+        if (updateNotice != null) {
+            item(key = "update-notice") {
+                UpdateNoticeCard(
+                    notice = updateNotice,
+                    onDismiss = onDismissUpdate,
+                    onShowChangelog = onChangelogClick,
+                    modifier = animated(motion).padding(horizontal = 16.dp),
+                )
+            }
+        }
         state.hero?.let { hero ->
             item(key = "hero") { Hero(hero, onSeriesClick, animated(motion)) }
         }
@@ -89,26 +105,7 @@ internal fun HomeShelves(
         }
         state.becauseYouRead?.let { shelf ->
             item(key = "because-you-read") {
-                Shelf(
-                    title = stringResource(R.string.home_because_you_read, shelf.sourceTitle),
-                    modifier = animated(motion),
-                ) {
-                    LazyRow(
-                        contentPadding = ShelfPadding,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        items(shelf.series, key = { it.id.value }) { series ->
-                            CoverCard(
-                                cover = { CoverImage(series.coverImage, null) },
-                                title = series.title,
-                                subtitle = series.rating?.let { ratingText(it) },
-                                onClick = { onSeriesClick(series.id) },
-                                modifier = animated(motion),
-                                width = ShelfCoverWidth,
-                            )
-                        }
-                    }
-                }
+                BecauseYouRead(shelf, onSeriesClick, motion, animated(motion))
             }
         }
         if (state.topRatedByGenre.isNotEmpty()) {
@@ -119,6 +116,35 @@ internal fun HomeShelves(
         if (state.backFromHiatus.isNotEmpty()) {
             item(key = "back-from-hiatus") {
                 BackFromHiatus(state, onSeriesClick, motion, animated(motion))
+            }
+        }
+    }
+}
+
+@Composable
+private fun BecauseYouRead(
+    shelf: BecauseYouReadViewData,
+    onSeriesClick: (SeriesId) -> Unit,
+    motion: ItemMotion,
+    modifier: Modifier = Modifier,
+) {
+    Shelf(
+        title = stringResource(R.string.home_because_you_read, shelf.sourceTitle),
+        modifier = modifier,
+    ) {
+        LazyRow(
+            contentPadding = ShelfPadding,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            items(shelf.series, key = { it.id.value }) { series ->
+                CoverCard(
+                    cover = { CoverImage(series.coverImage, null) },
+                    title = series.title,
+                    subtitle = series.rating?.let { ratingText(it) },
+                    onClick = { onSeriesClick(series.id) },
+                    modifier = animated(motion),
+                    width = ShelfCoverWidth,
+                )
             }
         }
     }

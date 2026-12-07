@@ -32,6 +32,7 @@ fun EntryProviderScope<NavKey>.series(
         profileState = profileState,
         onProfileClick = { backStack.navigateToProfile(profileState.value) },
         onSeriesClick = backStack::navigateToSeriesChapterList,
+        onChangelogClick = backStack::navigateToChangelog,
     )
     seriesListDestination(
         snackbarHostState = snackbarHostState,
