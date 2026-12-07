@@ -12,6 +12,7 @@ import com.spiderbiggen.manga.presentation.ui.changelog.navigation.changelogDest
 import com.spiderbiggen.manga.presentation.ui.changelog.navigation.navigateToChangelog
 import com.spiderbiggen.manga.presentation.ui.home.navigation.homeDestination
 import com.spiderbiggen.manga.presentation.ui.library.navigation.seriesListDestination
+import com.spiderbiggen.manga.presentation.ui.main.TabEntryMetadata
 import com.spiderbiggen.manga.presentation.ui.profile.navigation.navigateToProfile
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.series.chapter.list.navigation.SeriesChapterListRoute
@@ -33,6 +34,7 @@ fun EntryProviderScope<NavKey>.series(
         onProfileClick = { backStack.navigateToProfile(profileState.value) },
         onSeriesClick = backStack::navigateToSeriesChapterList,
         onChangelogClick = backStack::navigateToChangelog,
+        metadata = TabEntryMetadata,
     )
     seriesListDestination(
         snackbarHostState = snackbarHostState,
@@ -40,6 +42,7 @@ fun EntryProviderScope<NavKey>.series(
         onProfileClick = { backStack.navigateToProfile(profileState.value) },
         onSeriesClick = backStack::navigateToSeriesChapterList,
         onChangelogClick = backStack::navigateToChangelog,
+        metadata = TabEntryMetadata,
     )
     changelogDestination(onBackClick = { backStack.popUpToInclusive<ChangelogRoute>() })
     seriesChapterListDestination(

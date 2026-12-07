@@ -21,8 +21,9 @@ fun EntryProviderScope<NavKey>.homeDestination(
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
     onChangelogClick: () -> Unit,
+    metadata: Map<String, Any> = emptyMap(),
 ) {
-    entry<HomeRoute> {
+    entry<HomeRoute>(metadata = metadata) {
         val updateViewModel: UpdateNoticeViewModel = koinViewModel()
         val updateNotice by updateViewModel.notice.collectAsStateWithLifecycle()
         HomeScreen(

@@ -21,8 +21,9 @@ fun EntryProviderScope<NavKey>.seriesListDestination(
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
     onChangelogClick: () -> Unit,
+    metadata: Map<String, Any> = emptyMap(),
 ) {
-    entry<LibraryRoute> {
+    entry<LibraryRoute>(metadata = metadata) {
         val updateViewModel: UpdateNoticeViewModel = koinViewModel()
         val updateNotice by updateViewModel.notice.collectAsStateWithLifecycle()
         LibraryScreen(

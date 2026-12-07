@@ -1,7 +1,12 @@
 package com.spiderbiggen.manga.presentation.ui.main
 
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
@@ -27,9 +32,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
 import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.presentation.framework.adapter.StatusBarProtection
@@ -74,7 +81,8 @@ private fun AppNavHost(snackbarHostState: SnackbarHostState, profileState: State
     val backStack = rememberNavBackStack(HomeRoute)
     val sessionEndViewModel: SessionEndViewModel = koinViewModel()
     SessionEndEffect(sessionEndViewModel.ended, backStack, snackbarHostState)
-    val animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    val slideSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val floatAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val currentTab = backStack.lastOrNull()?.mainTab()
     // The bar slides away on the other screens, so remember which tab it showed last.
@@ -99,17 +107,10 @@ private fun AppNavHost(snackbarHostState: SnackbarHostState, profileState: State
                     rememberViewModelStoreNavEntryDecorator(),
                 ),
             backStack = backStack,
-            transitionSpec = {
-                slideInHorizontally(animationSpec) { it } togetherWith
-                    slideOutHorizontally(animationSpec)
-            },
-            popTransitionSpec = {
-                slideInHorizontally(animationSpec) togetherWith
-                    slideOutHorizontally(animationSpec) { it }
-            },
+            transitionSpec = { navTransition(slideSpec, fadeSpec, forward = true) },
+            popTransitionSpec = { navTransition(slideSpec, fadeSpec, forward = false) },
             predictivePopTransitionSpec = { _ ->
-                slideInHorizontally(animationSpec) togetherWith
-                    slideOutHorizontally(animationSpec) { it }
+                navTransition(slideSpec, fadeSpec, forward = false)
             },
             entryProvider =
                 entryProvider {
@@ -133,3 +134,19 @@ private fun AppNavHost(snackbarHostState: SnackbarHostState, profileState: State
         }
     }
 }
+
+/** Switching between tabs does not move the screens, so the top bars do not slide either. */
+private fun AnimatedContentTransitionScope<Scene<NavKey>>.isTabSwitch(): Boolean =
+    initialState.isTab() && targetState.isTab()
+
+private fun AnimatedContentTransitionScope<Scene<NavKey>>.navTransition(
+    slideSpec: FiniteAnimationSpec<IntOffset>,
+    fadeSpec: FiniteAnimationSpec<Float>,
+    forward: Boolean,
+): ContentTransform =
+    when {
+        isTabSwitch() -> fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
+        forward ->
+            slideInHorizontally(slideSpec) { it } togetherWith slideOutHorizontally(slideSpec)
+        else -> slideInHorizontally(slideSpec) togetherWith slideOutHorizontally(slideSpec) { it }
+    }
