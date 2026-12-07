@@ -144,7 +144,7 @@ fun Badge(text: String, modifier: Modifier = Modifier) {
     }
 }
 
-private const val COVER_ASPECT_RATIO = 2f / 3f
+internal const val COVER_ASPECT_RATIO = 2f / 3f
 private const val TITLE_LINES = 2
 private const val TRACK_ALPHA = 0.5f
 private const val RANK_SHADOW_ALPHA = 0.8f
