@@ -25,6 +25,12 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        unitTests {
+            // Compose tests under Robolectric need the merged resources for stringResource.
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 kotlin {
@@ -102,6 +108,10 @@ dependencies {
 
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.kotlinX.coroutines.test)
+    testImplementation(platform(libs.androidX.compose.bom))
+    testImplementation(libs.androidX.compose.uiTestJunit4)
     androidTestImplementation(libs.androidX.test.ext.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(platform(libs.androidX.compose.bom))
