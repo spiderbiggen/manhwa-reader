@@ -36,8 +36,10 @@ spotless-plugin-gradle = "8.12.0"
 stability-analyser = "0.15.0"
 sonarqube = "7.6.0.18749"
 kover = "0.9.11"
+robolectric = "4.18.1"
 
 [libraries]
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidX-test-core = { group = "androidx.test", name = "core", version.ref = "androidx-test-core" }
 androidX-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }

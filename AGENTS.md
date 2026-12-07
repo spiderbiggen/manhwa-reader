@@ -1,6 +1,6 @@
 # Manhwa Reader - Development Guidelines
 
-Last verified against the repository on 2026-08-16. Treat the checked-in Gradle files and version catalog as the source of truth when these guidelines and the code diverge.
+Last verified against the repository on 2026-12-07. Treat the checked-in Gradle files and version catalog as the source of truth when these guidelines and the code diverge.
 
 ## Project Overview
 This is a multi-module Android application for reading manga/manhwa built with modern Android development practices. The project follows Clean Architecture principles with separate modules for domain logic, data access, presentation, and the main application.
@@ -17,20 +17,20 @@ This is a multi-module Android application for reading manga/manhwa built with m
 ### Build Requirements
 - **Android API**: Min SDK 26, target SDK 37, compile SDK API 37.2
 - **Java Version**: Java 21 via the Kotlin JVM toolchain
-- **Kotlin**: 2.4.10 with the Compose compiler plugin
-- **Android Gradle Plugin**: 9.3.1
+- **Kotlin**: 2.5.0 with the Compose compiler plugin
+- **Android Gradle Plugin**: 9.5.3
 
 ### Key Dependencies
-- **Jetpack Compose**: BOM 2026.08.00 for UI
+- **Jetpack Compose**: BOM 2026.12.00 for UI
 - **Koin**: 4.2.2 for dependency injection
-- **Coil**: BOM 3.5.0 for image loading
-- **room3**: 2.8.4 for the local database
-- **Ktor**: 3.5.2 for HTTP networking; Retrofit is not used
+- **Coil**: BOM 3.6.3 for image loading
+- **room3**: 3.0.3 for the local database
+- **Ktor**: 3.6.2 for HTTP networking; Retrofit is not used
 - **Coroutines**: 1.11.0 for asynchronous programming
-- **KotlinX Serialization**: 1.11.0 for JSON handling
-- **KotlinX Collections Immutable**: 0.5.1 for immutable data structures
-- **Arrow**: 2.2.3 for typed error handling and functional utilities
-- **Navigation 3**: Navigation 3 core `1.1.6` with Lifecycle ViewModel Navigation 3 `2.11.0`
+- **KotlinX Serialization**: 1.13.0 for JSON handling
+- **KotlinX Collections Immutable**: 0.5.2 for immutable data structures
+- **Arrow**: 2.3.0.1 for typed error handling and functional utilities
+- **Navigation 3**: Navigation 3 core `1.3.0-alpha06` with Lifecycle ViewModel Navigation 3 `2.11.1`
 
 ### Build Variants
 - **debug**: Development build with `.debug` application ID and `-debug` version suffix
@@ -75,11 +75,18 @@ src/androidTest/java/com/spiderbiggen/manga/[module]/[package]/  # For Android t
 
 # Run tests for specific module
 ./gradlew :domain:test
-./gradlew :app:connectedAndroidTest
+./gradlew :presentation:test
+./gradlew :app:connectedAndroidTest   # emulator only, not run in CI
 
 # Run a specific test class
 ./gradlew :presentation:test --tests "com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewDataTest"
 ```
+
+### Compose UI Tests
+- Write Compose UI tests in the host `src/test` source set of `presentation` with Robolectric (`@RunWith(AndroidJUnit4::class)` and `createComposeRule()`), so they run in `./gradlew test` and CI, and Kover counts them towards the Sonar coverage gate.
+- Test the stateless screen overloads (state in, callbacks out) wrapped in `InkyTheme`, for example `presentation/src/test/java/com/spiderbiggen/manga/presentation/ui/home/HomeScreenTest.kt`.
+- Assert on nodes, semantics and callbacks, not on screenshots.
+- `src/androidTest` is for checks that need a real device or emulator; CI has no emulator, so those tests do not run there and do not count towards coverage.
 
 ### Test Example
 The project includes a representative unit test in the presentation module:
@@ -195,7 +202,7 @@ value class SeriesId(val value: String)
 CI runs these checks for every pull request; see `.github/workflows/ci_check.yaml`. If the stability check fails because of an intentional change, such as a new composable, run `./gradlew stabilityDump`, review the diff of the `.stability` files, and commit it.
 
 ### Coverage
-- Kover `0.9.9` is the project coverage engine; `./gradlew coverage` runs host unit tests and generates the aggregate XML and HTML reports.
+- Kover `0.9.11` is the project coverage engine; `./gradlew coverage` runs host unit tests and generates the aggregate XML and HTML reports.
 - Reports are written to `build/reports/coverage/coverage.xml` and `build/reports/coverage/html/index.html`.
 - Generated classes and Compose previews are excluded, together with the narrow `presentation/framework/adapter` Sonar boundary for passive Compose or Android system integrations.
 - `com.spiderbiggen.manga.presentation.coverage.CoverageExcluded` is an explicit reviewed marker for adapter declarations only; never mark ViewModels, state mapping, repositories, domain logic, or behavioral UI code, and extract and test pure decisions before excluding a wrapper.
