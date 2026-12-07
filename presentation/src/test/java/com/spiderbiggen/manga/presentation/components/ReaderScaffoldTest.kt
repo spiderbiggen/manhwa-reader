@@ -29,13 +29,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
+@Config(qualifiers = "w411dp-h891dp")
 @RunWith(AndroidJUnit4::class)
 class ReaderScaffoldTest {
     @get:Rule val composeTestRule = createComposeRule()
 
     @Test
-    fun givenAListAtTheFirstItemWhenScaffoldIsShownThenBarsAndContentPaddingAreVisible() {
+    fun `given a list at the first item when shown then the bars and content padding are visible`() {
         setContent()
         composeTestRule.waitForIdle()
 
@@ -53,7 +55,7 @@ class ReaderScaffoldTest {
     }
 
     @Test
-    fun givenTheListIsAtTheStartWhenItScrollsAwayThenBarsAreHidden() {
+    fun `given the list is at the start when it scrolls away then the bars are hidden`() {
         setContent()
 
         composeTestRule.onNodeWithTag(LIST_TAG, useUnmergedTree = true).performTouchInput {
@@ -64,7 +66,7 @@ class ReaderScaffoldTest {
     }
 
     @Test
-    fun givenTheListScrolledAwayWhenItReachesTheFinalItemThenBarsAreShown() {
+    fun `given the list scrolled away when it reaches the final item then the bars are shown`() {
         setContent()
 
         composeTestRule.onNodeWithTag(LIST_TAG, useUnmergedTree = true).performTouchInput {
@@ -80,7 +82,7 @@ class ReaderScaffoldTest {
     }
 
     @Test
-    fun givenTheListIsAwayFromAnEdgeWhenScaffoldIsTappedThenBarsToggle() {
+    fun `given the list is away from an edge when tapped then the bars toggle`() {
         setContent()
 
         composeTestRule.onNodeWithTag(LIST_TAG, useUnmergedTree = true).performTouchInput {
@@ -96,7 +98,7 @@ class ReaderScaffoldTest {
     }
 
     @Test
-    fun givenTheListIsAtAnEdgeWhenScaffoldIsTappedThenBarsRemainVisible() {
+    fun `given the list is at an edge when tapped then the bars stay visible`() {
         setContent()
 
         composeTestRule.onNodeWithTag(SCAFFOLD_TAG, useUnmergedTree = true).performClick()
@@ -106,7 +108,7 @@ class ReaderScaffoldTest {
     }
 
     @Test
-    fun givenASnackbarHostWhenBarsAreVisibleThenSnackbarIsAboveTheBottomBar() {
+    fun `given a snackbar host when the bars are visible then it sits above the bottom bar`() {
         setContent()
 
         val snackbarBottom =
