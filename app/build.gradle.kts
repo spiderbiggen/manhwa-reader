@@ -26,8 +26,8 @@ android {
     defaultConfig {
         applicationId = "com.spiderbiggen.manga"
         targetSdk = 37
-        versionCode = 94
-        versionName = "1.36.0"
+        versionCode = 95
+        versionName = "1.37.0"
     }
 
     signingConfigs {
