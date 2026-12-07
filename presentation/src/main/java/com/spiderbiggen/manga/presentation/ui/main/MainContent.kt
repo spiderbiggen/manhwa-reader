@@ -5,12 +5,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -144,10 +139,4 @@ private fun AnimatedContentTransitionScope<Scene<NavKey>>.navTransition(
     fadeSpec: FiniteAnimationSpec<Float>,
     forward: Boolean,
 ): ContentTransform =
-    when (navTransitionKind(isTabSwitch(), forward)) {
-        NavTransitionKind.Fade -> fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
-        NavTransitionKind.SlideForward ->
-            slideInHorizontally(slideSpec) { it } togetherWith slideOutHorizontally(slideSpec)
-        NavTransitionKind.SlideBack ->
-            slideInHorizontally(slideSpec) togetherWith slideOutHorizontally(slideSpec) { it }
-    }
+    navTransitionKind(isTabSwitch(), forward).toContentTransform(slideSpec, fadeSpec)

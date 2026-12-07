@@ -1,5 +1,13 @@
 package com.spiderbiggen.manga.presentation.ui.main
 
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.unit.IntOffset
 import androidx.navigation3.scene.Scene
 
 private const val TAB_METADATA_KEY = "main-tab"
@@ -24,6 +32,18 @@ internal fun navTransitionKind(tabSwitch: Boolean, forward: Boolean): NavTransit
         tabSwitch -> NavTransitionKind.Fade
         forward -> NavTransitionKind.SlideForward
         else -> NavTransitionKind.SlideBack
+    }
+
+internal fun NavTransitionKind.toContentTransform(
+    slideSpec: FiniteAnimationSpec<IntOffset>,
+    fadeSpec: FiniteAnimationSpec<Float>,
+): ContentTransform =
+    when (this) {
+        NavTransitionKind.Fade -> fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
+        NavTransitionKind.SlideForward ->
+            slideInHorizontally(slideSpec) { it } togetherWith slideOutHorizontally(slideSpec)
+        NavTransitionKind.SlideBack ->
+            slideInHorizontally(slideSpec) togetherWith slideOutHorizontally(slideSpec) { it }
     }
 
 /** The tabs of the app: [Home] and [Library]. */
