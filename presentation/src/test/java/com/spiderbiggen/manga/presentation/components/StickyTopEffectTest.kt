@@ -31,7 +31,7 @@ class StickyTopEffectTest {
     private val listState = LazyListState()
 
     @Test
-    fun givenAListAtTheTopWhenAnItemIsAddedAtTheStartThenItIsShown() {
+    fun `given a list at the top when an item is added at the start then it is shown`() {
         setContent()
 
         addItemAtTheStart()
@@ -41,7 +41,7 @@ class StickyTopEffectTest {
     }
 
     @Test
-    fun givenAScrolledListWhenAnItemIsAddedAtTheStartThenItKeepsItsPlace() {
+    fun `given a scrolled list when an item is added at the start then it keeps its place`() {
         setContent()
         composeTestRule.onNodeWithTag(LIST_TAG).performTouchInput { swipeUp() }
         composeTestRule.waitForIdle()
@@ -55,9 +55,12 @@ class StickyTopEffectTest {
 
     private fun setContent() {
         composeTestRule.setContent {
-            StickyTopEffect(items.value, listState)
+            // Read the state here, as the screens do: they hand the list a new value. A list that
+            // reads the state itself can be measured again before the effect runs on the JVM.
+            val current = items.value
+            StickyTopEffect(current, listState)
             LazyColumn(Modifier.height(240.dp).testTag(LIST_TAG), state = listState) {
-                items(items.value, key = { it }) { Text(it, Modifier.height(48.dp)) }
+                items(current, key = { it }) { Text(it, Modifier.height(48.dp)) }
             }
         }
         composeTestRule.waitForIdle()
