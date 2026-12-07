@@ -87,7 +87,7 @@ fun HeroCard(
     }
 }
 
-private const val HERO_HEIGHT = 400
+internal const val HERO_HEIGHT = 400
 private const val SCRIM_START = 0.28f
 private const val SCRIM_MIDDLE_ALPHA = 0.55f
 private const val SCRIM_END_ALPHA = 0.88f

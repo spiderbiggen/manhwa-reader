@@ -198,6 +198,14 @@ public fun com.spiderbiggen.manga.design.components.shelf.CoverCard(cover: @[Com
     - subtitleColor: STABLE (marked @Stable or @Immutable)
 
 @Composable
+public fun com.spiderbiggen.manga.design.components.shelf.CoverCardSkeleton(width: androidx.compose.ui.unit.Dp, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - width: STABLE (marked @Stable or @Immutable)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
 private fun com.spiderbiggen.manga.design.components.shelf.CoverOverlays(badge: kotlin.String?, progress: kotlin.Float?, rank: kotlin.Int?): kotlin.Unit
   skippable: true
   restartable: true
@@ -205,6 +213,14 @@ private fun com.spiderbiggen.manga.design.components.shelf.CoverOverlays(badge: 
     - badge: STABLE (class with no mutable properties)
     - progress: STABLE (class with no mutable properties)
     - rank: STABLE (class with no mutable properties)
+
+@Composable
+public fun com.spiderbiggen.manga.design.components.shelf.CoverShelfSkeleton(coverWidth: androidx.compose.ui.unit.Dp, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - coverWidth: STABLE (marked @Stable or @Immutable)
+    - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
 public fun com.spiderbiggen.manga.design.components.shelf.GenreChips(genres: kotlinx.collections.immutable.ImmutableList<kotlin.String>, selected: kotlin.String?, onSelect: kotlin.Function1<kotlin.String, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
@@ -230,6 +246,20 @@ public fun com.spiderbiggen.manga.design.components.shelf.HeroCard(cover: @[Comp
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
+public fun com.spiderbiggen.manga.design.components.shelf.HeroCardSkeleton(modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+public fun com.spiderbiggen.manga.design.components.shelf.HomeSkeleton(modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
 public fun com.spiderbiggen.manga.design.components.shelf.ShelfHeader(title: kotlin.String, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true
@@ -248,6 +278,20 @@ public fun com.spiderbiggen.manga.design.components.shelf.WideCard(cover: @[Comp
     - details: STABLE (known stable type)
     - onClick: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+public fun com.spiderbiggen.manga.design.components.skeleton.SkeletonBlock(modifier: androidx.compose.ui.Modifier, shape: androidx.compose.ui.graphics.Shape): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - modifier: STABLE (marked @Stable or @Immutable)
+    - shape: STABLE (marked @Stable or @Immutable)
+
+@Composable
+public fun com.spiderbiggen.manga.design.components.skeleton.shimmer(): androidx.compose.ui.Modifier
+  skippable: false
+  restartable: false
+  params:
 
 @Composable
 public fun com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar(title: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, navigationIcon: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>, actions: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.RowScope, kotlin.Unit>, expandedHeight: androidx.compose.ui.unit.Dp, windowInsets: androidx.compose.foundation.layout.WindowInsets, colors: androidx.compose.material3.TopAppBarColors, scrollBehavior: androidx.compose.material3.TopAppBarScrollBehavior?, contentPadding: androidx.compose.foundation.layout.PaddingValues): kotlin.Unit
