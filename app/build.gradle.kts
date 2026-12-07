@@ -99,6 +99,9 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.navigation3)
 
+    // WorkManager
+    implementation(libs.androidX.work.runtime)
+
     // Viewmodel
     implementation(libs.androidX.lifecycle.viewmodel.compose)
 

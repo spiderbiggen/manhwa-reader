@@ -58,6 +58,9 @@ dependencies {
     implementation(libs.androidX.room3.runtime)
     ksp(libs.androidX.room3.compiler)
 
+    // WorkManager
+    implementation(libs.androidX.work.runtime)
+
     // Datastore
     implementation(libs.androidX.datastore.preferences)
 
