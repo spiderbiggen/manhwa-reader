@@ -46,6 +46,7 @@ dependencies {
     // Koin
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)
+    implementation(libs.koin.androidx.workmanager)
 
     // Kotlin
     implementation(libs.kotlin.stdlib)
@@ -57,6 +58,9 @@ dependencies {
     // room3
     implementation(libs.androidX.room3.runtime)
     ksp(libs.androidX.room3.compiler)
+
+    // WorkManager
+    implementation(libs.androidX.work.runtime)
 
     // Datastore
     implementation(libs.androidX.datastore.preferences)

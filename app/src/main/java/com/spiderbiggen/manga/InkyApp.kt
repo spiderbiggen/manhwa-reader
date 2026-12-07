@@ -8,6 +8,7 @@ import com.spiderbiggen.manga.data.di.dataModule
 import com.spiderbiggen.manga.presentation.di.presentationModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
+import org.koin.androidx.workmanager.koin.workManagerFactory
 import org.koin.core.context.startKoin
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -20,6 +21,7 @@ class InkyApp : Application() {
         startKoin {
             androidLogger()
             androidContext(this@InkyApp)
+            workManagerFactory()
             modules(dataModule, presentationModule, appModule)
         }
     }

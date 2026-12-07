@@ -24,7 +24,10 @@ class UpdateStateFromRemoteImpl(
     private val synchronizeWithRemote: SynchronizeWithRemote,
 ) : UpdateStateFromRemote {
 
-    override suspend fun invoke(skipCache: Boolean): Either<AppError, Unit> = either {
+    override suspend fun invoke(
+        skipCache: Boolean,
+        onCoreSynced: suspend () -> Unit,
+    ): Either<AppError, Unit> = either {
         // First, so that moved favorites get their chapters below. A failure is reported once
         // everything else has had its turn.
         val migration = migrateLegacyState()
@@ -34,6 +37,7 @@ class UpdateStateFromRemoteImpl(
             { updateSeriesFromRemote(skipCache).bind() },
         ) { _, _ ->
         }
+        onCoreSynced()
 
         val outOfDateSeries = seriesRepository.getSeriesForUpdate().bind()
 

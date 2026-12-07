@@ -55,6 +55,11 @@ fun MainContent() {
         }
     }
 
+    val syncFailureViewModel: SyncFailureViewModel = koinViewModel()
+    LaunchedEffect(syncFailureViewModel, snackbarHostState) {
+        syncFailureViewModel.failures.collect { snackbarHostState.showSnackbar(it) }
+    }
+
     InkyTheme {
         AppNavHost(
             snackbarHostState = snackbarHostState,

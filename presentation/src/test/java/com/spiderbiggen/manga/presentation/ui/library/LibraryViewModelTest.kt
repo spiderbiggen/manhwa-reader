@@ -10,7 +10,8 @@ import com.spiderbiggen.manga.domain.model.series.Series
 import com.spiderbiggen.manga.domain.model.series.SeriesFilter
 import com.spiderbiggen.manga.domain.model.series.SeriesForOverview
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
-import com.spiderbiggen.manga.domain.usecase.remote.UpdateStateFromRemote
+import com.spiderbiggen.manga.domain.usecase.remote.RemoteSync
+import com.spiderbiggen.manga.domain.usecase.remote.SyncStatus
 import com.spiderbiggen.manga.domain.usecase.series.GetOverviewSeries
 import com.spiderbiggen.manga.domain.usecase.series.SeriesFilterSettings
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenState
@@ -21,6 +22,7 @@ import kotlin.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -137,21 +139,26 @@ class LibraryViewModelTest {
         }
 
     @Test
-    fun `when refresh action is dispatched then remote update skips cache`() {
-        val completed = CountDownLatch(1)
-        var skipCache = false
-        val viewModel =
-            viewModel(
-                onRefresh = { value ->
-                    skipCache = value
-                    completed.countDown()
-                }
-            )
+    fun `when refresh action is dispatched then the sync is refreshed`() {
+        val sync = FakeRemoteSync()
 
-        viewModel.onAction(LibraryAction.Refresh)
+        viewModel(sync = sync).onAction(LibraryAction.Refresh)
 
-        assertTrue(completed.await(5, TimeUnit.SECONDS))
-        assertTrue(skipCache)
+        assertEquals(1, sync.refreshes)
+    }
+
+    @Test
+    fun `given a running sync when observed then the library is refreshing`() = runBlocking {
+        val sync = FakeRemoteSync()
+        val viewModel = viewModel(sync = sync)
+        val refreshing =
+            async(start = CoroutineStart.UNDISPATCHED) {
+                viewModel.isRefreshing.first { it }
+            }
+
+        sync.state.value = SyncStatus.Syncing(coreSynced = false)
+
+        assertTrue(withTimeout(5_000) { refreshing.await() })
     }
 
     @Test
@@ -177,7 +184,7 @@ class LibraryViewModelTest {
         filters: SeriesFilterSettings = FakeFilterSettings(),
         series: List<SeriesForOverview> = emptyList(),
         onFavoriteClicked: (SeriesId) -> Unit = {},
-        onRefresh: (Boolean) -> Unit = {},
+        sync: RemoteSync = FakeRemoteSync(),
     ) =
         LibraryViewModel(
             getOverviewSeries = GetOverviewSeries { flowOf(series) },
@@ -187,11 +194,7 @@ class LibraryViewModelTest {
                     onFavoriteClicked(id)
                     false.right()
                 },
-            updateStateFromRemote =
-                UpdateStateFromRemote { skipCache ->
-                    onRefresh(skipCache)
-                    Unit.right()
-                },
+            remoteSync = sync,
             formatAppError = FormatAppError(),
             filterSettings = filters,
         )
@@ -238,5 +241,20 @@ private class FakeFilterSettings(
         }
         active.value = filters
         return Unit.right()
+    }
+}
+
+private class FakeRemoteSync : RemoteSync {
+    val state = MutableStateFlow<SyncStatus>(SyncStatus.Idle)
+    var refreshes = 0
+        private set
+
+    override val status: Flow<SyncStatus>
+        get() = state
+
+    override fun sync() = Unit
+
+    override fun refresh() {
+        refreshes++
     }
 }

@@ -229,13 +229,33 @@ class SeriesUpdateTest {
             favoriteDao.insert(listOf(SeriesFavoriteEntity(series, true)))
             seriesDao.outOfDate = listOf(series, SeriesId("other"))
 
-            assertEquals(Either.Right(Unit), updateState(FakeLegacyStateDao())(skipCache = false))
+            assertEquals(
+                Either.Right(Unit),
+                updateState(FakeLegacyStateDao())(skipCache = false, onCoreSynced = {}),
+            )
 
             assertEquals(
                 listOf("/api/v2/series", "/api/v2/series/series/chapters"),
                 requests.map { it.url.encodedPath },
             )
             assertEquals(2, chapterDao.rows.size)
+        }
+
+    @Test
+    fun `given an out of date favorite when updating the state then the core is reported before its chapters`() =
+        runBlocking {
+            favoriteDao.insert(listOf(SeriesFavoriteEntity(series, true)))
+            seriesDao.outOfDate = listOf(series)
+            var requestsAtCore: List<String>? = null
+
+            val result =
+                updateState(FakeLegacyStateDao())(
+                    skipCache = false,
+                    onCoreSynced = { requestsAtCore = requests.map { it.url.encodedPath } },
+                )
+
+            assertEquals(Either.Right(Unit), result)
+            assertEquals(listOf("/api/v2/series"), requestsAtCore)
         }
 
     @Test
@@ -254,7 +274,7 @@ class SeriesUpdateTest {
                         )
                 )
 
-            assertTrue(updateState(legacy)(skipCache = false).isLeft())
+            assertTrue(updateState(legacy)(skipCache = false, onCoreSynced = {}).isLeft())
 
             assertEquals(1, synchronizations)
             assertEquals(1, seriesDao.rows.size)
