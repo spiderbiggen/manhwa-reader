@@ -144,9 +144,10 @@ private fun AnimatedContentTransitionScope<Scene<NavKey>>.navTransition(
     fadeSpec: FiniteAnimationSpec<Float>,
     forward: Boolean,
 ): ContentTransform =
-    when {
-        isTabSwitch() -> fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
-        forward ->
+    when (navTransitionKind(isTabSwitch(), forward)) {
+        NavTransitionKind.Fade -> fadeIn(fadeSpec) togetherWith fadeOut(fadeSpec)
+        NavTransitionKind.SlideForward ->
             slideInHorizontally(slideSpec) { it } togetherWith slideOutHorizontally(slideSpec)
-        else -> slideInHorizontally(slideSpec) togetherWith slideOutHorizontally(slideSpec) { it }
+        NavTransitionKind.SlideBack ->
+            slideInHorizontally(slideSpec) togetherWith slideOutHorizontally(slideSpec) { it }
     }
