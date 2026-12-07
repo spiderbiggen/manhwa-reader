@@ -22,7 +22,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,9 +64,6 @@ fun HomeScreen(
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
 ) {
-    LaunchedEffect(viewModel, snackbarHostState) {
-        viewModel.snackbarFlow.collect { snackbarHostState.showSnackbar(it) }
-    }
     val state by viewModel.state.collectAsStateWithLifecycle()
     HomeScreen(
         state = state,
