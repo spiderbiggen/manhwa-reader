@@ -88,5 +88,8 @@
     <string name="home_reason_more_like">More like %1$s</string>
     <string name="home_chapter">Chapter %1$d</string>
     <string name="home_latest_chapter">Chapter %1$s out</string>
+    <string name="home_loading">Loading your shelves</string>
+    <string name="home_error">Could not load your shelves</string>
+    <string name="home_retry">Try again</string>
     <string name="home_empty">Nothing here yet. Browse the library to find something to read.</string>
 </resources>
