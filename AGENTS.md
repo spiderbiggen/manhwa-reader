@@ -83,9 +83,10 @@ src/androidTest/java/com/spiderbiggen/manga/[module]/[package]/  # For Android t
 ```
 
 ### Compose UI Tests
-- Write Compose UI tests in the host `src/test` source set of `presentation` with Robolectric (`@RunWith(AndroidJUnit4::class)` and `createComposeRule()`), so they run in `./gradlew test` and CI, and Kover counts them towards the Sonar coverage gate.
+- Write Compose UI tests in the host `src/test` source set of `presentation` or `design` with Robolectric (`@RunWith(AndroidJUnit4::class)` and `createComposeRule()`), so they run in `./gradlew test` and CI, and Kover counts them towards the Sonar coverage gate.
 - Test the stateless screen overloads (state in, callbacks out) wrapped in `InkyTheme`, for example `presentation/src/test/java/com/spiderbiggen/manga/presentation/ui/home/HomeScreenTest.kt`.
-- Assert on nodes, semantics and callbacks, not on screenshots.
+- Assert on nodes, semantics and callbacks, not on screenshots. For custom drawing, assert single pixels with `@GraphicsMode(GraphicsMode.Mode.NATIVE)`.
+- Add `FakeImagesRule` to tests of screens that load images, so they stay off the network.
 - `src/androidTest` is for checks that need a real device or emulator; CI has no emulator, so those tests do not run there and do not count towards coverage.
 
 ### Test Example
