@@ -41,6 +41,7 @@ import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.ProfileIcon
 import com.spiderbiggen.manga.presentation.ui.home.model.HomeScreenState
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
 
 // The drop is narrower than its square icon. This keeps its edge close to the start of the bar.
 private val LogoOffset = (-4).dp
@@ -52,6 +53,9 @@ fun HomeScreen(
     profileState: ProfileState,
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
+    updateNotice: UpdateNoticeViewData? = null,
+    onDismissUpdate: () -> Unit = {},
+    onChangelogClick: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     HomeScreen(
@@ -61,6 +65,9 @@ fun HomeScreen(
         onProfileClick = onProfileClick,
         onSeriesClick = onSeriesClick,
         onRetry = viewModel::onRetry,
+        updateNotice = updateNotice,
+        onDismissUpdate = onDismissUpdate,
+        onChangelogClick = onChangelogClick,
     )
 }
 
@@ -74,6 +81,9 @@ fun HomeScreen(
     onProfileClick: () -> Unit,
     onSeriesClick: (SeriesId) -> Unit,
     onRetry: () -> Unit,
+    updateNotice: UpdateNoticeViewData? = null,
+    onDismissUpdate: () -> Unit = {},
+    onChangelogClick: () -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
@@ -109,7 +119,14 @@ fun HomeScreen(
                         },
                     )
                 is HomeScreenState.Content ->
-                    HomeShelves(target.shelves, onSeriesClick, contentPadding)
+                    HomeShelves(
+                        state = target.shelves,
+                        updateNotice = updateNotice,
+                        onDismissUpdate = onDismissUpdate,
+                        onChangelogClick = onChangelogClick,
+                        onSeriesClick = onSeriesClick,
+                        contentPadding = contentPadding,
+                    )
             }
         }
     }
