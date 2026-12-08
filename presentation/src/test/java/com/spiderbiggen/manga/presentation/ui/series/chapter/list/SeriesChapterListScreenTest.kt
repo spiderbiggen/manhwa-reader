@@ -4,6 +4,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeTestRule
@@ -84,7 +86,7 @@ class SeriesChapterListScreenTest {
         val clicked = mutableListOf<ChapterId>()
         setContent(ready(row("b", 2u), row("a", 1u)), onChapterClick = { clicked += it })
 
-        composeTestRule.onFabText("Start with chapter 1").performClick()
+        composeTestRule.onFab("Start with chapter 1").performClick()
 
         assertEquals(listOf(ChapterId("a")), clicked)
     }
@@ -93,14 +95,14 @@ class SeriesChapterListScreenTest {
     fun `given a started series when shown then the button offers the next chapter`() {
         setContent(ready(row("b", 29u, subIndex = 5u), row("a", 29u, isRead = true)))
 
-        composeTestRule.onFabText("Read chapter 29.5").assertIsDisplayed()
+        composeTestRule.onFab("Read chapter 29.5").assertIsDisplayed()
     }
 
     @Test
     fun `given every chapter is read when shown then there is no button to read on`() {
         setContent(ready(row("a", 1u, isRead = true)))
 
-        composeTestRule.onFabText("chapter").assertDoesNotExist()
+        composeTestRule.onFab("chapter").assertDoesNotExist()
     }
 
     @Test
@@ -175,9 +177,8 @@ class SeriesChapterListScreenTest {
         )
     }
 
-    // The button leaves its label out of the merged tree.
-    private fun ComposeTestRule.onFabText(text: String) =
-        onNodeWithText(text, substring = true, useUnmergedTree = true)
+    private fun ComposeTestRule.onFab(label: String) =
+        onNode(hasClickAction() and hasContentDescription(label, substring = true))
 
     private fun row(
         id: String,
