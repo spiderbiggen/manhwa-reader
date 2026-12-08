@@ -2,10 +2,14 @@ package com.spiderbiggen.manga.data.di
 
 import androidx.work.WorkManager
 import coil3.SingletonImageLoader
+import com.spiderbiggen.manga.data.push.PushRegistrationWorker
 import com.spiderbiggen.manga.data.push.ShouldShowPushImpl
+import com.spiderbiggen.manga.data.push.UpdatePushRegistration
+import com.spiderbiggen.manga.data.push.WorkManagerPushRegistration
 import com.spiderbiggen.manga.data.sync.SyncFailures
 import com.spiderbiggen.manga.data.sync.SyncWorker
 import com.spiderbiggen.manga.data.sync.WorkManagerRemoteSync
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.push.ShouldShowPush
 import com.spiderbiggen.manga.domain.usecase.remote.RemoteSync
 import org.koin.android.ext.koin.androidContext
@@ -28,5 +32,8 @@ val dataModule = module {
     singleOf(::WorkManagerRemoteSync) { bind<RemoteSync>() }
 
     // Push notifications
+    factoryOf(::UpdatePushRegistration)
     factoryOf(::ShouldShowPushImpl) { bind<ShouldShowPush>() }
+    workerOf(::PushRegistrationWorker)
+    singleOf(::WorkManagerPushRegistration) { bind<SchedulePushRegistration>() }
 }

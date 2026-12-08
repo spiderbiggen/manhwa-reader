@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.spiderbiggen.manga.domain.model.push.PushDestination
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.remote.RemoteSync
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import com.spiderbiggen.manga.presentation.ui.main.MainContent
@@ -20,6 +21,7 @@ import org.koin.android.ext.android.inject
 
 class MainActivity : ComponentActivity() {
     private val remoteSync: RemoteSync by inject()
+    private val schedulePushRegistration: SchedulePushRegistration by inject()
     // Buffered, as a tapped notification is read before the screens are there to follow it.
     private val destinations = Channel<PushDestination>(Channel.BUFFERED)
 
@@ -54,5 +56,6 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         // Every time the app comes to the front. A run that is already going is left alone.
         remoteSync.sync()
+        schedulePushRegistration()
     }
 }

@@ -253,6 +253,7 @@ class AuthApiTest {
                 store,
                 FakeCurrentUserFetcher(),
                 resetter,
+                FakePushRegistration(),
             )
         register("reader", null, "password").leftOrNull()
     }
@@ -267,6 +268,7 @@ class AuthApiTest {
                 store,
                 FakeCurrentUserFetcher(),
                 resetter,
+                FakePushRegistration(),
             )
         login("reader", "old password", newPassword)
     }

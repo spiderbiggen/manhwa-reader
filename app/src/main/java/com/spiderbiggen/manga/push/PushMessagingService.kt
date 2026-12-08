@@ -6,6 +6,7 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.spiderbiggen.manga.BuildConfig
 import com.spiderbiggen.manga.data.push.parseNewChaptersPush
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.push.ShouldShowPush
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
@@ -24,10 +25,12 @@ internal fun logInstallationId(installationId: String) {
 @SuppressLint("MissingFirebaseInstanceTokenRefresh")
 class PushMessagingService : FirebaseMessagingService() {
 
+    private val schedulePushRegistration: SchedulePushRegistration by inject()
     private val shouldShowPush: ShouldShowPush by inject()
 
     override fun onRegistered(installationId: String) {
         logInstallationId(installationId)
+        schedulePushRegistration()
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
