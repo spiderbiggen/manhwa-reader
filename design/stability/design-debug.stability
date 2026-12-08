@@ -309,15 +309,6 @@ public fun com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar(titl
     - contentPadding: STABLE (marked @Stable or @Immutable)
 
 @Composable
-public fun com.spiderbiggen.manga.design.components.topappbar.scrollWithContentBehavior(state: androidx.compose.material3.TopAppBarState, canScroll: kotlin.Function0<kotlin.Boolean>, reverseLayout: kotlin.Boolean): androidx.compose.material3.TopAppBarScrollBehavior
-  skippable: false
-  restartable: false
-  params:
-    - state: STABLE (marked @Stable or @Immutable)
-    - canScroll: STABLE (function type)
-    - reverseLayout: STABLE (primitive type)
-
-@Composable
 public fun com.spiderbiggen.manga.design.theme.AppTheme(darkTheme: kotlin.Boolean, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
