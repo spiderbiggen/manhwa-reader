@@ -1,15 +1,10 @@
 package com.spiderbiggen.manga.design.components
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -20,11 +15,8 @@ import androidx.compose.ui.graphics.vector.Path
 import androidx.compose.ui.graphics.vector.PathData
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.PreviewDynamicColors
-import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.design.R
-import com.spiderbiggen.manga.design.theme.InkyTheme
 
 private object FavoriteIconPaths {
     val Outline = PathData {
@@ -125,23 +117,4 @@ fun FavoriteToggle(
         modifier = modifier,
         tint = Color.Unspecified,
     )
-}
-
-@PreviewDynamicColors
-@PreviewLightDark
-@Composable
-private fun FavoriteTogglePreview() {
-    InkyTheme {
-        Surface {
-            val isFavoriteState = remember { mutableStateOf(true) }
-            Column {
-                IconButton(onClick = { isFavoriteState.value = !isFavoriteState.value }) {
-                    FavoriteToggle(isFavorite = isFavoriteState.value)
-                }
-                IconButton(onClick = { isFavoriteState.value = !isFavoriteState.value }) {
-                    FavoriteToggle(isFavorite = !isFavoriteState.value)
-                }
-            }
-        }
-    }
 }

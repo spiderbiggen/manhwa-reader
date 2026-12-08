@@ -30,17 +30,14 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.spiderbiggen.manga.design.components.card.ContentCard
 import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
-import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.release.ChangeKind
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
-import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun ChangelogScreen(viewModel: ChangelogViewModel, onBackClick: () -> Unit) {
@@ -203,46 +200,3 @@ private val ChangeKind.titleRes: Int
             ChangeKind.Fix -> R.string.changelog_kind_fix
             ChangeKind.Performance -> R.string.changelog_kind_performance
         }
-
-@PreviewLightDark
-@Composable
-private fun ChangelogScreenPreview() = InkyTheme {
-    ChangelogScreen(
-        state =
-            ChangelogViewState.Ready(
-                releases =
-                    persistentListOf(
-                        ReleaseViewData(
-                            version = "1.34.0",
-                            date = "December 4 2026",
-                            groups =
-                                persistentListOf(
-                                    ChangeGroupViewData(
-                                        ChangeKind.Feature,
-                                        persistentListOf("Check for updates from the library"),
-                                    ),
-                                    ChangeGroupViewData(
-                                        ChangeKind.Fix,
-                                        persistentListOf("Cover images no longer flicker"),
-                                    ),
-                                ),
-                        ),
-                        ReleaseViewData(
-                            version = "1.33.1",
-                            date = "November 20 2026",
-                            groups =
-                                persistentListOf(
-                                    ChangeGroupViewData(
-                                        ChangeKind.Performance,
-                                        persistentListOf("Faster chapter list"),
-                                    )
-                                ),
-                        ),
-                    ),
-                update = UpdateViewData("1.34.0", "https://example.com/app.apk"),
-            ),
-        installedVersion = "1.33.1",
-        onBackClick = {},
-        onRetryClick = {},
-    )
-}

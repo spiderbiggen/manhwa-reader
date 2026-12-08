@@ -7,7 +7,6 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -17,19 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.PreviewDynamicColors
-import androidx.compose.ui.tooling.preview.PreviewFontScale
-import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.extensions.asString
 import com.spiderbiggen.manga.presentation.framework.adapter.InterruptBackHandler
-import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 /** What has been typed. Kept while switching between signing in and registering. */
 @Immutable
@@ -90,7 +81,7 @@ fun AuthScreen(
 }
 
 @Composable
-private fun AuthScreenContent(
+internal fun AuthScreenContent(
     state: AuthState,
     form: AuthForm,
     covers: ImmutableList<String>,
@@ -190,41 +181,4 @@ private fun ModeSwitch(
             enabled = enabled,
         )
     }
-}
-
-@PreviewAuthScreens
-@PreviewLightDark
-@PreviewDynamicColors
-@PreviewFontScale
-@Composable
-private fun AuthScreenPreview(@PreviewParameter(AuthPreviewProvider::class) case: AuthPreviewCase) =
-    InkyTheme {
-        CompositionLocalProvider(LocalAppVersion provides "1.23.0 (66)") {
-            AuthScreenContent(
-                state = case.state,
-                form = case.form,
-                covers = persistentListOf(),
-            )
-        }
-    }
-
-private data class AuthPreviewCase(val state: AuthState, val form: AuthForm)
-
-private class AuthPreviewProvider : PreviewParameterProvider<AuthPreviewCase> {
-    override val values =
-        sequenceOf(
-            AuthPreviewCase(AuthState.Idle, AuthForm.SignIn),
-            AuthPreviewCase(AuthState.Loading, AuthForm.SignIn),
-            AuthPreviewCase(
-                AuthState.Error("Incorrect username, email or password."),
-                AuthForm.SignIn,
-            ),
-            AuthPreviewCase(AuthState.Waiting(272), AuthForm.SignIn),
-            AuthPreviewCase(AuthState.Idle, AuthForm.Register),
-            AuthPreviewCase(
-                AuthState.Rejected(password = "This password has appeared in a data breach."),
-                AuthForm.Register,
-            ),
-            AuthPreviewCase(AuthState.Idle, AuthForm.ReplacePassword),
-        )
 }

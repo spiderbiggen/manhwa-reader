@@ -564,7 +564,7 @@ public fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthScreen(viewMo
     - onSuccess: STABLE (function type)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthScreenContent(state: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthState, form: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthForm, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, actions: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthActions): kotlin.Unit
+internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthScreenContent(state: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthState, form: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthForm, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, actions: com.spiderbiggen.manga.presentation.ui.profile.auth.AuthActions): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -946,7 +946,7 @@ public fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOvervi
     - updateNotice: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewContent(state: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewState, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, snackbarHostState: androidx.compose.material3.SnackbarHostState, availableVersion: kotlin.String?, actions: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileActions): kotlin.Unit
+internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewContent(state: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewState, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, snackbarHostState: androidx.compose.material3.SnackbarHostState, availableVersion: kotlin.String?, actions: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileActions): kotlin.Unit
   skippable: true
   restartable: true
   params:
@@ -1010,7 +1010,7 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.overview.syncDetail(s
     - state: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordContent(state: com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordState, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, onSubmit: kotlin.Function2<kotlin.String, kotlin.String, kotlin.Unit>, onEdit: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+internal fun com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordContent(state: com.spiderbiggen.manga.presentation.ui.profile.password.ChangePasswordState, covers: kotlinx.collections.immutable.ImmutableList<kotlin.String>, onBackClick: kotlin.Function0<kotlin.Unit>, onSubmit: kotlin.Function2<kotlin.String, kotlin.String, kotlin.Unit>, onEdit: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:

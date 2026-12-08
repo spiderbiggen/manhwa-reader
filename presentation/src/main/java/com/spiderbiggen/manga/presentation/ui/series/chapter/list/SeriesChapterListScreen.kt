@@ -30,9 +30,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,11 +42,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.PreviewFontScale
-import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -60,21 +53,12 @@ import com.spiderbiggen.manga.design.components.list.ReadStateListItem
 import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox
 import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
-import com.spiderbiggen.manga.design.theme.InkyTheme
-import com.spiderbiggen.manga.domain.model.chapter.Chapter
-import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.StickyTopEffect
 import com.spiderbiggen.manga.presentation.ui.series.chapter.list.model.ChapterRowData
 import com.spiderbiggen.manga.presentation.ui.series.chapter.list.model.NextChapter
-import kotlin.time.Clock.System.now
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
 
 @Composable
 fun ChapterListScreen(
@@ -369,181 +353,4 @@ private fun rememberMaxTextWidth(style: TextStyle): Dp {
             measurer.measure("999", style).size.width.toDp()
         }
     }
-}
-
-@PreviewLightDark
-@PreviewFontScale
-@PreviewScreenSizes
-@Composable
-private fun PreviewChapters(
-    @PreviewParameter(ChapterOverviewScreenStateProvider::class) state: SeriesChapterScreenState
-) {
-    val isRefreshing = remember { mutableStateOf(false) }
-    val snackbarHostState = remember { SnackbarHostState() }
-    val coroutineScope = rememberCoroutineScope()
-    InkyTheme {
-        ChapterListScreen(
-            state = state,
-            snackbarHostState = snackbarHostState,
-            isRefreshing = isRefreshing.value,
-            onRefresh = {
-                coroutineScope.launch {
-                    isRefreshing.value = true
-                    delay(2000.milliseconds)
-                    isRefreshing.value = false
-                }
-            },
-            onChapterClick = {
-                coroutineScope.launch {
-                    snackbarHostState.showSnackbar("Clicked on chapter $it")
-                }
-            },
-        )
-    }
-}
-
-class ChapterOverviewScreenStateProvider :
-    PreviewParameterProvider<SeriesChapterScreenState.Ready> {
-    override val values: Sequence<SeriesChapterScreenState.Ready>
-        get() {
-            val title = "Heavenly Martial God"
-            return sequenceOf(
-                SeriesChapterScreenState.Ready(
-                    title = title,
-                    isFavorite = false,
-                    chapters = ChapterProvider.values.take(1).toImmutableList(),
-                ),
-                SeriesChapterScreenState.Ready(
-                    title = title,
-                    isFavorite = false,
-                    chapters = ChapterProvider.values.toImmutableList(),
-                ),
-                SeriesChapterScreenState.Ready(
-                    title = title,
-                    isFavorite = true,
-                    chapters = ChapterProvider.values.toImmutableList(),
-                ),
-            )
-        }
-}
-
-private object ChapterProvider {
-
-    private const val CHAPTER_DATE = "2023-04-12"
-    private val mapChapterRowData = MapChapterRowData()
-
-    val values: Sequence<ChapterRowData>
-        get() =
-            sequenceOf(
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000000"),
-                                index = 30u,
-                                title = null,
-                                date = LocalDate.parse("2023-04-16"),
-                                updatedAt = now(),
-                            ),
-                        isRead = false,
-                    )
-                ),
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000001"),
-                                index = 29u,
-                                subIndex = 5u,
-                                title = null,
-                                date = LocalDate.parse(CHAPTER_DATE),
-                                updatedAt = now(),
-                            ),
-                        isRead = false,
-                    )
-                ),
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000002"),
-                                index = 29u,
-                                subIndex = 4u,
-                                title = null,
-                                date = LocalDate.parse(CHAPTER_DATE),
-                                updatedAt = now(),
-                            ),
-                        isRead = true,
-                    )
-                ),
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000003"),
-                                index = 29u,
-                                subIndex = 3u,
-                                title = null,
-                                date = LocalDate.parse(CHAPTER_DATE),
-                                updatedAt = now(),
-                            ),
-                        isRead = true,
-                    )
-                ),
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000004"),
-                                index = 29u,
-                                subIndex = 2u,
-                                title = null,
-                                date = LocalDate.parse(CHAPTER_DATE),
-                                updatedAt = now(),
-                            ),
-                        isRead = true,
-                    )
-                ),
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000005"),
-                                index = 29u,
-                                subIndex = 1u,
-                                title = null,
-                                date = LocalDate.parse(CHAPTER_DATE),
-                                updatedAt = now(),
-                            ),
-                        isRead = true,
-                    )
-                ),
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000006"),
-                                index = 29u,
-                                title = null,
-                                date = LocalDate.parse("2023-03-15"),
-                                updatedAt = now(),
-                            ),
-                        isRead = false,
-                    )
-                ),
-                mapChapterRowData(
-                    ChapterForOverview(
-                        chapter =
-                            Chapter(
-                                id = ChapterId("000007"),
-                                index = 28u,
-                                title =
-                                    "Long title to make the title take two lines at least and just a bit more",
-                                date = LocalDate.parse("2023-02-28"),
-                                updatedAt = now(),
-                            ),
-                        isRead = false,
-                    )
-                ),
-            )
 }

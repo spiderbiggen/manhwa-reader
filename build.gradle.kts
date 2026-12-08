@@ -36,7 +36,8 @@ sonar {
         )
         property(
             "sonar.coverage.exclusions",
-            "presentation/src/main/java/com/spiderbiggen/manga/presentation/framework/adapter/**/*",
+            "presentation/src/main/java/com/spiderbiggen/manga/presentation/framework/adapter/**/*," +
+                "**/*Previews.kt",
         )
     }
     setAndroidVariant("debug")
@@ -63,7 +64,10 @@ kover {
                         "**.*_MembersInjector",
                     )
                     packages("com.spiderbiggen.manga.presentation.framework.adapter")
-                    annotatedBy("androidx.compose.ui.tooling.preview.Preview")
+                    // Previews and their sample data live in *Previews.kt files. Matching on the
+                    // class name also covers the lambdas the compiler moves out of the previews.
+                    classes("*PreviewsKt*", "*PreviewData*")
+                    inheritedFrom("androidx.compose.ui.tooling.preview.PreviewParameterProvider")
                     annotatedBy("com.spiderbiggen.manga.presentation.coverage.CoverageExcluded")
                 }
             }

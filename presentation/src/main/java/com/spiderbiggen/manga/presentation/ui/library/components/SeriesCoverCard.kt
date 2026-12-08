@@ -10,16 +10,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,25 +28,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.compose.dropUnlessStarted
-import coil3.annotation.ExperimentalCoilApi
-import coil3.asImage
 import coil3.compose.AsyncImage
-import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.ConstraintsSizeResolver
-import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.compose.LocalPlatformContext
 import coil3.compose.rememberConstraintsSizeResolver
 import coil3.request.ImageRequest
 import com.spiderbiggen.manga.design.components.FavoriteToggle
 import com.spiderbiggen.manga.design.components.GappedLinearProgressIndicator
-import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.id.SeriesId
-import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
 
 @Composable
@@ -172,48 +160,3 @@ private fun BoxScope.CoverDetails(
 
 private fun favoriteButtonBrush(accentColor: Color): Brush =
     Brush.radialGradient(colorStops = favoriteButtonColorStops(accentColor).toTypedArray())
-
-@OptIn(ExperimentalCoilApi::class)
-@PreviewLightDark
-@Composable
-private fun PreviewSeriesCoverCard(
-    @PreviewParameter(SeriesCardViewDataProvider::class) state: SeriesViewData
-) {
-    val context = LocalPlatformContext.current
-    val previewHandler = AsyncImagePreviewHandler {
-        ResourcesCompat.getDrawable(context.resources, R.mipmap.preview_cover_placeholder, null)!!
-            .asImage()
-    }
-    CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
-        InkyTheme {
-            Surface {
-                SeriesCoverCard(
-                    series = state,
-                    onSeriesClick = {},
-                    onSeriesFavoriteToggleClick = {},
-                    modifier = Modifier.padding(8.dp).width(105.dp),
-                )
-            }
-        }
-    }
-}
-
-internal class SeriesCardViewDataProvider : SeriesViewDataProvider() {
-    override val values: Sequence<SeriesViewData>
-        get() =
-            super.values.flatMap {
-                sequenceOf(
-                    it.copy(totalChapterCount = 200),
-                    it.copy(readChapterCount = 1, totalChapterCount = 200),
-                    it.copy(readChapterCount = 100, totalChapterCount = 200),
-                    it.copy(readChapterCount = 199, totalChapterCount = 200),
-                    it.copy(readChapterCount = 200, totalChapterCount = 200),
-                )
-            } +
-                listOf(LIGHT_DOMINANT_COLOR, DARK_DOMINANT_COLOR).map {
-                    super.values.first().copy(dominantColor = it, totalChapterCount = 200)
-                }
-}
-
-private const val LIGHT_DOMINANT_COLOR = 0xFFF8D890.toInt()
-private const val DARK_DOMINANT_COLOR = 0xFF201818.toInt()
