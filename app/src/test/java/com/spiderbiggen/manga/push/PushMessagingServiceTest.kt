@@ -73,8 +73,8 @@ class PushMessagingServiceTest {
     }
 
     @Test
-    fun `given the token is rotated then the registration is updated`() {
-        service().onNewToken("rotated")
+    fun `given FCM registered the app then the registration is updated`() {
+        service().onRegistered("installation-id")
 
         assertEquals(1, scheduled)
     }
