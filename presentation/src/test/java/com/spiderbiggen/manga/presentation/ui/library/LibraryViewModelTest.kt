@@ -224,7 +224,7 @@ class LibraryViewModelTest {
         )
 }
 
-private class FakeFilterSettings(
+internal class FakeFilterSettings(
     vararg initial: SeriesFilter,
     private val failure: AppError? = null,
 ) : SeriesFilterSettings {
@@ -244,7 +244,7 @@ private class FakeFilterSettings(
     }
 }
 
-private class FakeRemoteSync : RemoteSync {
+internal class FakeRemoteSync : RemoteSync {
     val state = MutableStateFlow<SyncStatus>(SyncStatus.Idle)
     var refreshes = 0
         private set
