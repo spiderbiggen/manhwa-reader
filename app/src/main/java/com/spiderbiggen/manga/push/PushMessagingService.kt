@@ -1,5 +1,6 @@
 package com.spiderbiggen.manga.push
 
+import android.annotation.SuppressLint
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -19,6 +20,8 @@ internal fun logPushToken(token: String) {
     }
 }
 
+// Lint still asks for onNewToken, which onRegistered replaces when registering by installation ID.
+@SuppressLint("MissingFirebaseInstanceTokenRefresh")
 class PushMessagingService : FirebaseMessagingService() {
 
     private val shouldShowPush: ShouldShowPush by inject()
