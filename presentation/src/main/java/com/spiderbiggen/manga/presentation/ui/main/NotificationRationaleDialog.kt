@@ -9,11 +9,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.spiderbiggen.manga.presentation.R
 
-/** Says what the notifications are for, before Android asks to allow them. */
+/**
+ * Says what the notifications are for, before Android asks to allow them. Closing it without a
+ * choice declines.
+ */
 @Composable
-fun NotificationRationaleDialog(onAllow: () -> Unit, onDecline: () -> Unit, onDismiss: () -> Unit) {
+fun NotificationRationaleDialog(onAllow: () -> Unit, onDecline: () -> Unit) {
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = onDecline,
         icon = { Icon(painterResource(R.drawable.notifications), contentDescription = null) },
         title = { Text(stringResource(R.string.notification_rationale_title)) },
         text = { Text(stringResource(R.string.notification_rationale_text)) },

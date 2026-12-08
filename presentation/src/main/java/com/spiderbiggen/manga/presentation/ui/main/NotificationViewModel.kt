@@ -28,11 +28,24 @@ class NotificationViewModel(
         combine(getUser(), settings.enabled) { user, enabled -> user != null && enabled }
             .stateIn(defaultScope, SharingStarted.WhileSubscribed(500), initialValue = null)
 
+    val wasPermissionRefused: StateFlow<Boolean> =
+        settings.permissionRefused.stateIn(
+            defaultScope,
+            SharingStarted.WhileSubscribed(500),
+            initialValue = false,
+        )
+
     /** Registering has to wait for the permission, so it is done again once that is there. */
     fun onPermissionGranted() = schedulePushRegistration()
 
     fun onPermissionDeclined() = suspended {
         // Shown as turned off on the profile, where it can be turned back on.
+        val _ = settings.setEnabled(false)
+    }
+
+    /** Android's request ended without the permission. */
+    fun onPermissionRefused() = suspended {
+        val _ = settings.setPermissionRefused()
         val _ = settings.setEnabled(false)
     }
 

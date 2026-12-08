@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -85,14 +86,7 @@ private fun AppNavHost(
     val backStack = rememberNavBackStack(HomeRoute)
     val sessionEndViewModel: SessionEndViewModel = koinViewModel()
     SessionEndEffect(sessionEndViewModel.ended, backStack, snackbarHostState)
-    val notificationViewModel: NotificationViewModel = koinViewModel()
-    val isPermissionWanted by notificationViewModel.isPermissionWanted.collectAsStateWithLifecycle()
-    NotificationPermissionEffect(
-        wanted = isPermissionWanted,
-        onGrant = notificationViewModel::onPermissionGranted,
-        onDecline = notificationViewModel::onPermissionDeclined,
-    )
-    PushNavigationEffect(tappedNotifications, backStack, notificationViewModel::showFavorites)
+    NotificationEffects(tappedNotifications, backStack)
     val slideSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val floatAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -157,3 +151,22 @@ private fun AnimatedContentTransitionScope<Scene<NavKey>>.navTransition(
     forward: Boolean,
 ): ContentTransform =
     navTransitionKind(isTabSwitch(), forward).toContentTransform(slideSpec, fadeSpec)
+
+/** Asks to allow notifications, and follows the ones that are tapped. */
+@Composable
+private fun NotificationEffects(
+    tappedNotifications: Flow<PushDestination>,
+    backStack: NavBackStack<NavKey>,
+    viewModel: NotificationViewModel = koinViewModel(),
+) {
+    val isPermissionWanted by viewModel.isPermissionWanted.collectAsStateWithLifecycle()
+    val wasPermissionRefused by viewModel.wasPermissionRefused.collectAsStateWithLifecycle()
+    NotificationPermissionEffect(
+        wanted = isPermissionWanted,
+        refusedBefore = wasPermissionRefused,
+        onGrant = viewModel::onPermissionGranted,
+        onRefuse = viewModel::onPermissionRefused,
+        onDecline = viewModel::onPermissionDeclined,
+    )
+    PushNavigationEffect(tappedNotifications, backStack, viewModel::showFavorites)
+}

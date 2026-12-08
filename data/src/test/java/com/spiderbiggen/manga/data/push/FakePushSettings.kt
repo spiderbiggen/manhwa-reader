@@ -13,4 +13,11 @@ internal class FakePushSettings : PushNotificationSettings {
         this.enabled.value = enabled
         return Unit.right()
     }
+
+    override val permissionRefused = MutableStateFlow(false)
+
+    override suspend fun setPermissionRefused(): Either<AppError, Unit> {
+        permissionRefused.value = true
+        return Unit.right()
+    }
 }

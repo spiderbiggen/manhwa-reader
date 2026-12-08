@@ -27,20 +27,30 @@ internal val Context.pushDataStore by
     )
 
 private val notificationsEnabled = booleanPreferencesKey("notifications_enabled")
+private val notificationPermissionRefused = booleanPreferencesKey("permission_refused")
 
 /** Kept apart from the session, so that signing out does not forget the choice. */
 class PushPreferences(
     private val dataStore: DataStore<Preferences>,
     private val scheduleRegistration: SchedulePushRegistration,
 ) : PushNotificationSettings {
-    override val enabled: Flow<Boolean> =
-        dataStore.data
-            .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { it[notificationsEnabled] ?: true }
-            .distinctUntilChanged()
+    override val enabled: Flow<Boolean> = read(notificationsEnabled, default = true)
+
+    override val permissionRefused: Flow<Boolean> =
+        read(notificationPermissionRefused, default = false)
 
     override suspend fun setEnabled(enabled: Boolean): Either<AppError, Unit> = either {
         val _ = appError { dataStore.edit { it[notificationsEnabled] = enabled } }
         scheduleRegistration()
     }
+
+    override suspend fun setPermissionRefused(): Either<AppError, Unit> = either {
+        val _ = appError { dataStore.edit { it[notificationPermissionRefused] = true } }
+    }
+
+    private fun read(key: Preferences.Key<Boolean>, default: Boolean): Flow<Boolean> =
+        dataStore.data
+            .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+            .map { it[key] ?: default }
+            .distinctUntilChanged()
 }

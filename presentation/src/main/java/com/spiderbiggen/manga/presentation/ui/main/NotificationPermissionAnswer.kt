@@ -10,15 +10,17 @@ internal enum class NotificationPermissionAnswer {
 
 /**
  * Reads the answer to a permission request. Android offers an explanation after a first refusal, so
- * having none to offer both before and after the request means that nothing was asked.
+ * having none to offer before or after means that nothing was refused just now. That is also what
+ * closing the first prompt looks like, so it only counts as blocked after an earlier refusal.
  */
 internal fun notificationPermissionAnswer(
     granted: Boolean,
     couldExplain: Boolean,
     canExplain: Boolean,
+    refusedBefore: Boolean,
 ): NotificationPermissionAnswer =
     when {
         granted -> NotificationPermissionAnswer.Granted
-        !couldExplain && !canExplain -> NotificationPermissionAnswer.Blocked
+        refusedBefore && !couldExplain && !canExplain -> NotificationPermissionAnswer.Blocked
         else -> NotificationPermissionAnswer.Declined
     }

@@ -7,12 +7,13 @@ import com.spiderbiggen.manga.data.source.remote.PushRegistrationService
 import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
+import com.spiderbiggen.manga.domain.usecase.push.ShouldShowPush
 import kotlinx.coroutines.flow.first
 
 /**
  * Registers this installation for the session, or removes it when notifications are turned off or
- * Android does not allow them. There is nothing to do while signed out, as logging out already
- * drops the registration on the server.
+ * Android does not allow them. There is nothing to do while signed out: logging out asks the server
+ * to drop the registration, and [ShouldShowPush] hides what arrives when that failed.
  */
 class UpdatePushRegistration(
     private val service: PushRegistrationService,

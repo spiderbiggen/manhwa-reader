@@ -126,12 +126,14 @@ public fun com.spiderbiggen.manga.presentation.framework.adapter.InterruptBackHa
     - enabled: STABLE (primitive type)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.framework.adapter.NotificationPermissionEffect(wanted: kotlin.Boolean?, onGrant: kotlin.Function0<kotlin.Unit>, onDecline: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.framework.adapter.NotificationPermissionEffect(wanted: kotlin.Boolean?, refusedBefore: kotlin.Boolean, onGrant: kotlin.Function0<kotlin.Unit>, onRefuse: kotlin.Function0<kotlin.Unit>, onDecline: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - wanted: STABLE (class with no mutable properties)
+    - refusedBefore: STABLE (primitive type)
     - onGrant: STABLE (function type)
+    - onRefuse: STABLE (function type)
     - onDecline: STABLE (function type)
 
 @Composable
@@ -520,13 +522,21 @@ public fun com.spiderbiggen.manga.presentation.ui.main.MainNavigationBar(selecte
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.main.NotificationRationaleDialog(onAllow: kotlin.Function0<kotlin.Unit>, onDecline: kotlin.Function0<kotlin.Unit>, onDismiss: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.main.NotificationEffects(tappedNotifications: kotlinx.coroutines.flow.Flow<com.spiderbiggen.manga.domain.model.push.PushDestination>, backStack: androidx.navigation3.runtime.NavBackStack<androidx.navigation3.runtime.NavKey>, viewModel: com.spiderbiggen.manga.presentation.ui.main.NotificationViewModel): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - tappedNotifications: UNKNOWN (interface or non-final class; concrete implementation unknown)
+    - backStack: STABLE (class with no mutable properties)
+    - viewModel: UNSTABLE (has mutable properties or unstable members)
+
+@Composable
+public fun com.spiderbiggen.manga.presentation.ui.main.NotificationRationaleDialog(onAllow: kotlin.Function0<kotlin.Unit>, onDecline: kotlin.Function0<kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - onAllow: STABLE (function type)
     - onDecline: STABLE (function type)
-    - onDismiss: STABLE (function type)
 
 @Composable
 internal fun com.spiderbiggen.manga.presentation.ui.main.PushNavigationEffect(destinations: kotlinx.coroutines.flow.Flow<com.spiderbiggen.manga.domain.model.push.PushDestination>, backStack: androidx.navigation3.runtime.NavBackStack<androidx.navigation3.runtime.NavKey>, onShowFavorites: kotlin.Function0<kotlin.Unit>): kotlin.Unit

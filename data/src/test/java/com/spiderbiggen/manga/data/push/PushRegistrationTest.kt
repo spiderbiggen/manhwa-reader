@@ -48,6 +48,16 @@ class PushRegistrationTest {
         }
 
     @Test
+    fun `given the permission is refused then it is remembered`() = runBlocking {
+        assertFalse(preferences.permissionRefused.first())
+
+        val _ = preferences.setPermissionRefused()
+
+        assertTrue(preferences.permissionRefused.first())
+        assertTrue(preferences.enabled.first())
+    }
+
+    @Test
     fun `given a push arrives then it is shown only while signed in and turned on`() = runBlocking {
         val store = FakeSessionStore()
         val shouldShow = ShouldShowPushImpl(store, preferences)

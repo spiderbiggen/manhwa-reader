@@ -8,7 +8,12 @@ class NotificationPermissionAnswerTest {
     fun `given the permission was granted then that is the answer`() {
         assertEquals(
             NotificationPermissionAnswer.Granted,
-            notificationPermissionAnswer(granted = true, couldExplain = false, canExplain = false),
+            notificationPermissionAnswer(
+                granted = true,
+                couldExplain = false,
+                canExplain = false,
+                refusedBefore = true,
+            ),
         )
     }
 
@@ -17,16 +22,39 @@ class NotificationPermissionAnswerTest {
         listOf(false to true, true to false, true to true).forEach { (before, after) ->
             assertEquals(
                 NotificationPermissionAnswer.Declined,
-                notificationPermissionAnswer(false, couldExplain = before, canExplain = after),
+                notificationPermissionAnswer(
+                    false,
+                    couldExplain = before,
+                    canExplain = after,
+                    refusedBefore = true,
+                ),
             )
         }
     }
 
     @Test
-    fun `given Android did not ask then it is blocked`() {
+    fun `given Android did not ask after an earlier refusal then it is blocked`() {
         assertEquals(
             NotificationPermissionAnswer.Blocked,
-            notificationPermissionAnswer(granted = false, couldExplain = false, canExplain = false),
+            notificationPermissionAnswer(
+                granted = false,
+                couldExplain = false,
+                canExplain = false,
+                refusedBefore = true,
+            ),
+        )
+    }
+
+    @Test
+    fun `given the first prompt is closed without a choice then it is declined`() {
+        assertEquals(
+            NotificationPermissionAnswer.Declined,
+            notificationPermissionAnswer(
+                granted = false,
+                couldExplain = false,
+                canExplain = false,
+                refusedBefore = false,
+            ),
         )
     }
 }

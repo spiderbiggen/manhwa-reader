@@ -27,7 +27,13 @@ import com.spiderbiggen.manga.presentation.ui.main.notificationPermissionRequest
  */
 @Composable
 @CoverageExcluded
-fun NotificationPermissionEffect(wanted: Boolean?, onGrant: () -> Unit, onDecline: () -> Unit) {
+fun NotificationPermissionEffect(
+    wanted: Boolean?,
+    refusedBefore: Boolean,
+    onGrant: () -> Unit,
+    onRefuse: () -> Unit,
+    onDecline: () -> Unit,
+) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
     val context = LocalContext.current
     val activity = LocalActivity.current
@@ -39,9 +45,11 @@ fun NotificationPermissionEffect(wanted: Boolean?, onGrant: () -> Unit, onDeclin
     var couldExplain by rememberSaveable { mutableStateOf(false) }
     val launcher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            when (notificationPermissionAnswer(granted, couldExplain, canExplain())) {
+            val answer =
+                notificationPermissionAnswer(granted, couldExplain, canExplain(), refusedBefore)
+            when (answer) {
                 NotificationPermissionAnswer.Granted -> onGrant()
-                NotificationPermissionAnswer.Declined -> onDecline()
+                NotificationPermissionAnswer.Declined -> onRefuse()
                 NotificationPermissionAnswer.Blocked ->
                     context.startActivity(
                         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -66,7 +74,6 @@ fun NotificationPermissionEffect(wanted: Boolean?, onGrant: () -> Unit, onDeclin
                 explaining = false
                 onDecline()
             },
-            onDismiss = { explaining = false },
         )
     }
 }
