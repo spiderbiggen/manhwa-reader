@@ -8,7 +8,7 @@ import io.ktor.client.request.delete
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 
-private const val PATH = "api/v2/users/push-token"
+private const val PATH = "api/v2/users/push-registration"
 
 class PushTokenServiceImpl(private val client: HttpClient) : PushTokenService {
 

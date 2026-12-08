@@ -48,7 +48,7 @@ class UpdatePushRegistrationTest {
             listOf("""PUT {"installation_id":"push-token","refresh_token":"refresh-token"}"""),
             sent(),
         )
-        assertEquals("/api/v2/users/push-token", requests.single().url.encodedPath)
+        assertEquals("/api/v2/users/push-registration", requests.single().url.encodedPath)
     }
 
     @Test
@@ -146,6 +146,6 @@ class UpdatePushRegistrationTest {
 
     private fun sent() =
         requests
-            .filter { it.url.encodedPath.endsWith("push-token") }
+            .filter { it.url.encodedPath.endsWith("push-registration") }
             .map { "${it.method.value} ${it.text()}" }
 }
