@@ -80,7 +80,7 @@ jobs:
           excludeScopes: deps,release,ci,docs,tests,examples,build,devops,infra,workflow
 
       - name: Create Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
