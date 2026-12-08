@@ -212,19 +212,18 @@ private fun ReadNextFab(
 ) {
     val chapter = next.chapter
     val number = chapter.subIndex?.let { "${chapter.index}.$it" } ?: chapter.index.toString()
+    val label =
+        stringResource(
+            if (next.hasStarted) R.string.action_read_next_chapter
+            else R.string.action_start_reading,
+            number,
+        )
     ExtendedFloatingActionButton(
         onClick = dropUnlessStarted { onClick(chapter.id) },
         expanded = expanded,
-        icon = { Icon(painterResource(R.drawable.arrow_forward), contentDescription = null) },
-        text = {
-            Text(
-                stringResource(
-                    if (next.hasStarted) R.string.action_read_next_chapter
-                    else R.string.action_start_reading,
-                    number,
-                )
-            )
-        },
+        // The button clears the semantics of its text, so the icon carries the label.
+        icon = { Icon(painterResource(R.drawable.arrow_forward), contentDescription = label) },
+        text = { Text(label) },
         modifier = modifier,
     )
 }
