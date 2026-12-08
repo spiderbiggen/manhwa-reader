@@ -13,6 +13,7 @@ import org.junit.Test
 class LoginImplTest {
     private val store = FakeSessionStore().apply { refreshToken = null }
     private val resetter = FakeBearerTokenResetter()
+    private val pushRegistration = FakePushRegistration()
 
     @Test
     fun `given everything succeeds when signing in then the user is returned`() = runBlocking {
@@ -20,6 +21,7 @@ class LoginImplTest {
 
         assertEquals(testUser.right(), result)
         assertEquals(testSession.refreshToken, store.refreshToken)
+        assertEquals(1, pushRegistration.scheduledCount)
     }
 
     @Test
@@ -30,6 +32,7 @@ class LoginImplTest {
 
         assertTrue(result.isLeft())
         assertNull(store.refreshToken)
+        assertEquals(0, pushRegistration.scheduledCount)
     }
 
     @Test
@@ -44,6 +47,7 @@ class LoginImplTest {
             assertNull(store.refreshToken)
             assertEquals(1, store.clearCount)
             assertEquals(2, resetter.resetCount)
+            assertEquals(0, pushRegistration.scheduledCount)
         }
 
     private fun login(
@@ -55,5 +59,6 @@ class LoginImplTest {
             sessionRepository = store,
             fetchCurrentUser = fetcher,
             resetBearerToken = resetter,
+            schedulePushRegistration = pushRegistration,
         )
 }

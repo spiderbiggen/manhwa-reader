@@ -62,6 +62,13 @@ android {
         }
     }
 
+    testOptions {
+        unitTests {
+            // Robolectric tests need the merged resources for the notification texts.
+            isIncludeAndroidResources = true
+        }
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -92,6 +99,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.messaging)
 
     // Koin
     implementation(platform(libs.koin.bom))
@@ -102,6 +110,9 @@ dependencies {
 
     // WorkManager
     implementation(libs.androidX.work.runtime)
+
+    // Coroutines
+    implementation(libs.kotlinX.coroutines.android)
 
     // Viewmodel
     implementation(libs.androidX.lifecycle.viewmodel.compose)
@@ -122,6 +133,8 @@ dependencies {
 
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidX.test.ext.junit)
     testImplementation(libs.koin.test)
     testImplementation(platform(libs.ktor.bom))
     testImplementation(libs.ktor.client.core)

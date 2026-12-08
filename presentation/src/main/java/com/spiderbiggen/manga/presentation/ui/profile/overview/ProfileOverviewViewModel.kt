@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import com.spiderbiggen.manga.design.components.snackbar.SnackbarData
 import com.spiderbiggen.manga.domain.usecase.auth.Logout
+import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
 import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
@@ -33,6 +34,7 @@ class ProfileOverviewViewModel(
     private val updateAvatar: UpdateAvatar,
     private val synchronizeWithRemote: SynchronizeWithRemote,
     private val formatAppError: FormatAppError,
+    private val notificationSettings: PushNotificationSettings,
     notices: ProfileNotices,
 ) : ViewModel() {
 
@@ -58,7 +60,8 @@ class ProfileOverviewViewModel(
             isChangingAvatar,
             isSynchronizing,
             getLastSynchronizationTime(),
-        ) { user, isChangingAvatar, isSynchronizing, lastSynchronizationTime ->
+            notificationSettings.enabled,
+        ) { user, isChangingAvatar, isSynchronizing, lastSynchronizationTime, notifications ->
             if (user == null) {
                 ProfileOverviewViewState.Unauthenticated
             } else {
@@ -70,6 +73,7 @@ class ProfileOverviewViewModel(
                     email = user.email,
                     updatedAt = user.updatedAt,
                     isSynchronizing = isSynchronizing,
+                    notificationsEnabled = notifications,
                     lastSynchronizationTime =
                         lastSynchronizationTime?.let {
                             formatSyncTime(it, Clock.System.now(), TimeZone.currentSystemDefault())
@@ -93,6 +97,12 @@ class ProfileOverviewViewModel(
     }
 
     fun handleSync() = synchronize(ignoreInterval = true)
+
+    fun handleNotificationsChange(enabled: Boolean) = suspended {
+        notificationSettings.setEnabled(enabled).onLeft {
+            messages.send(SnackbarData(formatAppError(it)))
+        }
+    }
 
     private fun synchronize(ignoreInterval: Boolean) = suspended {
         isSynchronizing.emit(true)

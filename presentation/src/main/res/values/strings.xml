@@ -92,4 +92,6 @@
     <string name="home_error">Could not load your shelves</string>
     <string name="home_retry">Try again</string>
     <string name="home_empty">Nothing here yet. Browse the library to find something to read.</string>
+    <string name="profile_notifications">New chapter notifications</string>
+    <string name="profile_notifications_description">For your favorite series</string>
 </resources>

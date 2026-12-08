@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- The drop of the launcher icon without the padding that adaptive icons need, which would
+         make it small in the status bar. -->
+    <group
+        android:translateX="-22"
+        android:translateY="-21">
+        <!-- Ink drop, with the shine as a hole -->
+        <path
+            android:fillColor="#FFF"
+            android:fillType="evenOdd"
+            android:pathData="M54,24C54,24 32,47 32,60C32,72 41.5,81.7 52,81.95L52.2,80.2C54.2,72.2 52.7,66.7 56.7,62.7C60.7,58.7 66.2,60.2 74.2,58.2L75.95,58.1C75.3,46.2 54,24 54,24Z M44.23,49.86C40.73,54.86 39.5,57.5 39.5,61.5A1.5,1.5 0 0 1 36.5,61.5C36.5,57.5 38.27,53.14 41.77,48.14A1.5,1.5 0 0 1 44.23,49.86Z" />
+        <!-- Folded page corner -->
+        <path
+            android:fillColor="#FFF"
+            android:pathData="M76,60L54,82C56,74 54.5,68.5 58.5,64.5C62.5,60.5 68,62 76,60Z" />
+    </group>
+</vector>

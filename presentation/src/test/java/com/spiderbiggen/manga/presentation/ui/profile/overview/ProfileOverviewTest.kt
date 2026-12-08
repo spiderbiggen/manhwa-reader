@@ -31,6 +31,7 @@ import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
 import com.spiderbiggen.manga.presentation.testing.FakeImagesRule
+import com.spiderbiggen.manga.presentation.testing.FakePushNotificationSettings
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
@@ -221,6 +222,7 @@ class ProfileOverviewTest {
                 synchronizeWithRemote = synchronize,
                 formatAppError = FormatAppError(),
                 notices = ProfileNotices(),
+                notificationSettings = FakePushNotificationSettings(),
             )
         composeTestRule.setContent {
             CompositionLocalProvider(

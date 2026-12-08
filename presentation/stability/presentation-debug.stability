@@ -126,6 +126,13 @@ public fun com.spiderbiggen.manga.presentation.framework.adapter.InterruptBackHa
     - enabled: STABLE (primitive type)
 
 @Composable
+public fun com.spiderbiggen.manga.presentation.framework.adapter.NotificationPermissionEffect(wanted: kotlin.Boolean?): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - wanted: STABLE (class with no mutable properties)
+
+@Composable
 public fun com.spiderbiggen.manga.presentation.framework.adapter.StatusBarProtection(modifier: androidx.compose.ui.Modifier, color: androidx.compose.ui.graphics.Color, heightProvider: kotlin.Function0<kotlin.Float>): kotlin.Unit
   skippable: true
   restartable: true
@@ -486,18 +493,20 @@ public fun com.spiderbiggen.manga.presentation.ui.library.components.SeriesCover
     - coverSizeResolver: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.main.AppNavHost(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: androidx.compose.runtime.State<com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState>): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.main.AppNavHost(snackbarHostState: androidx.compose.material3.SnackbarHostState, profileState: androidx.compose.runtime.State<com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState>, tappedNotifications: kotlinx.coroutines.flow.Flow<com.spiderbiggen.manga.domain.model.push.PushDestination>): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - snackbarHostState: STABLE (marked @Stable or @Immutable)
     - profileState: STABLE (marked @Stable or @Immutable)
+    - tappedNotifications: UNKNOWN (interface or non-final class; concrete implementation unknown)
 
 @Composable
-public fun com.spiderbiggen.manga.presentation.ui.main.MainContent(): kotlin.Unit
+public fun com.spiderbiggen.manga.presentation.ui.main.MainContent(tappedNotifications: kotlinx.coroutines.flow.Flow<com.spiderbiggen.manga.domain.model.push.PushDestination>): kotlin.Unit
   skippable: true
   restartable: true
   params:
+    - tappedNotifications: UNKNOWN (interface or non-final class; concrete implementation unknown)
 
 @Composable
 public fun com.spiderbiggen.manga.presentation.ui.main.MainNavigationBar(selected: com.spiderbiggen.manga.presentation.ui.main.MainTab, onSelect: kotlin.Function1<com.spiderbiggen.manga.presentation.ui.main.MainTab, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
@@ -507,6 +516,15 @@ public fun com.spiderbiggen.manga.presentation.ui.main.MainNavigationBar(selecte
     - selected: STABLE (class with no mutable properties)
     - onSelect: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+internal fun com.spiderbiggen.manga.presentation.ui.main.PushNavigationEffect(destinations: kotlinx.coroutines.flow.Flow<com.spiderbiggen.manga.domain.model.push.PushDestination>, backStack: androidx.navigation3.runtime.NavBackStack<androidx.navigation3.runtime.NavKey>, onShowFavorites: kotlin.Function0<kotlin.Unit>): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - destinations: UNKNOWN (interface or non-final class; concrete implementation unknown)
+    - backStack: STABLE (class with no mutable properties)
+    - onShowFavorites: STABLE (function type)
 
 @Composable
 internal fun com.spiderbiggen.manga.presentation.ui.main.SessionEndEffect(ended: kotlinx.coroutines.flow.Flow<kotlin.Unit>, backStack: androidx.navigation3.runtime.NavBackStack<androidx.navigation3.runtime.NavKey>, snackbarHostState: androidx.compose.material3.SnackbarHostState): kotlin.Unit
@@ -904,6 +922,15 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.overview.ChangelogTra
   restartable: true
   params:
     - hasUpdate: STABLE (primitive type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
+internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.NotificationRows(enabled: kotlin.Boolean, onChange: kotlin.Function1<kotlin.Boolean, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - enabled: STABLE (primitive type)
+    - onChange: STABLE (function type)
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable

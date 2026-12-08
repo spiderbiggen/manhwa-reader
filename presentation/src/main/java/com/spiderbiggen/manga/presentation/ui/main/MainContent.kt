@@ -34,18 +34,22 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
 import com.spiderbiggen.manga.design.theme.InkyTheme
+import com.spiderbiggen.manga.domain.model.push.PushDestination
+import com.spiderbiggen.manga.presentation.framework.adapter.NotificationPermissionEffect
 import com.spiderbiggen.manga.presentation.framework.adapter.StatusBarProtection
 import com.spiderbiggen.manga.presentation.ui.home.navigation.HomeRoute
 import com.spiderbiggen.manga.presentation.ui.profile.navigation.profile
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileViewModel
 import com.spiderbiggen.manga.presentation.ui.series.navigation.series
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import org.koin.androidx.compose.koinViewModel
 
 val LocalAppVersion = staticCompositionLocalOf { "" }
 
 @Composable
-fun MainContent() {
+fun MainContent(tappedNotifications: Flow<PushDestination> = emptyFlow()) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     val profileViewModel: ProfileViewModel = koinViewModel()
@@ -66,16 +70,25 @@ fun MainContent() {
         AppNavHost(
             snackbarHostState = snackbarHostState,
             profileState = profileState,
+            tappedNotifications = tappedNotifications,
         )
         StatusBarProtection()
     }
 }
 
 @Composable
-private fun AppNavHost(snackbarHostState: SnackbarHostState, profileState: State<ProfileState>) {
+private fun AppNavHost(
+    snackbarHostState: SnackbarHostState,
+    profileState: State<ProfileState>,
+    tappedNotifications: Flow<PushDestination>,
+) {
     val backStack = rememberNavBackStack(HomeRoute)
     val sessionEndViewModel: SessionEndViewModel = koinViewModel()
     SessionEndEffect(sessionEndViewModel.ended, backStack, snackbarHostState)
+    val notificationViewModel: NotificationViewModel = koinViewModel()
+    val isPermissionWanted by notificationViewModel.isPermissionWanted.collectAsStateWithLifecycle()
+    NotificationPermissionEffect(isPermissionWanted)
+    PushNavigationEffect(tappedNotifications, backStack, notificationViewModel::showFavorites)
     val slideSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val floatAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
