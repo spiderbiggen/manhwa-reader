@@ -53,6 +53,7 @@ class UpdatePushRegistrationTest {
     private val settings = FakeSettings()
     private val requests = mutableListOf<HttpRequestData>()
     private var pushToken = "push-token"
+    private var permitted = true
 
     @Test
     fun `given a signed in user when updated then the token of the session is registered`() {
@@ -107,6 +108,16 @@ class UpdatePushRegistrationTest {
         val _ = update { noContent() }
 
         assertEquals(listOf(HttpMethod.Delete, HttpMethod.Put), requests.map { it.method })
+    }
+
+    @Test
+    fun `given Android does not allow notifications when updated then the token is removed`() {
+        permitted = false
+
+        val result = update { noContent() }
+
+        assertTrue(result.isRight())
+        assertEquals(listOf("""DELETE {"installation_id":"push-token"}"""), sent())
     }
 
     @Test
@@ -171,6 +182,7 @@ class UpdatePushRegistrationTest {
                 store,
                 settings,
                 PushTokenSource { pushToken },
+                NotificationPermission { permitted },
             )
             .invoke()
     }

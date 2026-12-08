@@ -84,6 +84,7 @@ class PushRegistrationWorkerTest {
                 FakeSessionStore(),
                 NotificationsOn,
                 PushTokenSource { "push-token" },
+                NotificationPermission { true },
             )
         val factory =
             object : WorkerFactory() {

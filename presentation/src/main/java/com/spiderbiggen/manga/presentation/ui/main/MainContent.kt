@@ -87,7 +87,11 @@ private fun AppNavHost(
     SessionEndEffect(sessionEndViewModel.ended, backStack, snackbarHostState)
     val notificationViewModel: NotificationViewModel = koinViewModel()
     val isPermissionWanted by notificationViewModel.isPermissionWanted.collectAsStateWithLifecycle()
-    NotificationPermissionEffect(isPermissionWanted)
+    NotificationPermissionEffect(
+        wanted = isPermissionWanted,
+        onGrant = notificationViewModel::onPermissionGranted,
+        onDecline = notificationViewModel::onPermissionDeclined,
+    )
     PushNavigationEffect(tappedNotifications, backStack, notificationViewModel::showFavorites)
     val slideSpec = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()

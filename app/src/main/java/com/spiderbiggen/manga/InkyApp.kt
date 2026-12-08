@@ -6,8 +6,10 @@ import androidx.compose.runtime.tooling.ComposeStackTraceMode
 import com.google.firebase.installations.FirebaseInstallations
 import com.spiderbiggen.manga.data.di.InstalledVersion
 import com.spiderbiggen.manga.data.di.dataModule
+import com.spiderbiggen.manga.data.push.NotificationPermission
 import com.spiderbiggen.manga.data.push.PushTokenSource
 import com.spiderbiggen.manga.presentation.di.presentationModule
+import com.spiderbiggen.manga.push.AndroidNotificationPermission
 import com.spiderbiggen.manga.push.FirebasePushTokenSource
 import com.spiderbiggen.manga.push.logPushToken
 import org.koin.android.ext.koin.androidContext
@@ -40,4 +42,5 @@ class InkyApp : Application() {
 internal val appModule = module {
     single(named<InstalledVersion>()) { BuildConfig.VERSION_NAME.removeSuffix("-debug") }
     single<PushTokenSource> { FirebasePushTokenSource() }
+    single<NotificationPermission> { AndroidNotificationPermission(androidContext()) }
 }

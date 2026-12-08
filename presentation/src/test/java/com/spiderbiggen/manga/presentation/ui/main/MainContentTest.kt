@@ -1,5 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.main
 
+import android.Manifest
 import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsOff
@@ -48,6 +49,7 @@ import com.spiderbiggen.manga.domain.usecase.favorite.IsFavoriteFlow
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.home.GetHomeShelves
 import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.read.SetRead
 import com.spiderbiggen.manga.domain.usecase.read.SetReadUpToChapter
 import com.spiderbiggen.manga.domain.usecase.release.AppUpdates
@@ -79,6 +81,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -86,6 +89,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.dsl.module
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 private const val TIMEOUT = 5_000L
@@ -104,6 +108,13 @@ class MainContentTest {
     private val filters = FakeFilterSettings()
     private val notificationSettings = FakePushNotificationSettings()
     private val tappedNotifications = Channel<PushDestination>(Channel.BUFFERED)
+
+    // Allowed unless a test is about asking for it.
+    @Before
+    fun allowNotifications() {
+        shadowOf(composeTestRule.activity.application)
+            .grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+    }
 
     @After
     fun stopDependencyInjection() {
@@ -229,6 +240,20 @@ class MainContentTest {
         assertEquals(false, notificationSettings.enabled.value)
     }
 
+    @Test
+    fun `given notifications are not allowed yet when declined then they are turned off`() {
+        shadowOf(composeTestRule.activity.application)
+            .denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        user.value = User("id", "reader", "https://example.com/a.jpg", null, time, time)
+        start()
+
+        waitFor("Know when new chapters are out")
+        click("Not now")
+
+        composeTestRule.waitUntil(TIMEOUT) { !notificationSettings.enabled.value }
+        composeTestRule.onNodeWithText("Know when new chapters are out").assertDoesNotExist()
+    }
+
     private fun click(text: String) {
         composeTestRule.onNodeWithText(text).performClick()
         composeTestRule.waitForIdle()
@@ -295,6 +320,7 @@ class MainContentTest {
         single<ChangePassword> { ChangePassword { _, _ -> Unit.right() } }
         single<SessionEndNotice> { sessionEnd }
         single<PushNotificationSettings> { notificationSettings }
+        single { SchedulePushRegistration {} }
     }
 
     private fun appUseCases() = module {

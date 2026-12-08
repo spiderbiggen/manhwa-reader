@@ -3,6 +3,7 @@ package com.spiderbiggen.manga.presentation.ui.main
 import androidx.lifecycle.ViewModel
 import com.spiderbiggen.manga.domain.model.series.SeriesFilter
 import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.series.SeriesFilterSettings
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.presentation.extensions.defaultScope
@@ -14,7 +15,8 @@ import kotlinx.coroutines.flow.stateIn
 
 class NotificationViewModel(
     getUser: GetUser,
-    settings: PushNotificationSettings,
+    private val settings: PushNotificationSettings,
+    private val schedulePushRegistration: SchedulePushRegistration,
     private val filterSettings: SeriesFilterSettings,
 ) : ViewModel() {
 
@@ -25,6 +27,14 @@ class NotificationViewModel(
     val isPermissionWanted: StateFlow<Boolean?> =
         combine(getUser(), settings.enabled) { user, enabled -> user != null && enabled }
             .stateIn(defaultScope, SharingStarted.WhileSubscribed(500), initialValue = null)
+
+    /** Registering has to wait for the permission, so it is done again once that is there. */
+    fun onPermissionGranted() = schedulePushRegistration()
+
+    fun onPermissionDeclined() = suspended {
+        // Shown as turned off on the profile, where it can be turned back on.
+        val _ = settings.setEnabled(false)
+    }
 
     fun showFavorites() = suspended {
         // Without the filter the library still shows the favorites, among the others.

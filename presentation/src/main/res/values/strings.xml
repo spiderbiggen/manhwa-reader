@@ -94,4 +94,8 @@
     <string name="home_empty">Nothing here yet. Browse the library to find something to read.</string>
     <string name="profile_notifications">New chapter notifications</string>
     <string name="profile_notifications_description">For your favorite series</string>
+    <string name="notification_rationale_title">Know when new chapters are out</string>
+    <string name="notification_rationale_text">Get a notification when one of your favorite series has a new chapter. You can change this later in your profile.</string>
+    <string name="notification_rationale_allow">Allow</string>
+    <string name="notification_rationale_decline">Not now</string>
 </resources>
