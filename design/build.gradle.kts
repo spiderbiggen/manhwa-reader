@@ -14,6 +14,8 @@ android {
     namespace = "com.spiderbiggen.manga.design"
 
     buildFeatures { compose = true }
+
+    testOptions { unitTests { isIncludeAndroidResources = true } }
 }
 
 kotlin {
@@ -42,6 +44,10 @@ dependencies {
 
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidX.compose.bom))
+    testImplementation(libs.androidX.compose.uiTestJunit4)
+    debugImplementation(libs.androidX.compose.uiTestManifest)
 
     detektRuleSet(libs.compose.rules.detekt)
 }
