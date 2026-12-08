@@ -7,7 +7,7 @@ import com.google.firebase.installations.FirebaseInstallations
 import com.spiderbiggen.manga.data.di.InstalledVersion
 import com.spiderbiggen.manga.data.di.dataModule
 import com.spiderbiggen.manga.presentation.di.presentationModule
-import com.spiderbiggen.manga.push.logPushToken
+import com.spiderbiggen.manga.push.logInstallationId
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.androidx.workmanager.koin.workManagerFactory
@@ -29,7 +29,7 @@ class InkyApp : Application() {
 
         // FCM only reports the ID when it registers, which is not on every start.
         if (BuildConfig.DEBUG) {
-            val _ = FirebaseInstallations.getInstance().id.addOnSuccessListener(::logPushToken)
+            val _ = FirebaseInstallations.getInstance().id.addOnSuccessListener(::logInstallationId)
         }
     }
 }
