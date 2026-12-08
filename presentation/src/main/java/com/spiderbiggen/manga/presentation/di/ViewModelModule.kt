@@ -3,6 +3,7 @@ package com.spiderbiggen.manga.presentation.di
 import com.spiderbiggen.manga.presentation.ui.changelog.ChangelogViewModel
 import com.spiderbiggen.manga.presentation.ui.home.HomeViewModel
 import com.spiderbiggen.manga.presentation.ui.library.LibraryViewModel
+import com.spiderbiggen.manga.presentation.ui.main.NotificationViewModel
 import com.spiderbiggen.manga.presentation.ui.main.SessionEndViewModel
 import com.spiderbiggen.manga.presentation.ui.main.SyncFailureViewModel
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileCoversViewModel
@@ -25,6 +26,7 @@ val viewModelModule = module {
     viewModelOf(::ProfileOverviewViewModel)
     viewModelOf(::ProfileViewModel)
     viewModelOf(::SessionEndViewModel)
+    viewModelOf(::NotificationViewModel)
     viewModelOf(::SyncFailureViewModel)
     viewModelOf(::ProfileCoversViewModel)
     viewModel { ChangePasswordViewModel(get(), get(), get()) }

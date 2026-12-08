@@ -26,9 +26,11 @@ import com.spiderbiggen.manga.domain.model.chapter.SurroundingChapters
 import com.spiderbiggen.manga.domain.model.home.HomeShelves
 import com.spiderbiggen.manga.domain.model.id.ChapterId
 import com.spiderbiggen.manga.domain.model.id.SeriesId
+import com.spiderbiggen.manga.domain.model.push.PushDestination
 import com.spiderbiggen.manga.domain.model.release.AppReleases
 import com.spiderbiggen.manga.domain.model.release.UpdateNotice
 import com.spiderbiggen.manga.domain.model.series.Series
+import com.spiderbiggen.manga.domain.model.series.SeriesFilter
 import com.spiderbiggen.manga.domain.model.series.SeriesForOverview
 import com.spiderbiggen.manga.domain.model.series.SeriesWithFavorite
 import com.spiderbiggen.manga.domain.usecase.auth.ChangePassword
@@ -64,9 +66,13 @@ import com.spiderbiggen.manga.presentation.ui.library.FakeFilterSettings
 import com.spiderbiggen.manga.presentation.ui.update.FakeAppUpdates
 import kotlin.time.Instant
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -90,6 +96,8 @@ class MainContentTest {
     private val user = MutableStateFlow<User?>(null)
     private val updates = FakeAppUpdates()
     private val sessionEnd = FakeSessionEndNotice()
+    private val filters = FakeFilterSettings()
+    private val tappedNotifications = Channel<PushDestination>(Channel.BUFFERED)
 
     @After
     fun stopDependencyInjection() {
@@ -174,6 +182,29 @@ class MainContentTest {
         waitFor("Your session ended. Please sign in again.")
     }
 
+    @Test
+    fun `given a tapped notification of one series then its chapters open on top of home`() {
+        val _ = tappedNotifications.trySend(PushDestination.Series(SeriesId("series")))
+        start()
+
+        waitFor("Start with chapter 1", useUnmergedTree = true)
+        back("Start with chapter 1")
+
+        composeTestRule.onNode(hasText("Home") and hasClickAction()).assertIsSelected()
+    }
+
+    @Test
+    fun `given a tapped notification of several series then the favorites are shown`() {
+        start()
+
+        val _ = tappedNotifications.trySend(PushDestination.Favorites)
+
+        composeTestRule.waitUntil(TIMEOUT) {
+            runBlocking { SeriesFilter.Favorites in filters.active.first() }
+        }
+        composeTestRule.onNode(hasText("Library") and hasClickAction()).assertIsSelected()
+    }
+
     private fun click(text: String) {
         composeTestRule.onNodeWithText(text).performClick()
         composeTestRule.waitForIdle()
@@ -224,7 +255,8 @@ class MainContentTest {
                 module { single<ImageLoader>(ChapterImageLoaderQualifier) { loader } },
             )
         }
-        composeTestRule.setContent { MainContent() }
+        val tapped = tappedNotifications.receiveAsFlow()
+        composeTestRule.setContent { MainContent(tapped) }
         composeTestRule.waitForIdle()
     }
 
@@ -253,7 +285,7 @@ class MainContentTest {
 
     private fun seriesUseCases() = module {
         single<GetHomeShelves> { GetHomeShelves { flowOf(emptyShelves) } }
-        single<SeriesFilterSettings> { FakeFilterSettings() }
+        single<SeriesFilterSettings> { filters }
         single<GetOverviewSeries> { GetOverviewSeries { flowOf(listOf(overview)) } }
         single<GetSeries> { GetSeries { flowOf(SeriesWithFavorite(series, isFavorite = false)) } }
         single<IsFavoriteFlow> { IsFavoriteFlow { flowOf(false) } }
