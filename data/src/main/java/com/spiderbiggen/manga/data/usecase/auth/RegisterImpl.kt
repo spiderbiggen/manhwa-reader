@@ -11,12 +11,14 @@ import com.spiderbiggen.manga.data.source.remote.usecase.CurrentUserFetcher
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.auth.User
 import com.spiderbiggen.manga.domain.usecase.auth.Register
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 
 class RegisterImpl(
     private val authService: AuthService,
     private val sessionRepository: SessionStore,
     private val fetchCurrentUser: CurrentUserFetcher,
     private val resetBearerToken: BearerTokenResetter,
+    private val schedulePushRegistration: SchedulePushRegistration,
 ) : Register {
     override suspend fun invoke(
         username: String,
@@ -33,10 +35,13 @@ class RegisterImpl(
             authService.register(body)
         }
         // The account exists from here on, so registering again would only report it as taken.
-        signIn(session)
-            .onLeft { discardSession(sessionRepository, resetBearerToken) }
-            .mapLeft { AppError.Auth.SignInRequired(it) }
-            .bind()
+        val user =
+            signIn(session)
+                .onLeft { discardSession(sessionRepository, resetBearerToken) }
+                .mapLeft { AppError.Auth.SignInRequired(it) }
+                .bind()
+        schedulePushRegistration()
+        user
     }
 
     private suspend fun signIn(session: SessionResponse): Either<AppError, User> = either {

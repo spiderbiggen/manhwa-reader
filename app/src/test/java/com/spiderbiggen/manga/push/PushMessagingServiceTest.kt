@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.firebase.messaging.RemoteMessage
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.push.ShouldShowPush
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -27,6 +28,7 @@ class PushMessagingServiceTest {
     private val notifications =
         shadowOf(application.getSystemService(NotificationManager::class.java))
     private var wanted = true
+    private var scheduled = 0
 
     @Before
     fun startDependencyInjection() {
@@ -36,6 +38,7 @@ class PushMessagingServiceTest {
             modules(
                 module {
                     single { ShouldShowPush { wanted } }
+                    single { SchedulePushRegistration { scheduled++ } }
                 }
             )
         }
@@ -67,6 +70,13 @@ class PushMessagingServiceTest {
         receive("new_chapters")
 
         assertEquals(0, notifications.allNotifications.size)
+    }
+
+    @Test
+    fun `given the token is rotated then the registration is updated`() {
+        service().onNewToken("rotated")
+
+        assertEquals(1, scheduled)
     }
 
     private fun service() = Robolectric.setupService(PushMessagingService::class.java)

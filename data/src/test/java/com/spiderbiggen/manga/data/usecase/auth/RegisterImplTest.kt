@@ -12,6 +12,7 @@ import org.junit.Test
 
 class RegisterImplTest {
     private val resetter = FakeBearerTokenResetter()
+    private val pushRegistration = FakePushRegistration()
 
     @Test
     fun `given everything succeeds when registering then the user is signed in`() = runBlocking {
@@ -21,6 +22,7 @@ class RegisterImplTest {
 
         assertEquals(testUser.right(), result)
         assertEquals(testSession.refreshToken, store.refreshToken)
+        assertEquals(1, pushRegistration.scheduledCount)
     }
 
     @Test
@@ -47,6 +49,7 @@ class RegisterImplTest {
             assertEquals(AppError.Auth.SignInRequired(error).left(), result)
             assertNull(store.refreshToken)
             assertEquals(1, store.clearCount)
+            assertEquals(0, pushRegistration.scheduledCount)
         }
 
     @Test
@@ -72,5 +75,6 @@ class RegisterImplTest {
             sessionRepository = store,
             fetchCurrentUser = fetcher,
             resetBearerToken = resetter,
+            schedulePushRegistration = pushRegistration,
         )
 }

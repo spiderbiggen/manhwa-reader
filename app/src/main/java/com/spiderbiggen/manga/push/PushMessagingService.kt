@@ -5,6 +5,7 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.spiderbiggen.manga.BuildConfig
 import com.spiderbiggen.manga.data.push.parseNewChaptersPush
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.push.ShouldShowPush
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
@@ -21,10 +22,12 @@ internal fun logPushToken(token: String) {
 
 class PushMessagingService : FirebaseMessagingService() {
 
+    private val schedulePushRegistration: SchedulePushRegistration by inject()
     private val shouldShowPush: ShouldShowPush by inject()
 
     override fun onNewToken(token: String) {
         logPushToken(token)
+        schedulePushRegistration()
     }
 
     override fun onMessageReceived(message: RemoteMessage) {

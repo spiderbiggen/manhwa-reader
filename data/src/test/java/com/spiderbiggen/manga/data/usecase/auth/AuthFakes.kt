@@ -15,6 +15,7 @@ import com.spiderbiggen.manga.data.source.remote.usecase.BearerTokenResetter
 import com.spiderbiggen.manga.data.source.remote.usecase.CurrentUserFetcher
 import com.spiderbiggen.manga.domain.model.AppError
 import com.spiderbiggen.manga.domain.model.auth.User
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import kotlin.time.Instant
 
 private val expiry = Instant.parse("2026-01-01T00:00:00Z")
@@ -67,6 +68,14 @@ class FakeBearerTokenResetter : BearerTokenResetter {
 
     override fun invoke() {
         resetCount++
+    }
+}
+
+class FakePushRegistration : SchedulePushRegistration {
+    var scheduledCount = 0
+
+    override fun invoke() {
+        scheduledCount++
     }
 }
 

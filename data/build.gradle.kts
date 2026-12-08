@@ -84,6 +84,9 @@ dependencies {
 
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidX.test.ext.junit)
+    testImplementation(libs.androidX.work.testing)
     testImplementation(libs.ktor.client.mock)
     testImplementation(libs.androidX.room3.test)
     androidTestImplementation(libs.androidX.test.core)
