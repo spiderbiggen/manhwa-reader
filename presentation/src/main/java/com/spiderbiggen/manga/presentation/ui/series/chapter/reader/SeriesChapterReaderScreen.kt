@@ -84,10 +84,7 @@ fun SeriesChapterReaderScreen(
     )
 }
 
-@OptIn(
-    ExperimentalMaterial3ExpressiveApi::class,
-    ExperimentalFoundationApi::class,
-)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Suppress("ModifierMissing")
 @Composable
 fun SeriesChapterReaderScreen(
@@ -99,7 +96,7 @@ fun SeriesChapterReaderScreen(
     setRead: () -> Unit = {},
     setReadUpToHere: () -> Unit = {},
 ) {
-    val lazyListState = rememberLazyListState(cacheWindow = LazyLayoutCacheWindow(0.33f, 0.33f))
+    val lazyListState = rememberLazyListState()
 
     ReaderScaffold(
         lazyListState = lazyListState,
@@ -164,6 +161,7 @@ fun SeriesChapterReaderScreen(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ReadyImagesOverview(
     state: SeriesChapterReaderScreenState.Ready,
@@ -188,6 +186,7 @@ private fun ReadyImagesOverview(
         LazyColumn(
             contentPadding = contentPadding,
             state = lazyListState,
+            cacheWindow = LazyLayoutCacheWindow(0.33f, 0.33f),
             modifier =
                 Modifier.drawWithContent {
                     drawContent()

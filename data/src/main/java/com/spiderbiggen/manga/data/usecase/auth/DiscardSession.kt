@@ -29,7 +29,7 @@ internal suspend fun discardExpiredSession(
     if (current != rejectedToken) return
     sessionStore
         .clear()
-        .fold(
+        .fold<Unit>(
             { Log.w("DiscardSession", "failed to clear the expired session", it) },
             { sessionEnd.raise() },
         )

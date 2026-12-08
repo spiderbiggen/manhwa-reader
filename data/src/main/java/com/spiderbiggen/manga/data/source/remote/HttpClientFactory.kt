@@ -25,6 +25,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.Url
 import io.ktor.http.encodedPath
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.io.files.Path
 import kotlinx.serialization.json.Json
 
 class HttpClientFactory(
@@ -51,7 +52,7 @@ class HttpClientFactory(
 
             install(HttpCache) {
                 val cacheFile = context.cacheDir.resolve("http-cache")
-                publicStorage(FileStorage(cacheFile))
+                publicStorage(FileStorage(Path(cacheFile.path)))
             }
 
             install(HttpTimeout) {

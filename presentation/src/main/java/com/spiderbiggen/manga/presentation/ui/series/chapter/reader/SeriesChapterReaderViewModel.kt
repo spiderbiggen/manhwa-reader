@@ -109,14 +109,14 @@ class SeriesChapterReaderViewModel(
         }
 
     fun toggleFavorite() = suspended {
-        toggleFavorite(seriesId)
+        val _ = toggleFavorite(seriesId)
     }
 
     fun updateReadState() = suspended {
-        setRead(chapterId, true)
+        val _ = setRead(chapterId, true)
     }
 
     fun setReadUpToHere() = suspended {
-        setReadUpToChapter(chapterId)
+        val _ = setReadUpToChapter(chapterId)
     }
 }

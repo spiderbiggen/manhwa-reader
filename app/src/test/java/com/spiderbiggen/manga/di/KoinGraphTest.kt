@@ -14,11 +14,13 @@ import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngine
 import org.junit.Test
+import org.koin.core.annotation.KoinExperimentalAPI
 import org.koin.dsl.module
 import org.koin.test.verify.definition
 import org.koin.test.verify.injectedParameters
 import org.koin.test.verify.verify
 
+@OptIn(KoinExperimentalAPI::class)
 class KoinGraphTest {
     @Test
     fun `given all modules when verified then every constructor dependency is provided`() {
