@@ -1,7 +1,16 @@
 package com.spiderbiggen.manga.presentation.ui.main
 
+import android.Manifest
 import android.graphics.Color
+import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -10,6 +19,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import arrow.core.left
@@ -45,6 +55,8 @@ import com.spiderbiggen.manga.domain.usecase.chapter.GetSurroundingChapters
 import com.spiderbiggen.manga.domain.usecase.favorite.IsFavoriteFlow
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.home.GetHomeShelves
+import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
+import com.spiderbiggen.manga.domain.usecase.push.SchedulePushRegistration
 import com.spiderbiggen.manga.domain.usecase.read.SetRead
 import com.spiderbiggen.manga.domain.usecase.read.SetReadUpToChapter
 import com.spiderbiggen.manga.domain.usecase.release.AppUpdates
@@ -62,6 +74,7 @@ import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
 import com.spiderbiggen.manga.presentation.di.presentationModule
 import com.spiderbiggen.manga.presentation.image.ChapterImageLoaderQualifier
 import com.spiderbiggen.manga.presentation.testing.FakeImagesRule
+import com.spiderbiggen.manga.presentation.testing.FakePushNotificationSettings
 import com.spiderbiggen.manga.presentation.ui.library.FakeFilterSettings
 import com.spiderbiggen.manga.presentation.ui.update.FakeAppUpdates
 import kotlin.time.Instant
@@ -74,6 +87,9 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -81,10 +97,12 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.dsl.module
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 private const val TIMEOUT = 5_000L
 private val time = Instant.fromEpochSeconds(0)
+private val signedInUser = User("id", "reader", "https://example.com/a.jpg", null, time, time)
 
 /** Drives the whole app on fake data, to check that the destinations lead to each other. */
 @Config(qualifiers = "w411dp-h891dp")
@@ -97,7 +115,34 @@ class MainContentTest {
     private val updates = FakeAppUpdates()
     private val sessionEnd = FakeSessionEndNotice()
     private val filters = FakeFilterSettings()
+    private val notificationSettings = FakePushNotificationSettings()
     private val tappedNotifications = Channel<PushDestination>(Channel.BUFFERED)
+    private var registrations = 0
+
+    // Stands in for Android's permission prompt, which answers with this.
+    private var permissionResult = false
+    private val permissionPrompt =
+        object : ActivityResultRegistryOwner {
+            override val activityResultRegistry =
+                object : ActivityResultRegistry() {
+                    override fun <I, O> onLaunch(
+                        requestCode: Int,
+                        contract: ActivityResultContract<I, O>,
+                        input: I,
+                        options: ActivityOptionsCompat?,
+                    ) {
+                        @Suppress("UNCHECKED_CAST")
+                        val _ = dispatchResult(requestCode, permissionResult as O)
+                    }
+                }
+        }
+
+    // Allowed unless a test is about asking for it.
+    @Before
+    fun allowNotifications() {
+        shadowOf(composeTestRule.activity.application)
+            .grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+    }
 
     @After
     fun stopDependencyInjection() {
@@ -152,7 +197,7 @@ class MainContentTest {
 
     @Test
     fun `given a signed in user when leaving the profile pages then they lead back to it`() {
-        user.value = User("id", "reader", "https://example.com/a.jpg", null, time, time)
+        user.value = signedInUser
         start()
 
         composeTestRule.onNodeWithContentDescription("Profile").performClick()
@@ -203,6 +248,81 @@ class MainContentTest {
             runBlocking { SeriesFilter.Favorites in filters.active.first() }
         }
         composeTestRule.onNode(hasText("Library") and hasClickAction()).assertIsSelected()
+    }
+
+    @Test
+    fun `given a signed in user when notifications are turned off then it is saved`() {
+        user.value = signedInUser
+        start()
+
+        composeTestRule.onNodeWithContentDescription("Profile").performClick()
+        waitFor("New chapter notifications")
+        composeTestRule
+            .onNodeWithText("New chapter notifications")
+            .performScrollTo()
+            .assertIsOn()
+            .performClick()
+
+        composeTestRule.waitUntil(TIMEOUT) { !notificationSettings.enabled.value }
+        composeTestRule.onNodeWithText("New chapter notifications").assertIsOff()
+        assertEquals(false, notificationSettings.enabled.value)
+    }
+
+    @Test
+    fun `given notifications are not allowed yet when declined then they are turned off`() {
+        shadowOf(composeTestRule.activity.application)
+            .denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        user.value = signedInUser
+        start()
+
+        waitFor("Know when new chapters are out")
+        click("Not now")
+
+        composeTestRule.waitUntil(TIMEOUT) { !notificationSettings.enabled.value }
+        composeTestRule.onNodeWithText("Know when new chapters are out").assertDoesNotExist()
+    }
+
+    @Test
+    fun `given notifications are allowed from the dialog then the installation registers again`() {
+        permissionResult = true
+        askForNotifications()
+
+        click("Allow")
+
+        composeTestRule.waitUntil(TIMEOUT) { registrations == 1 }
+        assertEquals(true, notificationSettings.enabled.value)
+    }
+
+    @Test
+    fun `given the first prompt is not allowed then notifications are turned off and no more`() {
+        askForNotifications()
+
+        click("Allow")
+
+        composeTestRule.waitUntil(TIMEOUT) { !notificationSettings.enabled.value }
+        assertEquals(true, notificationSettings.permissionRefused.value)
+        assertNull(shadowOf(composeTestRule.activity.application).nextStartedActivity)
+    }
+
+    @Test
+    fun `given Android no longer asks then its notification settings open`() {
+        notificationSettings.permissionRefused.value = true
+        askForNotifications()
+
+        click("Allow")
+
+        assertEquals(
+            Settings.ACTION_APP_NOTIFICATION_SETTINGS,
+            shadowOf(composeTestRule.activity.application).nextStartedActivity?.action,
+        )
+    }
+
+    private fun askForNotifications() {
+        shadowOf(composeTestRule.activity.application)
+            .denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        user.value = signedInUser
+        start()
+        waitFor("Know when new chapters are out")
     }
 
     private fun click(text: String) {
@@ -256,7 +376,11 @@ class MainContentTest {
             )
         }
         val tapped = tappedNotifications.receiveAsFlow()
-        composeTestRule.setContent { MainContent(tapped) }
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides permissionPrompt) {
+                MainContent(tapped)
+            }
+        }
         composeTestRule.waitForIdle()
     }
 
@@ -270,6 +394,8 @@ class MainContentTest {
         single<UpdateAvatar> { UpdateAvatar { Unit.right() } }
         single<ChangePassword> { ChangePassword { _, _ -> Unit.right() } }
         single<SessionEndNotice> { sessionEnd }
+        single<PushNotificationSettings> { notificationSettings }
+        single { SchedulePushRegistration { registrations++ } }
     }
 
     private fun appUseCases() = module {

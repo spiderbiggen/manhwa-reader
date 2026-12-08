@@ -19,5 +19,6 @@ sealed interface ProfileOverviewViewState {
         val updatedAt: Instant,
         val isSynchronizing: Boolean,
         val lastSynchronizationTime: String?,
+        val notificationsEnabled: Boolean = true,
     ) : ProfileOverviewViewState
 }

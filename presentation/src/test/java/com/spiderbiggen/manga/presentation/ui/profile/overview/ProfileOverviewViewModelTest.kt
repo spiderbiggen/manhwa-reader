@@ -10,6 +10,7 @@ import com.spiderbiggen.manga.domain.usecase.user.GetLastSynchronizationTime
 import com.spiderbiggen.manga.domain.usecase.user.GetUser
 import com.spiderbiggen.manga.domain.usecase.user.SynchronizeWithRemote
 import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
+import com.spiderbiggen.manga.presentation.testing.FakePushNotificationSettings
 import com.spiderbiggen.manga.presentation.ui.profile.ProfileNotices
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlin.time.Instant
@@ -76,6 +77,33 @@ class ProfileOverviewViewModelTest {
         opened.cancel()
     }
 
+    @Test
+    fun `given notifications are on when turned off then the choice is saved and shown`() = test {
+        val settings = FakePushNotificationSettings()
+        val viewModel = viewModel(SynchronizeWithRemote { Unit.right() }, settings)
+
+        viewModel.handleNotificationsChange(false)
+        viewModel.state.first {
+            (it as? ProfileOverviewViewState.Authenticated)?.notificationsEnabled == false
+        }
+
+        assertEquals(false, settings.enabled.value)
+    }
+
+    @Test
+    fun `given the choice cannot be saved when changed then it is reported`() = test {
+        val error = AppError.Database.Io(java.io.IOException("disk full"))
+        val viewModel =
+            viewModel(
+                SynchronizeWithRemote { Unit.right() },
+                FakePushNotificationSettings(error),
+            )
+
+        viewModel.handleNotificationsChange(false)
+
+        assertEquals(FormatAppError()(error), viewModel.snackbarFlow.first().message)
+    }
+
     private val ProfileOverviewViewState.isSynchronizing: Boolean
         get() = (this as? ProfileOverviewViewState.Authenticated)?.isSynchronizing == true
 
@@ -83,7 +111,10 @@ class ProfileOverviewViewModelTest {
         withTimeout(5_000) { block() }
     }
 
-    private fun viewModel(synchronize: SynchronizeWithRemote) =
+    private fun viewModel(
+        synchronize: SynchronizeWithRemote,
+        settings: FakePushNotificationSettings = FakePushNotificationSettings(),
+    ) =
         ProfileOverviewViewModel(
             getUser = GetUser { flowOf(user) },
             getLastSynchronizationTime = GetLastSynchronizationTime { flowOf(null) },
@@ -92,5 +123,6 @@ class ProfileOverviewViewModelTest {
             synchronizeWithRemote = synchronize,
             formatAppError = FormatAppError(),
             notices = ProfileNotices(),
+            notificationSettings = settings,
         )
 }

@@ -20,6 +20,7 @@ import io.ktor.client.request.HttpResponseData
 import io.ktor.client.request.header
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
@@ -36,11 +37,13 @@ private const val SESSION =
 
 class UpdatePushRegistrationTest {
     private val store = FakeSessionStore()
+    private val settings = FakePushSettings()
     private val requests = mutableListOf<HttpRequestData>()
     private var installationId = "installation-id"
+    private var permitted = true
 
     @Test
-    fun `given a signed in user when updated then the token of the session is registered`() {
+    fun `given a signed in user when updated then the installation is registered for the session`() {
         val result = update { noContent() }
 
         assertTrue(result.isRight())
@@ -52,7 +55,7 @@ class UpdatePushRegistrationTest {
     }
 
     @Test
-    fun `given the token was rotated when updated then the new one is registered`() {
+    fun `given the installation ID changed when updated then the new one is registered`() {
         installationId = "rotated"
 
         val _ = update { noContent() }
@@ -71,6 +74,37 @@ class UpdatePushRegistrationTest {
 
         assertTrue(result.isRight())
         assertEquals(emptyList<String>(), sent())
+    }
+
+    @Test
+    fun `given notifications are turned off when updated then the registration is removed`() {
+        settings.enabled.value = false
+
+        val result = update { noContent() }
+
+        assertTrue(result.isRight())
+        assertEquals(listOf("""DELETE {"installation_id":"installation-id"}"""), sent())
+    }
+
+    @Test
+    fun `given notifications are turned back on when updated then it is registered again`() {
+        settings.enabled.value = false
+        val _ = update { noContent() }
+        settings.enabled.value = true
+
+        val _ = update { noContent() }
+
+        assertEquals(listOf(HttpMethod.Delete, HttpMethod.Put), requests.map { it.method })
+    }
+
+    @Test
+    fun `given Android does not allow notifications when updated then the registration is removed`() {
+        permitted = false
+
+        val result = update { noContent() }
+
+        assertTrue(result.isRight())
+        assertEquals(listOf("""DELETE {"installation_id":"installation-id"}"""), sent())
     }
 
     @Test
@@ -101,7 +135,7 @@ class UpdatePushRegistrationTest {
     }
 
     @Test
-    fun `given the token is refused when updated then it is a bad request`() {
+    fun `given the installation ID is refused when updated then it is a bad request`() {
         val result = update { respond("", HttpStatusCode.BadRequest) }
 
         assertTrue(result.leftOrNull() is AppError.Remote.BadRequest)
@@ -133,7 +167,9 @@ class UpdatePushRegistrationTest {
         UpdatePushRegistration(
                 PushRegistrationServiceImpl(client),
                 store,
+                settings,
                 InstallationIdSource { installationId },
+                NotificationPermission { permitted },
             )
             .invoke()
     }

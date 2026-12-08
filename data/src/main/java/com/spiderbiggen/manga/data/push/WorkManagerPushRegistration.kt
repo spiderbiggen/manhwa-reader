@@ -23,7 +23,7 @@ internal class WorkManagerPushRegistration(private val workManager: WorkManager)
                 )
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, BACKOFF_SECONDS, TimeUnit.SECONDS)
                 .build()
-        // A newer attempt replaces one that is still waiting.
+        // One queue for adding and removing, so that an older attempt cannot undo a newer one.
         val _ = workManager.enqueueUniqueWork(UNIQUE_WORK_NAME, ExistingWorkPolicy.REPLACE, request)
     }
 }

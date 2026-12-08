@@ -53,7 +53,7 @@ class PushRegistrationWorkerTest {
     }
 
     @Test
-    fun `given the server accepts the token when run then it succeeds`() {
+    fun `given the server accepts the installation when run then it succeeds`() {
         val service = RecordingRegistrationService()
 
         assertEquals(ListenableWorker.Result.success(), run(service))
@@ -72,7 +72,9 @@ class PushRegistrationWorkerTest {
             UpdatePushRegistration(
                 service,
                 FakeSessionStore(),
+                FakePushSettings(),
                 InstallationIdSource { "installation-id" },
+                NotificationPermission { true },
             )
         val factory =
             object : WorkerFactory() {

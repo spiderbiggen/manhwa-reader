@@ -26,7 +26,7 @@ internal class PushRegistrationWorker(
             .toWorkResult()
 }
 
-/** Tries again later, unless the server said that the token itself is unusable. */
+/** Tries again later, unless the server said that the installation ID itself is unusable. */
 internal fun Either<AppError, Unit>.toWorkResult(): ListenableWorker.Result =
     fold(
         ifLeft = {
