@@ -1,7 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.update
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,11 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.design.components.card.ContentCard
 import com.spiderbiggen.manga.design.components.card.ContentCardDefaults
-import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.presentation.R
 
 /** A tonal card that tells the user a new version exists, or that the app was just updated. */
@@ -52,22 +49,5 @@ fun UpdateNoticeCard(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_dismiss)) }
             Button(onClick = onShowChangelog) { Text(stringResource(R.string.update_whats_new)) }
         }
-    }
-}
-
-@PreviewLightDark
-@Composable
-private fun UpdateNoticeCardPreview() = InkyTheme {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        UpdateNoticeCard(
-            notice = UpdateNoticeViewData.Available("1.34.0", "https://example.com/app.apk"),
-            onDismiss = {},
-            onShowChangelog = {},
-        )
-        UpdateNoticeCard(
-            notice = UpdateNoticeViewData.Updated("1.34.0"),
-            onDismiss = {},
-            onShowChangelog = {},
-        )
     }
 }

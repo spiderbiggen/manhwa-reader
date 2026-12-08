@@ -204,6 +204,7 @@ CI runs these checks for every pull request; see `.github/workflows/ci_check.yam
 ### Coverage
 - Kover `0.9.11` is the project coverage engine; `./gradlew coverage` runs host unit tests and generates the aggregate XML and HTML reports.
 - Reports are written to `build/reports/coverage/coverage.xml` and `build/reports/coverage/html/index.html`.
+- Put Compose previews and their sample data in a `*Previews.kt` file next to the code they preview. Kover excludes preview code by that file name, `PreviewParameterProvider` implementations by type, and other sample data by a `PreviewData` name suffix.
 - Generated classes and Compose previews are excluded, together with the narrow `presentation/framework/adapter` Sonar boundary for passive Compose or Android system integrations.
 - `com.spiderbiggen.manga.presentation.coverage.CoverageExcluded` is an explicit reviewed marker for adapter declarations only; never mark ViewModels, state mapping, repositories, domain logic, or behavioral UI code, and extract and test pure decisions before excluding a wrapper.
 - SonarCloud consumes the aggregate XML report and owns the 80% new-code quality gate.

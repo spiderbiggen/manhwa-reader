@@ -3,26 +3,15 @@ package com.spiderbiggen.manga.presentation.ui.profile.overview
 import android.net.Uri
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.tooling.preview.PreviewDynamicColors
-import androidx.compose.ui.tooling.preview.PreviewFontScale
-import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.presentation.ui.main.LocalAppVersion
-import com.spiderbiggen.manga.presentation.ui.profile.auth.PreviewAuthScreens
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
-import kotlin.time.Instant
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 /** Where the profile can lead. */
 @Immutable
@@ -85,7 +74,7 @@ fun ProfileOverview(
 }
 
 @Composable
-private fun ProfileOverviewContent(
+internal fun ProfileOverviewContent(
     state: ProfileOverviewViewState,
     covers: ImmutableList<String>,
     snackbarHostState: SnackbarHostState,
@@ -116,43 +105,4 @@ private fun ProfileOverviewContent(
             )
         }
     }
-}
-
-@PreviewAuthScreens
-@PreviewLightDark
-@PreviewDynamicColors
-@PreviewFontScale
-@Composable
-private fun ProfileOverviewPreview(
-    @PreviewParameter(ProfileOverviewStatePreviewProvider::class) state: ProfileOverviewViewState
-) = InkyTheme {
-    CompositionLocalProvider(LocalAppVersion provides "1.23.0 (66)") {
-        ProfileOverviewContent(
-            state = state,
-            covers = persistentListOf(),
-            snackbarHostState = remember { SnackbarHostState() },
-        )
-    }
-}
-
-private class ProfileOverviewStatePreviewProvider :
-    PreviewParameterProvider<ProfileOverviewViewState> {
-    private val authenticated =
-        ProfileOverviewViewState.Authenticated(
-            id = "",
-            name = "inky_reader",
-            email = "reader@example.com",
-            isUpdatingAvatar = false,
-            avatarUrl = "example.com",
-            updatedAt = Instant.fromEpochSeconds(0),
-            isSynchronizing = false,
-            lastSynchronizationTime = "today at 14:32",
-        )
-    override val values =
-        sequenceOf(
-            authenticated,
-            authenticated.copy(isUpdatingAvatar = true, isSynchronizing = true),
-            authenticated.copy(email = null, lastSynchronizationTime = null),
-            ProfileOverviewViewState.Unknown,
-        )
 }

@@ -11,15 +11,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.spiderbiggen.manga.design.components.skeleton.SkeletonBlock
-import com.spiderbiggen.manga.design.theme.InkyTheme
 
 /**
  * The home screen before any shelf has data: a hero and two shelves of covers that take the same
@@ -87,9 +84,3 @@ private val HEADER_WIDTH = 160.dp
 private val HEADER_HEIGHT = 24.dp
 private val TEXT_HEIGHT = 14.dp
 private const val COVERS_PER_ROW = 4
-
-@PreviewLightDark
-@Composable
-private fun HomeSkeletonPreview() {
-    InkyTheme { Surface { HomeSkeleton(Modifier.padding(vertical = 16.dp)) } }
-}
