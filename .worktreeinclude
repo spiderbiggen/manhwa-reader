@@ -1,0 +1,5 @@
+# Untracked files Claude Code copies into the worktrees it creates.
+# Keep in step with .githooks/post-checkout, which covers `git worktree add`.
+local.properties
+app/google-services.json
+.claude/settings.local.json
