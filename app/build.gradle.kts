@@ -114,6 +114,7 @@ dependencies {
 
     // Coroutines
     implementation(libs.kotlinX.coroutines.android)
+    implementation(libs.kotlinX.coroutines.playServices)
 
     // Viewmodel
     implementation(libs.androidX.lifecycle.viewmodel.compose)

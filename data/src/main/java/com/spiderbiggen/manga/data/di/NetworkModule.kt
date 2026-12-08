@@ -4,12 +4,12 @@ import com.spiderbiggen.manga.data.source.remote.AppReleaseService
 import com.spiderbiggen.manga.data.source.remote.AuthService
 import com.spiderbiggen.manga.data.source.remote.HttpClientFactory
 import com.spiderbiggen.manga.data.source.remote.HttpLogger
-import com.spiderbiggen.manga.data.source.remote.PushTokenService
+import com.spiderbiggen.manga.data.source.remote.PushRegistrationService
 import com.spiderbiggen.manga.data.source.remote.SeriesService
 import com.spiderbiggen.manga.data.source.remote.UserService
 import com.spiderbiggen.manga.data.source.remote.impl.AppReleaseServiceImpl
 import com.spiderbiggen.manga.data.source.remote.impl.AuthServiceImpl
-import com.spiderbiggen.manga.data.source.remote.impl.PushTokenServiceImpl
+import com.spiderbiggen.manga.data.source.remote.impl.PushRegistrationServiceImpl
 import com.spiderbiggen.manga.data.source.remote.impl.SeriesServiceImpl
 import com.spiderbiggen.manga.data.source.remote.impl.UserServiceImpl
 import io.ktor.client.plugins.logging.Logger
@@ -42,5 +42,5 @@ val networkModule = module {
     singleOf(::AppReleaseServiceImpl) bind AppReleaseService::class
     singleOf(::AuthServiceImpl) bind AuthService::class
     singleOf(::UserServiceImpl) bind UserService::class
-    singleOf(::PushTokenServiceImpl) bind PushTokenService::class
+    singleOf(::PushRegistrationServiceImpl) bind PushRegistrationService::class
 }

@@ -4,10 +4,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RegisterPushTokenBody(
+data class RegisterPushBody(
     @SerialName("installation_id") val installationId: String,
     @SerialName("refresh_token") val refreshToken: String,
 )
 
-@Serializable
-data class RemovePushTokenBody(@SerialName("installation_id") val installationId: String)
+@Serializable data class RemovePushBody(@SerialName("installation_id") val installationId: String)

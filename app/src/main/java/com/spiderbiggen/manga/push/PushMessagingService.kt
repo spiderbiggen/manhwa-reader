@@ -12,12 +12,12 @@ import java.util.UUID
 import kotlinx.coroutines.runBlocking
 import org.koin.android.ext.android.inject
 
-private const val TOKEN_LOG_TAG = "PushToken"
+private const val LOG_TAG = "PushToken"
 
 /** Logs the ID that a test message can be sent to. Never in a release build. */
-internal fun logPushToken(token: String) {
+internal fun logInstallationId(installationId: String) {
     if (BuildConfig.DEBUG) {
-        val _ = Log.d(TOKEN_LOG_TAG, token)
+        val _ = Log.d(LOG_TAG, installationId)
     }
 }
 
@@ -29,7 +29,7 @@ class PushMessagingService : FirebaseMessagingService() {
     private val shouldShowPush: ShouldShowPush by inject()
 
     override fun onRegistered(installationId: String) {
-        logPushToken(installationId)
+        logInstallationId(installationId)
         schedulePushRegistration()
     }
 

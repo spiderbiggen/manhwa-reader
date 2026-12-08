@@ -11,7 +11,7 @@ import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
-import com.spiderbiggen.manga.data.source.remote.PushTokenService
+import com.spiderbiggen.manga.data.source.remote.PushRegistrationService
 import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
 import java.io.IOException
 import kotlinx.coroutines.runBlocking
@@ -19,15 +19,16 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 
-private class RecordingPushTokenService(private val failure: Exception? = null) : PushTokenService {
+private class RecordingRegistrationService(private val failure: Exception? = null) :
+    PushRegistrationService {
     val registered = mutableListOf<String>()
 
-    override suspend fun register(token: String, refreshToken: String) {
+    override suspend fun register(installationId: String, refreshToken: String) {
         failure?.let { throw it }
-        registered += token
+        registered += installationId
     }
 
-    override suspend fun remove(token: String) = error("not used")
+    override suspend fun remove(installationId: String) = error("not used")
 }
 
 @RunWith(AndroidJUnit4::class)
@@ -53,25 +54,25 @@ class PushRegistrationWorkerTest {
 
     @Test
     fun `given the server accepts the token when run then it succeeds`() {
-        val service = RecordingPushTokenService()
+        val service = RecordingRegistrationService()
 
         assertEquals(ListenableWorker.Result.success(), run(service))
-        assertEquals(listOf("push-token"), service.registered)
+        assertEquals(listOf("installation-id"), service.registered)
     }
 
     @Test
     fun `given there is no connection when run then it is tried again`() {
-        val service = RecordingPushTokenService(IOException("offline"))
+        val service = RecordingRegistrationService(IOException("offline"))
 
         assertEquals(ListenableWorker.Result.retry(), run(service))
     }
 
-    private fun run(service: PushTokenService): ListenableWorker.Result = runBlocking {
+    private fun run(service: PushRegistrationService): ListenableWorker.Result = runBlocking {
         val update =
             UpdatePushRegistration(
                 service,
                 FakeSessionStore(),
-                PushTokenSource { "push-token" },
+                InstallationIdSource { "installation-id" },
             )
         val factory =
             object : WorkerFactory() {

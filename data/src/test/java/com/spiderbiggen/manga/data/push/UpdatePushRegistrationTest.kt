@@ -1,6 +1,6 @@
 package com.spiderbiggen.manga.data.push
 
-import com.spiderbiggen.manga.data.source.remote.impl.PushTokenServiceImpl
+import com.spiderbiggen.manga.data.source.remote.impl.PushRegistrationServiceImpl
 import com.spiderbiggen.manga.data.source.remote.refreshSession
 import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
 import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
@@ -37,7 +37,7 @@ private const val SESSION =
 class UpdatePushRegistrationTest {
     private val store = FakeSessionStore()
     private val requests = mutableListOf<HttpRequestData>()
-    private var pushToken = "push-token"
+    private var installationId = "installation-id"
 
     @Test
     fun `given a signed in user when updated then the token of the session is registered`() {
@@ -45,7 +45,7 @@ class UpdatePushRegistrationTest {
 
         assertTrue(result.isRight())
         assertEquals(
-            listOf("""PUT {"installation_id":"push-token","refresh_token":"refresh-token"}"""),
+            listOf("""PUT {"installation_id":"installation-id","refresh_token":"refresh-token"}"""),
             sent(),
         )
         assertEquals("/api/v2/users/push-registration", requests.single().url.encodedPath)
@@ -53,7 +53,7 @@ class UpdatePushRegistrationTest {
 
     @Test
     fun `given the token was rotated when updated then the new one is registered`() {
-        pushToken = "rotated"
+        installationId = "rotated"
 
         val _ = update { noContent() }
 
@@ -86,7 +86,7 @@ class UpdatePushRegistrationTest {
 
         assertTrue(result.isRight())
         assertEquals(
-            """PUT {"installation_id":"push-token","refresh_token":"refresh-token"}""",
+            """PUT {"installation_id":"installation-id","refresh_token":"refresh-token"}""",
             sent().last(),
         )
         assertEquals(0, store.clearCount)
@@ -131,9 +131,9 @@ class UpdatePushRegistrationTest {
                 }
             }
         UpdatePushRegistration(
-                PushTokenServiceImpl(client),
+                PushRegistrationServiceImpl(client),
                 store,
-                PushTokenSource { pushToken },
+                InstallationIdSource { installationId },
             )
             .invoke()
     }
