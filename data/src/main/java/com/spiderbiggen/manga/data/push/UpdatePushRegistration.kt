@@ -6,18 +6,28 @@ import com.spiderbiggen.manga.data.source.local.repository.SessionStore
 import com.spiderbiggen.manga.data.source.remote.PushTokenService
 import com.spiderbiggen.manga.data.usecase.appError
 import com.spiderbiggen.manga.domain.model.AppError
+import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
+import kotlinx.coroutines.flow.first
 
 /**
- * Registers the push token of the session. There is nothing to do while signed out, as logging out
- * already drops the token on the server.
+ * Registers the push token of the session, or removes it when notifications are turned off. There
+ * is nothing to do while signed out, as logging out already drops the token on the server.
  */
 class UpdatePushRegistration(
     private val service: PushTokenService,
     private val sessionStore: SessionStore,
+    private val settings: PushNotificationSettings,
     private val tokenSource: PushTokenSource,
 ) {
     suspend operator fun invoke(): Either<AppError, Unit> = either {
         val refreshToken = sessionStore.getRefreshToken().bind()?.token ?: return@either
-        appError { service.register(tokenSource.current(), refreshToken) }
+        appError {
+            val token = tokenSource.current()
+            if (settings.enabled.first()) {
+                service.register(token, refreshToken)
+            } else {
+                service.remove(token)
+            }
+        }
     }
 }

@@ -30,6 +30,7 @@ internal data class ProfileActions(
     val onChangePassword: () -> Unit = {},
     val onChangelog: () -> Unit = {},
     val onSignOut: () -> Unit = {},
+    val onNotificationsChange: (Boolean) -> Unit = {},
 )
 
 @Suppress("ModifierMissing")
@@ -69,6 +70,7 @@ fun ProfileOverview(
                 onChangePassword = navigation.onChangePassword,
                 onChangelog = navigation.onChangelog,
                 onSignOut = viewModel::handleLogout,
+                onNotificationsChange = viewModel::handleNotificationsChange,
             ),
     )
 }
@@ -97,6 +99,7 @@ internal fun ProfileOverviewContent(
                 state = SyncState(account.isSynchronizing, account.lastSynchronizationTime),
                 onSyncClick = actions.onSync,
             )
+            NotificationRows(account.notificationsEnabled, actions.onNotificationsChange)
             AccountRows(actions.onChangePassword, actions.onSignOut)
             AboutRows(
                 version = LocalAppVersion.current,

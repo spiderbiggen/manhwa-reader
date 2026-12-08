@@ -925,6 +925,15 @@ private fun com.spiderbiggen.manga.presentation.ui.profile.overview.ChangelogTra
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
+internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.NotificationRows(enabled: kotlin.Boolean, onChange: kotlin.Function1<kotlin.Boolean, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - enabled: STABLE (primitive type)
+    - onChange: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+
+@Composable
 internal fun com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileAvatar(state: com.spiderbiggen.manga.presentation.ui.profile.overview.ProfileOverviewViewState.Authenticated, onChangeAvatar: kotlin.Function1<android.net.Uri, kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true

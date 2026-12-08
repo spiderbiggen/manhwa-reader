@@ -11,9 +11,14 @@ import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
+import arrow.core.Either
+import arrow.core.right
 import com.spiderbiggen.manga.data.source.remote.PushTokenService
 import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
+import com.spiderbiggen.manga.domain.model.AppError
+import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
 import java.io.IOException
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -28,6 +33,12 @@ private class RecordingPushTokenService(private val failure: Exception? = null) 
     }
 
     override suspend fun remove(token: String) = error("not used")
+}
+
+private object NotificationsOn : PushNotificationSettings {
+    override val enabled = flowOf(true)
+
+    override suspend fun setEnabled(enabled: Boolean): Either<AppError, Unit> = Unit.right()
 }
 
 @RunWith(AndroidJUnit4::class)
@@ -71,6 +82,7 @@ class PushRegistrationWorkerTest {
             UpdatePushRegistration(
                 service,
                 FakeSessionStore(),
+                NotificationsOn,
                 PushTokenSource { "push-token" },
             )
         val factory =

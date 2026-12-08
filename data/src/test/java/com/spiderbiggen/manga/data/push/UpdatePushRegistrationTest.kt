@@ -1,10 +1,13 @@
 package com.spiderbiggen.manga.data.push
 
+import arrow.core.Either
+import arrow.core.right
 import com.spiderbiggen.manga.data.source.remote.impl.PushTokenServiceImpl
 import com.spiderbiggen.manga.data.source.remote.refreshSession
 import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
 import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
 import com.spiderbiggen.manga.domain.model.AppError
+import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -20,9 +23,11 @@ import io.ktor.client.request.HttpResponseData
 import io.ktor.client.request.header
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -34,8 +39,18 @@ private const val SESSION =
         """"refresh_token":{"token":"refresh-token","expires_at":"2027-01-01T00:00:00Z"},""" +
         """"token_type":"Bearer"}"""
 
+private class FakeSettings : PushNotificationSettings {
+    override val enabled = MutableStateFlow(true)
+
+    override suspend fun setEnabled(enabled: Boolean): Either<AppError, Unit> {
+        this.enabled.value = enabled
+        return Unit.right()
+    }
+}
+
 class UpdatePushRegistrationTest {
     private val store = FakeSessionStore()
+    private val settings = FakeSettings()
     private val requests = mutableListOf<HttpRequestData>()
     private var pushToken = "push-token"
 
@@ -68,6 +83,27 @@ class UpdatePushRegistrationTest {
 
         assertTrue(result.isRight())
         assertEquals(emptyList<String>(), sent())
+    }
+
+    @Test
+    fun `given notifications are turned off when updated then the token is removed`() {
+        settings.enabled.value = false
+
+        val result = update { noContent() }
+
+        assertTrue(result.isRight())
+        assertEquals(listOf("""DELETE {"token":"push-token"}"""), sent())
+    }
+
+    @Test
+    fun `given notifications are turned back on when updated then the token is registered`() {
+        settings.enabled.value = false
+        val _ = update { noContent() }
+        settings.enabled.value = true
+
+        val _ = update { noContent() }
+
+        assertEquals(listOf(HttpMethod.Delete, HttpMethod.Put), requests.map { it.method })
     }
 
     @Test
@@ -130,6 +166,7 @@ class UpdatePushRegistrationTest {
         UpdatePushRegistration(
                 PushTokenServiceImpl(client),
                 store,
+                settings,
                 PushTokenSource { pushToken },
             )
             .invoke()

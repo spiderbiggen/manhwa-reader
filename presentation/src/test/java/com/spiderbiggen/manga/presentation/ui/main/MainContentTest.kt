@@ -2,6 +2,8 @@ package com.spiderbiggen.manga.presentation.ui.main
 
 import android.graphics.Color
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -45,6 +47,7 @@ import com.spiderbiggen.manga.domain.usecase.chapter.GetSurroundingChapters
 import com.spiderbiggen.manga.domain.usecase.favorite.IsFavoriteFlow
 import com.spiderbiggen.manga.domain.usecase.favorite.ToggleFavorite
 import com.spiderbiggen.manga.domain.usecase.home.GetHomeShelves
+import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
 import com.spiderbiggen.manga.domain.usecase.read.SetRead
 import com.spiderbiggen.manga.domain.usecase.read.SetReadUpToChapter
 import com.spiderbiggen.manga.domain.usecase.release.AppUpdates
@@ -62,6 +65,7 @@ import com.spiderbiggen.manga.domain.usecase.user.profile.UpdateAvatar
 import com.spiderbiggen.manga.presentation.di.presentationModule
 import com.spiderbiggen.manga.presentation.image.ChapterImageLoaderQualifier
 import com.spiderbiggen.manga.presentation.testing.FakeImagesRule
+import com.spiderbiggen.manga.presentation.testing.FakePushNotificationSettings
 import com.spiderbiggen.manga.presentation.ui.library.FakeFilterSettings
 import com.spiderbiggen.manga.presentation.ui.update.FakeAppUpdates
 import kotlin.time.Instant
@@ -74,6 +78,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -97,6 +102,7 @@ class MainContentTest {
     private val updates = FakeAppUpdates()
     private val sessionEnd = FakeSessionEndNotice()
     private val filters = FakeFilterSettings()
+    private val notificationSettings = FakePushNotificationSettings()
     private val tappedNotifications = Channel<PushDestination>(Channel.BUFFERED)
 
     @After
@@ -205,6 +211,24 @@ class MainContentTest {
         composeTestRule.onNode(hasText("Library") and hasClickAction()).assertIsSelected()
     }
 
+    @Test
+    fun `given a signed in user when notifications are turned off then it is saved`() {
+        user.value = User("id", "reader", "https://example.com/a.jpg", null, time, time)
+        start()
+
+        composeTestRule.onNodeWithContentDescription("Profile").performClick()
+        waitFor("New chapter notifications")
+        composeTestRule
+            .onNodeWithText("New chapter notifications")
+            .performScrollTo()
+            .assertIsOn()
+            .performClick()
+
+        composeTestRule.waitUntil(TIMEOUT) { !notificationSettings.enabled.value }
+        composeTestRule.onNodeWithText("New chapter notifications").assertIsOff()
+        assertEquals(false, notificationSettings.enabled.value)
+    }
+
     private fun click(text: String) {
         composeTestRule.onNodeWithText(text).performClick()
         composeTestRule.waitForIdle()
@@ -270,6 +294,7 @@ class MainContentTest {
         single<UpdateAvatar> { UpdateAvatar { Unit.right() } }
         single<ChangePassword> { ChangePassword { _, _ -> Unit.right() } }
         single<SessionEndNotice> { sessionEnd }
+        single<PushNotificationSettings> { notificationSettings }
     }
 
     private fun appUseCases() = module {
