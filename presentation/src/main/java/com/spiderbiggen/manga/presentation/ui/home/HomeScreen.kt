@@ -5,13 +5,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -156,25 +152,21 @@ private fun Placeholder(
     onDismissUpdate: () -> Unit,
     onChangelogClick: () -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable () -> Unit,
 ) {
-    BoxWithConstraints(modifier.fillMaxSize()) {
-        Column(
-            modifier =
-                Modifier.fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(min = maxHeight)
-        ) {
-            if (updateNotice != null) {
-                UpdateNoticeCard(
-                    notice = updateNotice,
-                    onDismiss = onDismissUpdate,
-                    onShowChangelog = onChangelogClick,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-                )
-            }
-            content()
+    Column(
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = if (updateNotice == null) Arrangement.Center else Arrangement.Top,
+    ) {
+        if (updateNotice != null) {
+            UpdateNoticeCard(
+                notice = updateNotice,
+                onDismiss = onDismissUpdate,
+                onShowChangelog = onChangelogClick,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            )
         }
+        content()
     }
 }
 
@@ -190,14 +182,13 @@ private fun LoadingShelves(modifier: Modifier = Modifier) {
     )
 }
 
-/** A message in the middle of the space that is left. */
+/** A centred message about missing shelves, with an optional action. */
 @Composable
-private fun ColumnScope.Message(
+private fun Message(
     text: String,
     detail: String? = null,
     action: (@Composable () -> Unit)? = null,
 ) {
-    Spacer(Modifier.weight(1f))
     Column(
         modifier = Modifier.fillMaxWidth().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -213,5 +204,4 @@ private fun ColumnScope.Message(
         }
         action?.invoke()
     }
-    Spacer(Modifier.weight(1f))
 }
