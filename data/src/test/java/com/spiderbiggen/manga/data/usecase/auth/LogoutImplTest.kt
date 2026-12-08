@@ -15,7 +15,9 @@ class LogoutImplTest {
         runBlocking {
             val sessionStore = FakeSessionStore()
             val bearerTokenResetter = FakeBearerTokenResetter()
-            val result = logout(sessionStore, bearerTokenResetter).invoke()
+            val logout = logoutUseCase(sessionStore, bearerTokenResetter)
+
+            val result = logout()
 
             assertTrue(result.isRight())
             assertEquals(1, bearerTokenResetter.resetCount)
@@ -27,13 +29,10 @@ class LogoutImplTest {
         runBlocking {
             val sessionStore = FakeSessionStore()
             val bearerTokenResetter = FakeBearerTokenResetter()
-            val result =
-                logout(
-                        sessionStore,
-                        bearerTokenResetter,
-                        IOException("network unavailable"),
-                    )
-                    .invoke()
+            val logout =
+                logoutUseCase(sessionStore, bearerTokenResetter, IOException("network unavailable"))
+
+            val result = logout()
 
             assertTrue(result.isRight())
             assertEquals(1, bearerTokenResetter.resetCount)
@@ -46,14 +45,15 @@ class LogoutImplTest {
             val sessionStore = FakeSessionStore()
             val bearerTokenResetter = FakeBearerTokenResetter()
 
+            val logout =
+                logoutUseCase(
+                    sessionStore,
+                    bearerTokenResetter,
+                    CancellationException("cancelled"),
+                )
+
             try {
-                val _ =
-                    logout(
-                            sessionStore,
-                            bearerTokenResetter,
-                            CancellationException("cancelled"),
-                        )
-                        .invoke()
+                val _ = logout()
                 throw AssertionError("Expected cancellation")
             } catch (_: CancellationException) {
                 assertEquals(1, bearerTokenResetter.resetCount)
@@ -61,7 +61,7 @@ class LogoutImplTest {
             }
         }
 
-    private fun logout(
+    private fun logoutUseCase(
         sessionStore: SessionStore,
         bearerTokenResetter: BearerTokenResetter,
         logoutException: Throwable? = null,

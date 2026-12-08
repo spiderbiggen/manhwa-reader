@@ -34,7 +34,10 @@ import com.spiderbiggen.manga.presentation.ui.series.chapter.list.navigation.Ser
 import com.spiderbiggen.manga.presentation.usecases.FormatAppError
 import kotlin.time.Instant
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -149,15 +152,10 @@ class SeriesChapterListScreenTest {
                 updatedAt = Instant.parse("2024-01-01T00:00:00Z"),
             )
         val viewModel =
-            SeriesChapterListViewModel(
-                navKey = SeriesChapterListRoute(SeriesId("series")),
+            viewModel(
                 getOverviewChapters =
                     GetOverviewChapters { flowOf(listOf(ChapterForOverview(chapter, false))) },
-                getSeries = GetSeries { flowOf(null) },
-                toggleFavorite = ToggleFavorite { false.right() },
                 updateChaptersFromRemote = UpdateChaptersFromRemote { _, _ -> error.left() },
-                mapChapterRowData = MapChapterRowData(),
-                formatAppError = FormatAppError(),
             )
         composeTestRule.setContent {
             InkyTheme {
@@ -176,6 +174,40 @@ class SeriesChapterListScreenTest {
             timeoutMillis = 5_000,
         )
     }
+
+    @Test
+    fun `given a view model when favorite is toggled then its series is toggled`() = runBlocking {
+        val toggled = CompletableDeferred<SeriesId>()
+        val viewModel =
+            viewModel(
+                toggleFavorite =
+                    ToggleFavorite { id ->
+                        val _ = toggled.complete(id)
+                        true.right()
+                    }
+            )
+
+        viewModel.onToggleFavorite()
+
+        assertEquals(SeriesId("series"), withTimeout(5_000) { toggled.await() })
+    }
+
+    private fun viewModel(
+        getOverviewChapters: GetOverviewChapters = GetOverviewChapters { flowOf(emptyList()) },
+        toggleFavorite: ToggleFavorite = ToggleFavorite { false.right() },
+        updateChaptersFromRemote: UpdateChaptersFromRemote = UpdateChaptersFromRemote { _, _ ->
+            Unit.right()
+        },
+    ) =
+        SeriesChapterListViewModel(
+            navKey = SeriesChapterListRoute(SeriesId("series")),
+            getOverviewChapters = getOverviewChapters,
+            getSeries = GetSeries { flowOf(null) },
+            toggleFavorite = toggleFavorite,
+            updateChaptersFromRemote = updateChaptersFromRemote,
+            mapChapterRowData = MapChapterRowData(),
+            formatAppError = FormatAppError(),
+        )
 
     private fun ComposeTestRule.onFab(label: String) =
         onNode(hasClickAction() and hasContentDescription(label, substring = true))
