@@ -15,17 +15,17 @@ import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
 @Config(application = Application::class)
-class FirebasePushTokenSourceTest {
+class FirebaseInstallationIdSourceTest {
     private val task = TaskCompletionSource<String>()
-    private val source = FirebasePushTokenSource { task.task }
+    private val source = FirebaseInstallationIdSource { task.task }
 
     @Test
-    fun `given Firebase has a token when asked then it is returned`() {
-        assertEquals("push-token", current { task.setResult("push-token") }.getOrNull())
+    fun `given Firebase has an installation ID when asked then it is returned`() {
+        assertEquals("installation-id", current { task.setResult("installation-id") }.getOrNull())
     }
 
     @Test
-    fun `given Firebase has no token when asked then it fails`() {
+    fun `given Firebase has no installation ID when asked then it fails`() {
         val error = IOException("unavailable")
 
         assertEquals(error.message, current { task.setException(error) }.exceptionOrNull()?.message)

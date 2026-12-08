@@ -6,12 +6,12 @@ import androidx.compose.runtime.tooling.ComposeStackTraceMode
 import com.google.firebase.installations.FirebaseInstallations
 import com.spiderbiggen.manga.data.di.InstalledVersion
 import com.spiderbiggen.manga.data.di.dataModule
+import com.spiderbiggen.manga.data.push.InstallationIdSource
 import com.spiderbiggen.manga.data.push.NotificationPermission
-import com.spiderbiggen.manga.data.push.PushTokenSource
 import com.spiderbiggen.manga.presentation.di.presentationModule
 import com.spiderbiggen.manga.push.AndroidNotificationPermission
-import com.spiderbiggen.manga.push.FirebasePushTokenSource
-import com.spiderbiggen.manga.push.logPushToken
+import com.spiderbiggen.manga.push.FirebaseInstallationIdSource
+import com.spiderbiggen.manga.push.logInstallationId
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.androidx.workmanager.koin.workManagerFactory
@@ -33,7 +33,7 @@ class InkyApp : Application() {
 
         // FCM only reports the ID when it registers, which is not on every start.
         if (BuildConfig.DEBUG) {
-            val _ = FirebaseInstallations.getInstance().id.addOnSuccessListener(::logPushToken)
+            val _ = FirebaseInstallations.getInstance().id.addOnSuccessListener(::logInstallationId)
         }
     }
 }
@@ -41,6 +41,6 @@ class InkyApp : Application() {
 /** What only the application knows, since the build configuration lives in this module. */
 internal val appModule = module {
     single(named<InstalledVersion>()) { BuildConfig.VERSION_NAME.removeSuffix("-debug") }
-    single<PushTokenSource> { FirebasePushTokenSource() }
+    single<InstallationIdSource> { FirebaseInstallationIdSource() }
     single<NotificationPermission> { AndroidNotificationPermission(androidContext()) }
 }

@@ -94,6 +94,7 @@ import org.robolectric.annotation.Config
 
 private const val TIMEOUT = 5_000L
 private val time = Instant.fromEpochSeconds(0)
+private val signedInUser = User("id", "reader", "https://example.com/a.jpg", null, time, time)
 
 /** Drives the whole app on fake data, to check that the destinations lead to each other. */
 @Config(qualifiers = "w411dp-h891dp")
@@ -169,7 +170,7 @@ class MainContentTest {
 
     @Test
     fun `given a signed in user when leaving the profile pages then they lead back to it`() {
-        user.value = User("id", "reader", "https://example.com/a.jpg", null, time, time)
+        user.value = signedInUser
         start()
 
         composeTestRule.onNodeWithContentDescription("Profile").performClick()
@@ -224,7 +225,7 @@ class MainContentTest {
 
     @Test
     fun `given a signed in user when notifications are turned off then it is saved`() {
-        user.value = User("id", "reader", "https://example.com/a.jpg", null, time, time)
+        user.value = signedInUser
         start()
 
         composeTestRule.onNodeWithContentDescription("Profile").performClick()
@@ -244,7 +245,7 @@ class MainContentTest {
     fun `given notifications are not allowed yet when declined then they are turned off`() {
         shadowOf(composeTestRule.activity.application)
             .denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
-        user.value = User("id", "reader", "https://example.com/a.jpg", null, time, time)
+        user.value = signedInUser
         start()
 
         waitFor("Know when new chapters are out")

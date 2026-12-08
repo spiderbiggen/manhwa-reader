@@ -1,13 +1,10 @@
 package com.spiderbiggen.manga.data.push
 
-import arrow.core.Either
-import arrow.core.right
-import com.spiderbiggen.manga.data.source.remote.impl.PushTokenServiceImpl
+import com.spiderbiggen.manga.data.source.remote.impl.PushRegistrationServiceImpl
 import com.spiderbiggen.manga.data.source.remote.refreshSession
 import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
 import com.spiderbiggen.manga.data.usecase.auth.SessionEndFlag
 import com.spiderbiggen.manga.domain.model.AppError
-import com.spiderbiggen.manga.domain.usecase.push.PushNotificationSettings
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -27,7 +24,6 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -39,37 +35,28 @@ private const val SESSION =
         """"refresh_token":{"token":"refresh-token","expires_at":"2027-01-01T00:00:00Z"},""" +
         """"token_type":"Bearer"}"""
 
-private class FakeSettings : PushNotificationSettings {
-    override val enabled = MutableStateFlow(true)
-
-    override suspend fun setEnabled(enabled: Boolean): Either<AppError, Unit> {
-        this.enabled.value = enabled
-        return Unit.right()
-    }
-}
-
 class UpdatePushRegistrationTest {
     private val store = FakeSessionStore()
-    private val settings = FakeSettings()
+    private val settings = FakePushSettings()
     private val requests = mutableListOf<HttpRequestData>()
-    private var pushToken = "push-token"
+    private var installationId = "installation-id"
     private var permitted = true
 
     @Test
-    fun `given a signed in user when updated then the token of the session is registered`() {
+    fun `given a signed in user when updated then the installation is registered for the session`() {
         val result = update { noContent() }
 
         assertTrue(result.isRight())
         assertEquals(
-            listOf("""PUT {"installation_id":"push-token","refresh_token":"refresh-token"}"""),
+            listOf("""PUT {"installation_id":"installation-id","refresh_token":"refresh-token"}"""),
             sent(),
         )
         assertEquals("/api/v2/users/push-registration", requests.single().url.encodedPath)
     }
 
     @Test
-    fun `given the token was rotated when updated then the new one is registered`() {
-        pushToken = "rotated"
+    fun `given the installation ID changed when updated then the new one is registered`() {
+        installationId = "rotated"
 
         val _ = update { noContent() }
 
@@ -90,17 +77,17 @@ class UpdatePushRegistrationTest {
     }
 
     @Test
-    fun `given notifications are turned off when updated then the token is removed`() {
+    fun `given notifications are turned off when updated then the registration is removed`() {
         settings.enabled.value = false
 
         val result = update { noContent() }
 
         assertTrue(result.isRight())
-        assertEquals(listOf("""DELETE {"installation_id":"push-token"}"""), sent())
+        assertEquals(listOf("""DELETE {"installation_id":"installation-id"}"""), sent())
     }
 
     @Test
-    fun `given notifications are turned back on when updated then the token is registered`() {
+    fun `given notifications are turned back on when updated then it is registered again`() {
         settings.enabled.value = false
         val _ = update { noContent() }
         settings.enabled.value = true
@@ -111,13 +98,13 @@ class UpdatePushRegistrationTest {
     }
 
     @Test
-    fun `given Android does not allow notifications when updated then the token is removed`() {
+    fun `given Android does not allow notifications when updated then the registration is removed`() {
         permitted = false
 
         val result = update { noContent() }
 
         assertTrue(result.isRight())
-        assertEquals(listOf("""DELETE {"installation_id":"push-token"}"""), sent())
+        assertEquals(listOf("""DELETE {"installation_id":"installation-id"}"""), sent())
     }
 
     @Test
@@ -133,7 +120,7 @@ class UpdatePushRegistrationTest {
 
         assertTrue(result.isRight())
         assertEquals(
-            """PUT {"installation_id":"push-token","refresh_token":"refresh-token"}""",
+            """PUT {"installation_id":"installation-id","refresh_token":"refresh-token"}""",
             sent().last(),
         )
         assertEquals(0, store.clearCount)
@@ -148,7 +135,7 @@ class UpdatePushRegistrationTest {
     }
 
     @Test
-    fun `given the token is refused when updated then it is a bad request`() {
+    fun `given the installation ID is refused when updated then it is a bad request`() {
         val result = update { respond("", HttpStatusCode.BadRequest) }
 
         assertTrue(result.leftOrNull() is AppError.Remote.BadRequest)
@@ -178,10 +165,10 @@ class UpdatePushRegistrationTest {
                 }
             }
         UpdatePushRegistration(
-                PushTokenServiceImpl(client),
+                PushRegistrationServiceImpl(client),
                 store,
                 settings,
-                PushTokenSource { pushToken },
+                InstallationIdSource { installationId },
                 NotificationPermission { permitted },
             )
             .invoke()

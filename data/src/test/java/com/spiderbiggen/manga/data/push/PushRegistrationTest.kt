@@ -7,6 +7,7 @@ import androidx.work.ListenableWorker
 import arrow.core.left
 import arrow.core.right
 import com.spiderbiggen.manga.data.source.local.preferences.PushPreferences
+import com.spiderbiggen.manga.data.usecase.auth.FakePushRegistration
 import com.spiderbiggen.manga.data.usecase.auth.FakeSessionStore
 import com.spiderbiggen.manga.domain.model.AppError
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,8 +27,8 @@ private class FakeDataStore : DataStore<Preferences> {
 }
 
 class PushRegistrationTest {
-    private var scheduled = 0
-    private val preferences = PushPreferences(FakeDataStore()) { scheduled++ }
+    private val registration = FakePushRegistration()
+    private val preferences = PushPreferences(FakeDataStore(), registration)
 
     @Test
     fun `given no choice yet then notifications are on`() = runBlocking {
@@ -39,11 +40,11 @@ class PushRegistrationTest {
         runBlocking {
             val _ = preferences.setEnabled(false)
             assertFalse(preferences.enabled.first())
-            assertEquals(1, scheduled)
+            assertEquals(1, registration.scheduledCount)
 
             val _ = preferences.setEnabled(true)
             assertTrue(preferences.enabled.first())
-            assertEquals(2, scheduled)
+            assertEquals(2, registration.scheduledCount)
         }
 
     @Test
