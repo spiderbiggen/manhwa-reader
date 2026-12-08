@@ -3,7 +3,7 @@ package com.spiderbiggen.manga
 import android.app.Application
 import androidx.compose.runtime.Composer
 import androidx.compose.runtime.tooling.ComposeStackTraceMode
-import com.google.firebase.messaging.FirebaseMessaging
+import com.google.firebase.installations.FirebaseInstallations
 import com.spiderbiggen.manga.data.di.InstalledVersion
 import com.spiderbiggen.manga.data.di.dataModule
 import com.spiderbiggen.manga.presentation.di.presentationModule
@@ -27,8 +27,9 @@ class InkyApp : Application() {
             modules(dataModule, presentationModule, appModule)
         }
 
+        // FCM only reports the ID when it registers, which is not on every start.
         if (BuildConfig.DEBUG) {
-            val _ = FirebaseMessaging.getInstance().token.addOnSuccessListener(::logPushToken)
+            val _ = FirebaseInstallations.getInstance().id.addOnSuccessListener(::logPushToken)
         }
     }
 }
