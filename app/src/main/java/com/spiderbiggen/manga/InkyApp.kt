@@ -3,9 +3,11 @@ package com.spiderbiggen.manga
 import android.app.Application
 import androidx.compose.runtime.Composer
 import androidx.compose.runtime.tooling.ComposeStackTraceMode
+import com.google.firebase.messaging.FirebaseMessaging
 import com.spiderbiggen.manga.data.di.InstalledVersion
 import com.spiderbiggen.manga.data.di.dataModule
 import com.spiderbiggen.manga.presentation.di.presentationModule
+import com.spiderbiggen.manga.push.logPushToken
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.androidx.workmanager.koin.workManagerFactory
@@ -23,6 +25,10 @@ class InkyApp : Application() {
             androidContext(this@InkyApp)
             workManagerFactory()
             modules(dataModule, presentationModule, appModule)
+        }
+
+        if (BuildConfig.DEBUG) {
+            val _ = FirebaseMessaging.getInstance().token.addOnSuccessListener(::logPushToken)
         }
     }
 }

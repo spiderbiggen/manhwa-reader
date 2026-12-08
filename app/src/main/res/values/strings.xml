@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Inky</string>
+    <string name="notification_channel_new_chapters">New chapters</string>
+    <string name="notification_new_chapters">New chapters for %1$s</string>
+    <plurals name="notification_new_chapters_more">
+        <item quantity="one">Updates for %1$s and %2$d more</item>
+        <item quantity="other">Updates for %1$s and %2$d more</item>
+    </plurals>
 </resources>

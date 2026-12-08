@@ -29,8 +29,10 @@ fun tabBackStack(current: List<NavKey>, tab: MainTab): List<NavKey> {
 }
 
 /** Switches to [tab], keeping the entries both tabs share instead of recreating them. */
-fun NavBackStack<NavKey>.selectTab(tab: MainTab) {
-    val target = tabBackStack(toList(), tab)
+fun NavBackStack<NavKey>.selectTab(tab: MainTab) = replaceWith(tabBackStack(toList(), tab))
+
+/** Turns this back stack into [target], keeping the entries they start with in common. */
+internal fun NavBackStack<NavKey>.replaceWith(target: List<NavKey>) {
     val shared = indices.takeWhile { it < target.size && this[it] == target[it] }.size
     while (size > shared) removeAt(lastIndex)
     addAll(target.drop(shared))
