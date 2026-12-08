@@ -13,7 +13,7 @@ import org.koin.android.ext.android.inject
 
 private const val TOKEN_LOG_TAG = "PushToken"
 
-/** Logs the token that a test message can be sent to. Never in a release build. */
+/** Logs the ID that a test message can be sent to. Never in a release build. */
 internal fun logPushToken(token: String) {
     if (BuildConfig.DEBUG) {
         val _ = Log.d(TOKEN_LOG_TAG, token)
@@ -25,8 +25,8 @@ class PushMessagingService : FirebaseMessagingService() {
     private val schedulePushRegistration: SchedulePushRegistration by inject()
     private val shouldShowPush: ShouldShowPush by inject()
 
-    override fun onNewToken(token: String) {
-        logPushToken(token)
+    override fun onRegistered(installationId: String) {
+        logPushToken(installationId)
         schedulePushRegistration()
     }
 
