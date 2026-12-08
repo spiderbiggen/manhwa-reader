@@ -47,12 +47,13 @@ class LogoutImplTest {
             val bearerTokenResetter = FakeBearerTokenResetter()
 
             try {
-                logout(
-                        sessionStore,
-                        bearerTokenResetter,
-                        CancellationException("cancelled"),
-                    )
-                    .invoke()
+                val _ =
+                    logout(
+                            sessionStore,
+                            bearerTokenResetter,
+                            CancellationException("cancelled"),
+                        )
+                        .invoke()
                 throw AssertionError("Expected cancellation")
             } catch (_: CancellationException) {
                 assertEquals(1, bearerTokenResetter.resetCount)

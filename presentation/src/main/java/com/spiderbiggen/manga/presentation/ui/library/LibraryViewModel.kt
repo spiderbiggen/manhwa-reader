@@ -93,7 +93,7 @@ class LibraryViewModel(
     private fun onRefresh() = remoteSync.refresh()
 
     private fun onFavoriteClick(seriesId: SeriesId) = suspended {
-        toggleFavorite(seriesId)
+        val _ = toggleFavorite(seriesId)
     }
 
     private suspend fun report(error: AppError) {

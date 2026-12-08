@@ -19,7 +19,7 @@ class UpdateNoticeViewModelTest {
 
     @Test
     fun `given the screen opens then the server is asked for a newer version`() = test {
-        UpdateNoticeViewModel(updates)
+        val _ = UpdateNoticeViewModel(updates)
 
         updates.checked.await()
     }

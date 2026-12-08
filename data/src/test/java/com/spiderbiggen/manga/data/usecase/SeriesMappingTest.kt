@@ -158,7 +158,8 @@ class SeriesMappingTest {
     @Test
     fun `given a chapter tuple of another shape when decoded then it is refused`() {
         assertThrows(SerializationException::class.java) {
-            json.decodeFromString<LegacyIdsEntity>("""{"mangas":{},"chapters":[["a","s",4]]}""")
+            val _ =
+                json.decodeFromString<LegacyIdsEntity>("""{"mangas":{},"chapters":[["a","s",4]]}""")
         }
     }
 

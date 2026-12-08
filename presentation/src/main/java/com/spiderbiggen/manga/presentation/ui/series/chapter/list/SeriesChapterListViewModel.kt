@@ -73,7 +73,7 @@ class SeriesChapterListViewModel(
     }
 
     fun onToggleFavorite() = suspended {
-        toggleFavorite(seriesId)
+        val _ = toggleFavorite(seriesId)
     }
 
     private suspend fun updateChapters(skipCache: Boolean) {

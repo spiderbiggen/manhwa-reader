@@ -23,9 +23,7 @@ android {
 
 kotlin {
     compilerOptions {
-        freeCompilerArgs.add("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
         freeCompilerArgs.add("-Xreturn-value-checker=full")
-        freeCompilerArgs.add("-XXLanguage:+UnnamedLocalVariables")
     }
 }
 
