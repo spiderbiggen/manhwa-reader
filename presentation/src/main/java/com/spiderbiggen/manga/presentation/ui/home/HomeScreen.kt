@@ -5,11 +5,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
@@ -41,6 +43,7 @@ import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.ProfileIcon
 import com.spiderbiggen.manga.presentation.ui.home.model.HomeScreenState
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
+import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
 
 // The drop is narrower than its square icon. This keeps its edge close to the start of the bar.
@@ -105,30 +108,65 @@ fun HomeScreen(
             transitionSpec = { fadeIn(fade) togetherWith fadeOut(fade) },
             label = "home state",
         ) { target ->
-            when (target) {
-                HomeScreenState.Loading -> LoadingShelves(Modifier.padding(contentPadding))
-                HomeScreenState.Empty ->
-                    Message(stringResource(R.string.home_empty), Modifier.padding(contentPadding))
-                is HomeScreenState.Error ->
-                    Message(
-                        text = stringResource(R.string.home_error),
-                        detail = target.message,
-                        modifier = Modifier.padding(contentPadding),
-                        action = {
-                            Button(onClick = onRetry) { Text(stringResource(R.string.home_retry)) }
-                        },
-                    )
-                is HomeScreenState.Content ->
-                    HomeShelves(
-                        state = target.shelves,
-                        updateNotice = updateNotice,
-                        onDismissUpdate = onDismissUpdate,
-                        onChangelogClick = onChangelogClick,
-                        onSeriesClick = onSeriesClick,
-                        contentPadding = contentPadding,
-                    )
+            if (target is HomeScreenState.Content) {
+                HomeShelves(
+                    state = target.shelves,
+                    updateNotice = updateNotice,
+                    onDismissUpdate = onDismissUpdate,
+                    onChangelogClick = onChangelogClick,
+                    onSeriesClick = onSeriesClick,
+                    contentPadding = contentPadding,
+                )
+            } else {
+                Placeholder(
+                    updateNotice = updateNotice,
+                    onDismissUpdate = onDismissUpdate,
+                    onChangelogClick = onChangelogClick,
+                    modifier = Modifier.padding(contentPadding),
+                ) {
+                    when (target) {
+                        HomeScreenState.Loading -> LoadingShelves()
+                        HomeScreenState.Empty -> Message(stringResource(R.string.home_empty))
+                        is HomeScreenState.Error ->
+                            Message(
+                                text = stringResource(R.string.home_error),
+                                detail = target.message,
+                                action = {
+                                    Button(onClick = onRetry) {
+                                        Text(stringResource(R.string.home_retry))
+                                    }
+                                },
+                            )
+                        is HomeScreenState.Content -> Unit
+                    }
+                }
             }
         }
+    }
+}
+
+/** A state without shelves. It scrolls, so the notice never pushes [content] off the screen. */
+@Composable
+private fun Placeholder(
+    updateNotice: UpdateNoticeViewData?,
+    onDismissUpdate: () -> Unit,
+    onChangelogClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Column(
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = if (updateNotice == null) Arrangement.Center else Arrangement.Top,
+    ) {
+        if (updateNotice != null) {
+            UpdateNoticeCard(
+                notice = updateNotice,
+                onDismiss = onDismissUpdate,
+                onShowChangelog = onChangelogClick,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            )
+        }
+        content()
     }
 }
 
@@ -144,28 +182,26 @@ private fun LoadingShelves(modifier: Modifier = Modifier) {
     )
 }
 
+/** A centred message about missing shelves, with an optional action. */
 @Composable
 private fun Message(
     text: String,
-    modifier: Modifier = Modifier,
     detail: String? = null,
     action: (@Composable () -> Unit)? = null,
 ) {
-    Box(modifier.fillMaxSize().padding(32.dp)) {
-        Column(
-            modifier = Modifier.align(Alignment.Center),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(text = text, style = MaterialTheme.typography.bodyLarge)
-            if (detail != null) {
-                Text(
-                    text = detail,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            action?.invoke()
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(text = text, style = MaterialTheme.typography.bodyLarge)
+        if (detail != null) {
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
+        action?.invoke()
     }
 }

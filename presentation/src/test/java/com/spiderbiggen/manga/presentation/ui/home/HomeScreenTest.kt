@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.id.SeriesId
@@ -109,22 +110,44 @@ class HomeScreenTest {
     }
 
     @Test
-    fun `given an update notice when shown then dismiss and changelog report their clicks`() {
-        var dismissed = 0
-        var changelog = 0
+    fun `given an update notice and shelves when shown then the notice actions work`() {
+        assertUpdateNoticeWorks(HomeScreenState.Content(fullShelves()))
+    }
+
+    @Test
+    fun `given an update notice while loading when shown then the notice actions work`() {
+        assertUpdateNoticeWorks(HomeScreenState.Loading)
+
+        composeTestRule.onNodeWithContentDescription("Loading your shelves").assertIsDisplayed()
+    }
+
+    @Test
+    fun `given an update notice and no shelves when shown then the notice actions work`() {
+        assertUpdateNoticeWorks(HomeScreenState.Empty)
+
+        composeTestRule.onNodeWithText("Nothing here yet", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `given an update notice and a failure when shown then the notice actions work`() {
+        assertUpdateNoticeWorks(HomeScreenState.Error("No connection"))
+
+        composeTestRule.onNodeWithText("No connection").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w640dp-h320dp")
+    fun `given a short screen with an update notice when retry is clicked then retry is requested`() {
+        var retries = 0
         setContent(
-            HomeScreenState.Content(fullShelves()),
+            HomeScreenState.Error("No connection"),
+            onRetry = { retries++ },
             updateNotice = UpdateNoticeViewData.Updated("1.37.2"),
-            onDismissUpdate = { dismissed++ },
-            onChangelogClick = { changelog++ },
         )
 
-        composeTestRule.onNodeWithText("Updated to 1.37.2").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Dismiss").performClick()
-        composeTestRule.onNodeWithText("See what's new").performClick()
+        composeTestRule.onNodeWithText("Try again").performScrollTo().performClick()
 
-        assertEquals(1, dismissed)
-        assertEquals(1, changelog)
+        assertEquals(1, retries)
     }
 
     @Test
@@ -142,6 +165,24 @@ class HomeScreenTest {
         composeTestRule.onNodeWithContentDescription("Profile").performClick()
 
         assertEquals(1, profileClicks)
+    }
+
+    private fun assertUpdateNoticeWorks(state: HomeScreenState) {
+        var dismissed = 0
+        var changelog = 0
+        setContent(
+            state,
+            updateNotice = UpdateNoticeViewData.Updated("1.37.2"),
+            onDismissUpdate = { dismissed++ },
+            onChangelogClick = { changelog++ },
+        )
+
+        composeTestRule.onNodeWithText("Updated to 1.37.2").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Dismiss").performClick()
+        composeTestRule.onNodeWithText("See what's new").performClick()
+
+        assertEquals(1, dismissed)
+        assertEquals(1, changelog)
     }
 
     private fun setContent(
