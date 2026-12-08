@@ -60,7 +60,7 @@ class UpdatePushRegistrationTest {
 
         assertTrue(result.isRight())
         assertEquals(
-            listOf("""PUT {"token":"push-token","refresh_token":"refresh-token"}"""),
+            listOf("""PUT {"installation_id":"push-token","refresh_token":"refresh-token"}"""),
             sent(),
         )
         assertEquals("/api/v2/users/push-token", requests.single().url.encodedPath)
@@ -72,7 +72,10 @@ class UpdatePushRegistrationTest {
 
         val _ = update { noContent() }
 
-        assertEquals(listOf("""PUT {"token":"rotated","refresh_token":"refresh-token"}"""), sent())
+        assertEquals(
+            listOf("""PUT {"installation_id":"rotated","refresh_token":"refresh-token"}"""),
+            sent(),
+        )
     }
 
     @Test
@@ -92,7 +95,7 @@ class UpdatePushRegistrationTest {
         val result = update { noContent() }
 
         assertTrue(result.isRight())
-        assertEquals(listOf("""DELETE {"token":"push-token"}"""), sent())
+        assertEquals(listOf("""DELETE {"installation_id":"push-token"}"""), sent())
     }
 
     @Test
@@ -119,7 +122,7 @@ class UpdatePushRegistrationTest {
 
         assertTrue(result.isRight())
         assertEquals(
-            """PUT {"token":"push-token","refresh_token":"refresh-token"}""",
+            """PUT {"installation_id":"push-token","refresh_token":"refresh-token"}""",
             sent().last(),
         )
         assertEquals(0, store.clearCount)
