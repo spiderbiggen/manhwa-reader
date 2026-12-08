@@ -281,14 +281,24 @@ private fun com.spiderbiggen.manga.presentation.ui.home.LoadingShelves(modifier:
     - modifier: STABLE (marked @Stable or @Immutable)
 
 @Composable
-private fun com.spiderbiggen.manga.presentation.ui.home.Message(text: kotlin.String, modifier: androidx.compose.ui.Modifier, detail: kotlin.String?, action: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>?): kotlin.Unit
+private fun com.spiderbiggen.manga.presentation.ui.home.Message(text: kotlin.String, detail: kotlin.String?, action: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>?): kotlin.Unit
   skippable: true
   restartable: true
   params:
     - text: STABLE (String is immutable)
-    - modifier: STABLE (marked @Stable or @Immutable)
     - detail: STABLE (class with no mutable properties)
     - action: STABLE (composable function type)
+
+@Composable
+private fun com.spiderbiggen.manga.presentation.ui.home.Placeholder(updateNotice: com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData?, onDismissUpdate: kotlin.Function0<kotlin.Unit>, onChangelogClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.ColumnScope, kotlin.Unit>): kotlin.Unit
+  skippable: true
+  restartable: true
+  params:
+    - updateNotice: STABLE (marked @Stable or @Immutable)
+    - onDismissUpdate: STABLE (function type)
+    - onChangelogClick: STABLE (function type)
+    - modifier: STABLE (marked @Stable or @Immutable)
+    - content: STABLE (composable function type)
 
 @Composable
 private fun com.spiderbiggen.manga.presentation.ui.home.Shelf(title: kotlin.String, modifier: androidx.compose.ui.Modifier, content: @[Composable] androidx.compose.runtime.internal.ComposableFunction0<kotlin.Unit>): kotlin.Unit
