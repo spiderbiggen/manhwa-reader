@@ -5,6 +5,8 @@
     ":semanticCommitTypeAll(chore)"
   ],
   "minimumReleaseAge": "3 days",
+  "schedule": ["* * * * 1"],
+  "updateNotScheduled": false,
   "packageRules": [
     {
       "description": "Disable minimum release age for androidx, google, and kotlin dependencies.",
@@ -21,6 +23,11 @@
         "/^org\\.jetbrains\\.kotlinx\\./"
       ],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "Group non-major updates. Keep above the detekt rule, which must override this group.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "non-major dependencies"
     },
     {
       "description": "Update detekt and the Compose rules together, as the rules are built against a specific detekt API.",
