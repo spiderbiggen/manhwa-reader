@@ -25,6 +25,11 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "Group non-major updates. Keep above the detekt rule, which must override this group.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "non-major dependencies"
+    },
+    {
       "description": "Update detekt and the Compose rules together, as the rules are built against a specific detekt API.",
       "groupName": "detekt",
       "matchManagers": [
@@ -43,7 +48,6 @@
         "pin",
         "digest"
       ],
-      "groupName": "non-major dependencies",
       "automerge": true,
       "platformAutomerge": true
     }
