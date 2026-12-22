@@ -66,7 +66,8 @@ jobs:
               previous_tag="$tag"
               break
             fi
-          done < <(git tag --merged "$CURRENT_TAG" --sort=-version:refname)
+          # The suffix setting sorts v1.2.0-rc.1 before v1.2.0; by default git puts it after.
+          done < <(git -c versionsort.suffix=- tag --merged "$CURRENT_TAG" --sort=-version:refname)
 
           echo "tag=$previous_tag" >> "$GITHUB_OUTPUT"
 
