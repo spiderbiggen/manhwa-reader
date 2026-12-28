@@ -7,15 +7,12 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -23,8 +20,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
@@ -94,49 +94,52 @@ private fun AppNavHost(
     // The bar slides away on the other screens, so remember which tab it showed last.
     var shownTab by remember { mutableStateOf(MainTab.Home) }
     if (currentTab != null) shownTab = currentTab
-    Column(Modifier.background(MaterialTheme.colorScheme.background)) {
-        NavDisplay(
-            modifier =
-                Modifier.weight(1f)
-                    .consumeWindowInsets(
-                        if (currentTab != null) {
-                            WindowInsets.systemBars.only(WindowInsetsSides.Bottom)
-                        } else {
-                            WindowInsets(0)
-                        }
-                    ),
-            entryDecorators =
-                listOf(
-                    // Add the default decorators for managing scenes and saving state
-                    rememberSaveableStateHolderNavEntryDecorator(),
-                    // Then add the view model store decorator
-                    rememberViewModelStoreNavEntryDecorator(),
-                ),
-            backStack = backStack,
-            transitionSpec = { navTransition(slideSpec, fadeSpec, forward = true) },
-            popTransitionSpec = { navTransition(slideSpec, fadeSpec, forward = false) },
-            predictivePopTransitionSpec = { _ ->
-                navTransition(slideSpec, fadeSpec, forward = false)
-            },
-            entryProvider =
-                entryProvider {
-                    series(
-                        backStack = backStack,
-                        profileState = profileState,
-                        snackbarHostState = snackbarHostState,
-                        floatAnimationSpec = floatAnimationSpec,
-                    )
-
-                    profile(backStack = backStack, snackbarHostState = snackbarHostState)
-                },
-        )
+    val barInsets = remember { MainBarInsets() }
+    // The bar lies over the screens instead of taking space from them. Hiding it then does not
+    // resize the screen that is left, which would move a list that is scrolled to its end.
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // The bar belongs to the top-level destinations only and stays put while switching tabs.
+        // It comes first, so its height is known when the screens are measured.
         AnimatedVisibility(
             visible = currentTab != null,
+            modifier = Modifier.align(Alignment.BottomCenter).zIndex(1f),
             enter = expandVertically(),
             exit = shrinkVertically(),
         ) {
-            MainNavigationBar(selected = shownTab, onSelect = backStack::selectTab)
+            MainNavigationBar(
+                selected = shownTab,
+                onSelect = backStack::selectTab,
+                modifier = Modifier.onSizeChanged { barInsets.height = it.height },
+            )
+        }
+        CompositionLocalProvider(LocalMainBarInsets provides barInsets) {
+            NavDisplay(
+                modifier = Modifier.fillMaxSize(),
+                entryDecorators =
+                    listOf(
+                        // Add the default decorators for managing scenes and saving state
+                        rememberSaveableStateHolderNavEntryDecorator(),
+                        // Then add the view model store decorator
+                        rememberViewModelStoreNavEntryDecorator(),
+                    ),
+                backStack = backStack,
+                transitionSpec = { navTransition(slideSpec, fadeSpec, forward = true) },
+                popTransitionSpec = { navTransition(slideSpec, fadeSpec, forward = false) },
+                predictivePopTransitionSpec = { _ ->
+                    navTransition(slideSpec, fadeSpec, forward = false)
+                },
+                entryProvider =
+                    entryProvider {
+                        series(
+                            backStack = backStack,
+                            profileState = profileState,
+                            snackbarHostState = snackbarHostState,
+                            floatAnimationSpec = floatAnimationSpec,
+                        )
+
+                        profile(backStack = backStack, snackbarHostState = snackbarHostState)
+                    },
+            )
         }
     }
 }

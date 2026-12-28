@@ -24,7 +24,7 @@ fun GenreChips(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(genres, key = { it }) { genre ->
+        items(genres, key = { it }, contentType = { "genre" }) { genre ->
             FilterChip(
                 selected = genre == selected,
                 onClick = { onSelect(genre) },

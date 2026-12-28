@@ -1,5 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.series.chapter.list
 
+import androidx.compose.foundation.layout.plus
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,7 +12,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.chapter.Chapter
 import com.spiderbiggen.manga.domain.model.chapter.ChapterForOverview

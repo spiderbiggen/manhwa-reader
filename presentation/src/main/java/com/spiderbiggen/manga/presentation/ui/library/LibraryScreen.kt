@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -61,7 +63,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.ConstraintsSizeResolver
 import coil3.compose.rememberConstraintsSizeResolver
 import com.spiderbiggen.manga.design.components.InkyLogo
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox
 import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
 import com.spiderbiggen.manga.domain.model.id.SeriesId
@@ -74,6 +75,7 @@ import com.spiderbiggen.manga.presentation.ui.library.components.SeriesCoverCard
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenData
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenState
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
+import com.spiderbiggen.manga.presentation.ui.main.LocalMainBarInsets
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
@@ -199,6 +201,7 @@ private fun SeriesOverviewContent(
 
     Box {
         Scaffold(
+            modifier = Modifier.windowInsetsPadding(LocalMainBarInsets.current),
             topBar = {
                 LibraryTopAppBar(
                     profileState = profileState,
@@ -359,7 +362,11 @@ private fun SeriesGrid(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (updateNotice != null) {
-                item(key = UPDATE_NOTICE_KEY, span = { GridItemSpan(maxLineSpan) }) {
+                item(
+                    key = UPDATE_NOTICE_KEY,
+                    contentType = UPDATE_NOTICE_KEY,
+                    span = { GridItemSpan(maxLineSpan) },
+                ) {
                     UpdateNoticeCard(
                         notice = updateNotice,
                         onDismiss = onDismissUpdate,
@@ -371,6 +378,7 @@ private fun SeriesGrid(
             items(
                 items = series,
                 key = { it.id.value },
+                contentType = { "series" },
             ) { item ->
                 SeriesCoverCard(
                     series = item,

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Badge
@@ -33,7 +34,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.spiderbiggen.manga.design.components.card.ContentCard
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
 import com.spiderbiggen.manga.domain.model.release.ChangeKind
 import com.spiderbiggen.manga.presentation.R
@@ -131,7 +131,7 @@ private fun ReleaseList(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (state.releases.isEmpty()) {
-            item(key = "empty") {
+            item(key = "empty", contentType = "empty") {
                 Text(
                     text = stringResource(R.string.changelog_empty),
                     modifier = Modifier.fillMaxWidth().padding(24.dp),
@@ -140,7 +140,8 @@ private fun ReleaseList(
                 )
             }
         }
-        items(items = state.releases, key = { it.version }) { release ->
+        items(items = state.releases, key = { it.version }, contentType = { "release" }) { release
+            ->
             ReleaseCard(release, isInstalled = release.version == installedVersion)
         }
     }

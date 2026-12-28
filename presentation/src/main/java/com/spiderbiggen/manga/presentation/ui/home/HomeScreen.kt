@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -35,13 +37,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.spiderbiggen.manga.design.components.InkyLogo
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.shelf.HomeSkeleton
 import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.ProfileIcon
 import com.spiderbiggen.manga.presentation.ui.home.model.HomeScreenState
+import com.spiderbiggen.manga.presentation.ui.main.LocalMainBarInsets
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
@@ -90,7 +92,9 @@ fun HomeScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier =
+            Modifier.windowInsetsPadding(LocalMainBarInsets.current)
+                .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             InkyTopAppBar(
                 title = { InkyLogo(Modifier.offset(x = LogoOffset)) },

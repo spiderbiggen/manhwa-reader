@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyRow
@@ -26,7 +27,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.shelf.CoverCard
 import com.spiderbiggen.manga.design.components.shelf.GenreChips
 import com.spiderbiggen.manga.design.components.shelf.HeroCard
@@ -83,7 +83,7 @@ internal fun HomeShelves(
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         if (updateNotice != null) {
-            item(key = "update-notice") {
+            item(key = "update-notice", contentType = "update-notice") {
                 UpdateNoticeCard(
                     notice = updateNotice,
                     onDismiss = onDismissUpdate,
@@ -93,28 +93,30 @@ internal fun HomeShelves(
             }
         }
         state.hero?.let { hero ->
-            item(key = "hero") { Hero(hero, onSeriesClick, animated(motion)) }
+            item(key = "hero", contentType = "hero") { Hero(hero, onSeriesClick, animated(motion)) }
         }
         if (state.topPicks.isNotEmpty()) {
-            item(key = "top-picks") { TopPicks(state, onSeriesClick, animated(motion)) }
+            item(key = "top-picks", contentType = "top-picks") {
+                TopPicks(state, onSeriesClick, animated(motion))
+            }
         }
         if (state.continueReading.isNotEmpty()) {
-            item(key = "continue-reading") {
+            item(key = "continue-reading", contentType = "continue-reading") {
                 ContinueReading(state, onSeriesClick, motion, animated(motion))
             }
         }
         state.becauseYouRead?.let { shelf ->
-            item(key = "because-you-read") {
+            item(key = "because-you-read", contentType = "because-you-read") {
                 BecauseYouRead(shelf, onSeriesClick, motion, animated(motion))
             }
         }
         if (state.topRatedByGenre.isNotEmpty()) {
-            item(key = "top-rated") {
+            item(key = "top-rated", contentType = "top-rated") {
                 TopRatedByGenre(state, onSeriesClick, motion, animated(motion))
             }
         }
         if (state.backFromHiatus.isNotEmpty()) {
-            item(key = "back-from-hiatus") {
+            item(key = "back-from-hiatus", contentType = "back-from-hiatus") {
                 BackFromHiatus(state, onSeriesClick, motion, animated(motion))
             }
         }
@@ -136,7 +138,7 @@ private fun BecauseYouRead(
             contentPadding = ShelfPadding,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(shelf.series, key = { it.id.value }) { series ->
+            items(shelf.series, key = { it.id.value }, contentType = { "cover" }) { series ->
                 CoverCard(
                     cover = { CoverImage(series.coverImage, null) },
                     title = series.title,
@@ -183,7 +185,8 @@ private fun ContinueReading(
             contentPadding = ShelfPadding,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(state.continueReading, key = { it.id.value }) { series ->
+            items(state.continueReading, key = { it.id.value }, contentType = { "cover" }) { series
+                ->
                 CoverCard(
                     cover = { CoverImage(series.coverImage, null) },
                     title = series.title,
@@ -216,7 +219,11 @@ private fun TopRatedByGenre(
             contentPadding = ShelfPadding,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            itemsIndexed(shelf.series, key = { _, series -> series.id.value }) { index, series ->
+            itemsIndexed(
+                shelf.series,
+                key = { _, series -> series.id.value },
+                contentType = { _, _ -> "cover" },
+            ) { index, series ->
                 CoverCard(
                     cover = { CoverImage(series.coverImage, null) },
                     title = series.title,
@@ -243,7 +250,8 @@ private fun BackFromHiatus(
             contentPadding = ShelfPadding,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(state.backFromHiatus, key = { it.id.value }) { series ->
+            items(state.backFromHiatus, key = { it.id.value }, contentType = { "wide-card" }) {
+                series ->
                 WideCard(
                     cover = { CoverImage(series.coverImage, null) },
                     highlight = stringResource(R.string.home_badge_returned),

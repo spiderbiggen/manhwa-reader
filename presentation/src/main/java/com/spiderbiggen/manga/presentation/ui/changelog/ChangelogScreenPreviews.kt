@@ -1,9 +1,9 @@
 package com.spiderbiggen.manga.presentation.ui.changelog
 
+import androidx.compose.foundation.layout.plus
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.release.ChangeKind
 import kotlinx.collections.immutable.persistentListOf

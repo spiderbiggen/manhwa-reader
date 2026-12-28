@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -50,7 +51,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessStarted
 import com.spiderbiggen.manga.design.components.FavoriteToggle
 import com.spiderbiggen.manga.design.components.list.ReadStateListItem
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox
 import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
 import com.spiderbiggen.manga.domain.model.id.ChapterId
@@ -251,7 +251,11 @@ private fun ChaptersList(
         contentPadding = contentPadding + PaddingValues(horizontal = 8.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
-        itemsIndexed(items = chapters, key = { _, item -> item.id.value }) { index, item ->
+        itemsIndexed(
+            items = chapters,
+            key = { _, item -> item.id.value },
+            contentType = { _, _ -> "chapter" },
+        ) { index, item ->
             ChapterRow(
                 item = item,
                 shapes = ListItemDefaults.segmentedShapes(index = index, count = chapters.size),

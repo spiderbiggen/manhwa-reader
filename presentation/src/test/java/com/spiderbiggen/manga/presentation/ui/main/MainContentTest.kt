@@ -3,22 +3,33 @@ package com.spiderbiggen.manga.presentation.ui.main
 import android.Manifest
 import android.graphics.Color
 import android.provider.Settings
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -89,6 +100,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -118,6 +130,7 @@ class MainContentTest {
     private val notificationSettings = FakePushNotificationSettings()
     private val tappedNotifications = Channel<PushDestination>(Channel.BUFFERED)
     private var registrations = 0
+    private var overviews = listOf(overview)
 
     // Stands in for Android's permission prompt, which answers with this.
     private var permissionResult = false
@@ -166,6 +179,66 @@ class MainContentTest {
         back("Start with chapter 1")
         composeTestRule.onNodeWithText("Tower of God").assertExists()
         composeTestRule.onNode(hasText("Library") and hasClickAction()).assertIsSelected()
+    }
+
+    @Test
+    fun `given the library is scrolled to its end when a series opens then the list stays put`() {
+        overviews =
+            List(30) {
+                overview.copy(series = series.copy(id = SeriesId("$it"), title = "Series $it"))
+            }
+        start()
+        click("Library")
+        waitFor("Series 0")
+        composeTestRule.onNode(hasScrollToIndexAction()).performScrollToIndex(29)
+        composeTestRule.onNode(hasScrollToIndexAction()).performTouchInput { swipeUp() }
+        composeTestRule.waitForIdle()
+        val last = composeTestRule.onNodeWithText("Series 29")
+        val before = last.fetchSemanticsNode().positionInRoot.y
+        val barTop =
+            composeTestRule
+                .onNode(hasText("Library") and hasClickAction())
+                .fetchSemanticsNode()
+                .boundsInRoot
+                .top
+        assertTrue(last.fetchSemanticsNode().boundsInRoot.bottom <= barTop)
+
+        composeTestRule.mainClock.autoAdvance = false
+        last.performClick()
+        repeat(8) {
+            composeTestRule.mainClock.advanceTimeByFrame()
+            assertEquals(before, last.fetchSemanticsNode().positionInRoot.y, 0.5f)
+        }
+        composeTestRule.mainClock.autoAdvance = true
+        waitFor("Start with chapter 1", useUnmergedTree = true)
+    }
+
+    @Test
+    fun `given a keyboard when moving down the library then the focus stays visible and reaches the bar`() {
+        overviews =
+            List(30) {
+                overview.copy(series = series.copy(id = SeriesId("$it"), title = "Series $it"))
+            }
+        start(inputMode = InputMode.Keyboard)
+        val libraryTab = composeTestRule.onNode(hasText("Library") and hasClickAction())
+        libraryTab.performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("Series 0")
+        val barTop = libraryTab.fetchSemanticsNode().boundsInRoot.top
+        composeTestRule
+            .onNodeWithText("Series 0")
+            .performSemanticsAction(SemanticsActions.RequestFocus)
+        composeTestRule.onNodeWithText("Series 0").assertIsFocused()
+
+        // The grid has three columns, so this ends in the last row.
+        for (index in 3..27 step 3) {
+            pressDown()
+            val card = composeTestRule.onNodeWithText("Series $index").assertIsFocused()
+            val node = card.fetchSemanticsNode()
+            assertTrue(node.positionInRoot.y + node.size.height <= barTop)
+        }
+        pressDown()
+
+        composeTestRule.onNode(hasText("Home") and hasClickAction()).assertIsFocused()
     }
 
     @Test
@@ -325,6 +398,17 @@ class MainContentTest {
         waitFor("Know when new chapters are out")
     }
 
+    // Goes through the window, because the view moves the focus and not the compose root.
+    private fun pressDown() {
+        composeTestRule.runOnUiThread {
+            val window = composeTestRule.activity.window.decorView
+            for (action in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+                val _ = window.dispatchKeyEvent(KeyEvent(action, KeyEvent.KEYCODE_DPAD_DOWN))
+            }
+        }
+        composeTestRule.waitForIdle()
+    }
+
     private fun click(text: String) {
         composeTestRule.onNodeWithText(text).performClick()
         composeTestRule.waitForIdle()
@@ -352,7 +436,7 @@ class MainContentTest {
     }
 
     @OptIn(ExperimentalCoilApi::class)
-    private fun start() {
+    private fun start(inputMode: InputMode = InputMode.Touch) {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val loader =
             ImageLoader.Builder(context)
@@ -377,7 +461,10 @@ class MainContentTest {
         }
         val tapped = tappedNotifications.receiveAsFlow()
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalActivityResultRegistryOwner provides permissionPrompt) {
+            CompositionLocalProvider(
+                LocalActivityResultRegistryOwner provides permissionPrompt,
+                LocalInputModeManager provides FixedInputMode(inputMode),
+            ) {
                 MainContent(tapped)
             }
         }
@@ -412,7 +499,7 @@ class MainContentTest {
     private fun seriesUseCases() = module {
         single<GetHomeShelves> { GetHomeShelves { flowOf(emptyShelves) } }
         single<SeriesFilterSettings> { filters }
-        single<GetOverviewSeries> { GetOverviewSeries { flowOf(listOf(overview)) } }
+        single<GetOverviewSeries> { GetOverviewSeries { flowOf(overviews) } }
         single<GetSeries> { GetSeries { flowOf(SeriesWithFavorite(series, isFavorite = false)) } }
         single<IsFavoriteFlow> { IsFavoriteFlow { flowOf(false) } }
         single<ToggleFavorite> { ToggleFavorite { true.right() } }
@@ -466,6 +553,11 @@ private val emptyShelves =
         topRatedByGenre = persistentListOf(),
         backFromHiatus = persistentListOf(),
     )
+
+/** Robolectric stays in touch mode, in which buttons and cards can not be focused. */
+private class FixedInputMode(override val inputMode: InputMode) : InputModeManager {
+    override fun requestInputMode(inputMode: InputMode): Boolean = inputMode == this.inputMode
+}
 
 private class IdleRemoteSync : RemoteSync {
     override val status: Flow<SyncStatus>
