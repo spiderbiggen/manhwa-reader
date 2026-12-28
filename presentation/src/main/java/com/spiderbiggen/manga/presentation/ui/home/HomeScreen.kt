@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -35,7 +36,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.spiderbiggen.manga.design.components.InkyLogo
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.components.shelf.HomeSkeleton
 import com.spiderbiggen.manga.design.components.topappbar.InkyTopAppBar
 import com.spiderbiggen.manga.domain.model.id.SeriesId

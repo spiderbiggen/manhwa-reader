@@ -1,5 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.library
 
+import androidx.compose.foundation.layout.plus
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,7 +18,6 @@ import coil3.asImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.compose.LocalPlatformContext
-import com.spiderbiggen.manga.design.components.plus
 import com.spiderbiggen.manga.design.theme.InkyTheme
 import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.domain.model.series.SeriesFilter

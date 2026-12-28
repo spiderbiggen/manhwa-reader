@@ -154,13 +154,6 @@ public fun com.spiderbiggen.manga.design.components.list.ReadStateListItem(isRea
     - content: STABLE (composable function type)
 
 @Composable
-public fun com.spiderbiggen.manga.design.components.plus(paddingValues: androidx.compose.foundation.layout.PaddingValues): androidx.compose.foundation.layout.PaddingValues
-  skippable: false
-  restartable: false
-  params:
-    - paddingValues: STABLE (marked @Stable or @Immutable)
-
-@Composable
 public fun com.spiderbiggen.manga.design.components.pulltorefresh.PullToRefreshBox(isRefreshing: kotlin.Boolean, onRefresh: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier, state: androidx.compose.material3.pulltorefresh.PullToRefreshState, contentAlignment: androidx.compose.ui.Alignment, topOffSet: kotlin.Function0<kotlin.Int>, content: @[Composable] @[ExtensionFunctionType] androidx.compose.runtime.internal.ComposableFunction1<androidx.compose.foundation.layout.BoxScope, kotlin.Unit>): kotlin.Unit
   skippable: true
   restartable: true

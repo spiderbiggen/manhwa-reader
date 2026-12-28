@@ -195,7 +195,7 @@ private fun ReadyImagesOverview(
                     }
                 },
         ) {
-            items(state.images, key = { it }) {
+            items(state.images, key = { it }, contentType = { "image" }) {
                 ListImage(
                     model = it,
                     modifier = Modifier.fillParentMaxWidth(),
