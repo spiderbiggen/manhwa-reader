@@ -557,6 +557,12 @@ internal fun com.spiderbiggen.manga.presentation.ui.main.SessionEndEffect(ended:
     - snackbarHostState: STABLE (marked @Stable or @Immutable)
 
 @Composable
+internal fun com.spiderbiggen.manga.presentation.ui.main.tabContentWindowInsets(): androidx.compose.foundation.layout.WindowInsets
+  skippable: false
+  restartable: false
+  params:
+
+@Composable
 internal fun com.spiderbiggen.manga.presentation.ui.profile.auth.AuthBackButton(isEnabled: kotlin.Boolean, onClick: kotlin.Function0<kotlin.Unit>, modifier: androidx.compose.ui.Modifier): kotlin.Unit
   skippable: true
   restartable: true

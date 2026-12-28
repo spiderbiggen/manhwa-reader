@@ -42,6 +42,7 @@ import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.ProfileIcon
 import com.spiderbiggen.manga.presentation.ui.home.model.HomeScreenState
+import com.spiderbiggen.manga.presentation.ui.main.tabContentWindowInsets
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
@@ -99,6 +100,7 @@ fun HomeScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        contentWindowInsets = tabContentWindowInsets(),
     ) { contentPadding ->
         val fade = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         // Only a change of kind fades. New shelves in the content are animated by the list.

@@ -74,6 +74,7 @@ import com.spiderbiggen.manga.presentation.ui.library.components.SeriesCoverCard
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenData
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenState
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
+import com.spiderbiggen.manga.presentation.ui.main.tabContentWindowInsets
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
@@ -209,6 +210,7 @@ private fun SeriesOverviewContent(
                 )
             },
             snackbarHost = { SnackbarHost(snackbarHostState) },
+            contentWindowInsets = tabContentWindowInsets(),
         ) { contentPadding ->
             PullToRefreshBox(
                 isRefreshing = isRefreshing,

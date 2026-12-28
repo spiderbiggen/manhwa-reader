@@ -13,12 +13,16 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -89,6 +93,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -118,6 +123,7 @@ class MainContentTest {
     private val notificationSettings = FakePushNotificationSettings()
     private val tappedNotifications = Channel<PushDestination>(Channel.BUFFERED)
     private var registrations = 0
+    private var overviews = listOf(overview)
 
     // Stands in for Android's permission prompt, which answers with this.
     private var permissionResult = false
@@ -166,6 +172,38 @@ class MainContentTest {
         back("Start with chapter 1")
         composeTestRule.onNodeWithText("Tower of God").assertExists()
         composeTestRule.onNode(hasText("Library") and hasClickAction()).assertIsSelected()
+    }
+
+    @Test
+    fun `given the library is scrolled to its end when a series opens then the list stays put`() {
+        overviews =
+            List(30) {
+                overview.copy(series = series.copy(id = SeriesId("$it"), title = "Series $it"))
+            }
+        start()
+        click("Library")
+        waitFor("Series 0")
+        composeTestRule.onNode(hasScrollToIndexAction()).performScrollToIndex(29)
+        composeTestRule.onNode(hasScrollToIndexAction()).performTouchInput { swipeUp() }
+        composeTestRule.waitForIdle()
+        val last = composeTestRule.onNodeWithText("Series 29")
+        val before = last.fetchSemanticsNode().positionInRoot.y
+        val barTop =
+            composeTestRule
+                .onNode(hasText("Library") and hasClickAction())
+                .fetchSemanticsNode()
+                .boundsInRoot
+                .top
+        assertTrue(last.fetchSemanticsNode().boundsInRoot.bottom <= barTop)
+
+        composeTestRule.mainClock.autoAdvance = false
+        last.performClick()
+        repeat(8) {
+            composeTestRule.mainClock.advanceTimeByFrame()
+            assertEquals(before, last.fetchSemanticsNode().positionInRoot.y, 0.5f)
+        }
+        composeTestRule.mainClock.autoAdvance = true
+        waitFor("Start with chapter 1", useUnmergedTree = true)
     }
 
     @Test
@@ -412,7 +450,7 @@ class MainContentTest {
     private fun seriesUseCases() = module {
         single<GetHomeShelves> { GetHomeShelves { flowOf(emptyShelves) } }
         single<SeriesFilterSettings> { filters }
-        single<GetOverviewSeries> { GetOverviewSeries { flowOf(listOf(overview)) } }
+        single<GetOverviewSeries> { GetOverviewSeries { flowOf(overviews) } }
         single<GetSeries> { GetSeries { flowOf(SeriesWithFavorite(series, isFavorite = false)) } }
         single<IsFavoriteFlow> { IsFavoriteFlow { flowOf(false) } }
         single<ToggleFavorite> { ToggleFavorite { true.right() } }
