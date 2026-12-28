@@ -1,9 +1,6 @@
 package com.spiderbiggen.manga.presentation.ui.main
 
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.union
-import androidx.compose.material3.ScaffoldDefaults
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -29,11 +26,11 @@ internal class MainBarInsets : WindowInsets {
     override fun getBottom(density: Density): Int = height
 }
 
+/**
+ * The insets a tab pads its scaffold with. The scaffold has to end above the bar: a list does not
+ * count its content padding when it scrolls to a focused item, so the item would end up behind the
+ * bar, and the focus could not move down to the bar.
+ */
 // Only the scaffolds of the tabs need this, several layers below the host that knows the bar.
 @Suppress("CompositionLocalAllowlist")
 internal val LocalMainBarInsets = staticCompositionLocalOf<WindowInsets> { WindowInsets(0) }
-
-/** The insets for the scaffold of a tab: the system bars and the navigation bar of the app. */
-@Composable
-internal fun tabContentWindowInsets(): WindowInsets =
-    ScaffoldDefaults.contentWindowInsets.union(LocalMainBarInsets.current)

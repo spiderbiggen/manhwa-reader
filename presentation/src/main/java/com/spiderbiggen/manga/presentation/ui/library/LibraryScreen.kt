@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -74,7 +75,7 @@ import com.spiderbiggen.manga.presentation.ui.library.components.SeriesCoverCard
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenData
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesScreenState
 import com.spiderbiggen.manga.presentation.ui.library.model.SeriesViewData
-import com.spiderbiggen.manga.presentation.ui.main.tabContentWindowInsets
+import com.spiderbiggen.manga.presentation.ui.main.LocalMainBarInsets
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
@@ -200,6 +201,7 @@ private fun SeriesOverviewContent(
 
     Box {
         Scaffold(
+            modifier = Modifier.windowInsetsPadding(LocalMainBarInsets.current),
             topBar = {
                 LibraryTopAppBar(
                     profileState = profileState,
@@ -210,7 +212,6 @@ private fun SeriesOverviewContent(
                 )
             },
             snackbarHost = { SnackbarHost(snackbarHostState) },
-            contentWindowInsets = tabContentWindowInsets(),
         ) { contentPadding ->
             PullToRefreshBox(
                 isRefreshing = isRefreshing,

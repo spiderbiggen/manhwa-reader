@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -42,7 +43,7 @@ import com.spiderbiggen.manga.domain.model.id.SeriesId
 import com.spiderbiggen.manga.presentation.R
 import com.spiderbiggen.manga.presentation.components.ProfileIcon
 import com.spiderbiggen.manga.presentation.ui.home.model.HomeScreenState
-import com.spiderbiggen.manga.presentation.ui.main.tabContentWindowInsets
+import com.spiderbiggen.manga.presentation.ui.main.LocalMainBarInsets
 import com.spiderbiggen.manga.presentation.ui.profile.state.ProfileState
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeCard
 import com.spiderbiggen.manga.presentation.ui.update.UpdateNoticeViewData
@@ -91,7 +92,9 @@ fun HomeScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier =
+            Modifier.windowInsetsPadding(LocalMainBarInsets.current)
+                .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             InkyTopAppBar(
                 title = { InkyLogo(Modifier.offset(x = LogoOffset)) },
@@ -100,7 +103,6 @@ fun HomeScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        contentWindowInsets = tabContentWindowInsets(),
     ) { contentPadding ->
         val fade = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         // Only a change of kind fades. New shelves in the content are animated by the list.

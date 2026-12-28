@@ -3,12 +3,18 @@ package com.spiderbiggen.manga.presentation.ui.main
 import android.Manifest
 import android.graphics.Color
 import android.provider.Settings
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
@@ -21,6 +27,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.core.app.ActivityOptionsCompat
@@ -207,6 +214,34 @@ class MainContentTest {
     }
 
     @Test
+    fun `given a keyboard when moving down the library then the focus stays visible and reaches the bar`() {
+        overviews =
+            List(30) {
+                overview.copy(series = series.copy(id = SeriesId("$it"), title = "Series $it"))
+            }
+        start(inputMode = InputMode.Keyboard)
+        val libraryTab = composeTestRule.onNode(hasText("Library") and hasClickAction())
+        libraryTab.performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("Series 0")
+        val barTop = libraryTab.fetchSemanticsNode().boundsInRoot.top
+        composeTestRule
+            .onNodeWithText("Series 0")
+            .performSemanticsAction(SemanticsActions.RequestFocus)
+        composeTestRule.onNodeWithText("Series 0").assertIsFocused()
+
+        // The grid has three columns, so this ends in the last row.
+        for (index in 3..27 step 3) {
+            pressDown()
+            val card = composeTestRule.onNodeWithText("Series $index").assertIsFocused()
+            val node = card.fetchSemanticsNode()
+            assertTrue(node.positionInRoot.y + node.size.height <= barTop)
+        }
+        pressDown()
+
+        composeTestRule.onNode(hasText("Home") and hasClickAction()).assertIsFocused()
+    }
+
+    @Test
     fun `given an update notice when the changelog is opened then back returns to the tab`() {
         updates.state.value = UpdateNotice.Updated("1.2.0")
         start()
@@ -363,6 +398,17 @@ class MainContentTest {
         waitFor("Know when new chapters are out")
     }
 
+    // Goes through the window, because the view moves the focus and not the compose root.
+    private fun pressDown() {
+        composeTestRule.runOnUiThread {
+            val window = composeTestRule.activity.window.decorView
+            for (action in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+                val _ = window.dispatchKeyEvent(KeyEvent(action, KeyEvent.KEYCODE_DPAD_DOWN))
+            }
+        }
+        composeTestRule.waitForIdle()
+    }
+
     private fun click(text: String) {
         composeTestRule.onNodeWithText(text).performClick()
         composeTestRule.waitForIdle()
@@ -390,7 +436,7 @@ class MainContentTest {
     }
 
     @OptIn(ExperimentalCoilApi::class)
-    private fun start() {
+    private fun start(inputMode: InputMode = InputMode.Touch) {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val loader =
             ImageLoader.Builder(context)
@@ -415,7 +461,10 @@ class MainContentTest {
         }
         val tapped = tappedNotifications.receiveAsFlow()
         composeTestRule.setContent {
-            CompositionLocalProvider(LocalActivityResultRegistryOwner provides permissionPrompt) {
+            CompositionLocalProvider(
+                LocalActivityResultRegistryOwner provides permissionPrompt,
+                LocalInputModeManager provides FixedInputMode(inputMode),
+            ) {
                 MainContent(tapped)
             }
         }
@@ -504,6 +553,11 @@ private val emptyShelves =
         topRatedByGenre = persistentListOf(),
         backFromHiatus = persistentListOf(),
     )
+
+/** Robolectric stays in touch mode, in which buttons and cards can not be focused. */
+private class FixedInputMode(override val inputMode: InputMode) : InputModeManager {
+    override fun requestInputMode(inputMode: InputMode): Boolean = inputMode == this.inputMode
+}
 
 private class IdleRemoteSync : RemoteSync {
     override val status: Flow<SyncStatus>
